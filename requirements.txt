@@ -4,14 +4,14 @@
 requests>=2.31.0
 
 # ============================================================
-# Decoding KID/key Base58 di decryption.py
-# (error "ModuleNotFoundError: No module named 'base58'" → ini wajib)
+# Decoding KID/key Base58
+# (Error sebelumnya: ModuleNotFoundError: No module named 'base58')
 # ============================================================
 base58>=2.1.1
 
 # ============================================================
-# Kriptografi untuk decrypt license Abema DRM (ECDH + HKDF + AES-GCM)
-# Kalau decryption.py pakai `from cryptography...` → biarkan baris ini.
-# Kalau pakai `from Crypto...` → ganti dengan `pycryptodome>=3.20.0`.
+# Kriptografi untuk decrypt license Abema DRM
+# (Error di screenshot: ModuleNotFoundError: No module named 'Crypto')
+# pycryptodome menyediakan modul `Crypto.Cipher.AES`
 # ============================================================
-cryptography>=42.0.0
+pycryptodome>=3.20.0
