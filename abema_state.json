@@ -2134,6 +2134,11 @@
           "kid": "bAaZEIp2Sg6wlhgShcSb5A",
           "k": "pXms5mnySriBCmk974Dnpg",
           "kty": "oct"
+        },
+        {
+          "kid": "-sHbtAYIR6GWs20MEAcrrw",
+          "k": "bzrQFCLOQwecpcaKUFbvkQ",
+          "kty": "oct"
         }
       ]
     },
@@ -2145,11 +2150,6 @@
       "mpd_url": "https://linear-abematv.akamaized.net/channel/atashinchi/manifest.mpd",
       "data_sig": "1e0a535fb5ed06dcc5b09a07bf2d781d8a19466888c41394bbaaa5a3960de9e0",
       "kid_key_list": [
-        {
-          "kid": "BWd6xhdLRr6cBb3pe9GjyA",
-          "k": "EJ6Er3uLR_aH8ExCKNsXFw",
-          "kty": "oct"
-        },
         {
           "kid": "sKEKJEybQ2qyEoatUikZYg",
           "k": "OOV4NY8AT42IYgCRQmzoyA",
@@ -2383,6 +2383,11 @@
         {
           "kid": "J3ubfmaxRvqq6VYKqz7HnA",
           "k": "k-eImdNhSS-pUm1nLU5tKA",
+          "kty": "oct"
+        },
+        {
+          "kid": "P0D9XPCeQ66legXAP1yLkw",
+          "k": "QJPyWML9RJKIz8z6dTUnIw",
           "kty": "oct"
         }
       ]
