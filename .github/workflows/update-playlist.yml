@@ -1,0 +1,120 @@
+name: Update Abema Playlist (JP VPN)
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'    # Setiap 30 menit
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Cegah dua run jalan bersamaan (kalau run sebelumnya belum selesai)
+concurrency:
+  group: update-playlist
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          sudo apt-get update
+          sudo apt-get install -y openvpn curl
+
+      # VPNGate kadang butuh kredensial dummy; menyediakan file tidak masalah.
+      - name: Prepare OpenVPN auth file
+        run: |
+          echo "vpn" > /tmp/auth.txt
+          echo "vpn" >> /tmp/auth.txt
+
+      - name: Connect to a JP VPNGate server
+        shell: bash
+        run: |
+          set -u   # jangan set -e agar kita bisa fallback
+
+          try_connect() {
+            local ovpn="$1"
+            echo "=== Mencoba $ovpn ==="
+            sudo pkill -x openvpn 2>/dev/null || true
+            sleep 2
+            sudo openvpn --config "$ovpn" \
+              --auth-user-pass /tmp/auth.txt \
+              --auth-nocache \
+              --daemon \
+              --log /tmp/openvpn.log || true
+            sleep 15
+            local country
+            country=$(curl -s -m 10 https://ipinfo.io/country 2>/dev/null || echo "")
+            echo "IP country: '${country}'"
+            if [ "$country" = "JP" ]; then
+              echo "✓ Terhubung ke Jepang via $ovpn"
+              return 0
+            fi
+            return 1
+          }
+
+          connected=0
+
+          # 1) Coba semua OVPN tersimpan
+          shopt -s nullglob
+          for ovpn in ovpn/*.ovpn; do
+            if try_connect "$ovpn"; then connected=1; break; fi
+          done
+          shopt -u nullglob
+
+          # 2) Fallback: ambil OVPN fresh kalau semua gagal
+          if [ "$connected" = "0" ]; then
+            echo "Semua OVPN tersimpan gagal. Ambil fresh dari VPNGate..."
+            python get_vpngate_ovpn.py || true
+            shopt -s nullglob
+            for ovpn in ovpn/*.ovpn; do
+              if try_connect "$ovpn"; then connected=1; break; fi
+            done
+            shopt -u nullglob
+          fi
+
+          if [ "$connected" = "0" ]; then
+            echo "✗ Semua percobaan VPN gagal. Dump log terakhir:"
+            tail -n 50 /tmp/openvpn.log || true
+            exit 1
+          fi
+
+      - name: Verify JP connection by hitting Abema API
+        run: |
+          code=$(curl -s -m 15 -o /dev/null -w "%{http_code}" \
+            "https://api.p-c3-e.abema-tv.com/v1/channels")
+          echo "Abema API HTTP status: $code"
+          if [ "$code" != "200" ]; then
+            echo "✗ Abema API tidak bisa diakses dari IP ini."
+            exit 1
+          fi
+
+      - name: Run playlist generator
+        run: python generate_abema_m3u.py
+        env:
+          # Opsional; override path default
+          ABEMA_STATE_FILE: abema_state.json
+          ABEMA_PLAYLIST_FILE: playlist.m3u
+          ABEMA_MAX_KID_KEY: '48'
+
+      - name: Commit playlist + state + (opsional) OVPN baru
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: 'chore: update playlist + state'
+          file_pattern: 'playlist.m3u abema_state.json ovpn/*.ovpn'
+          commit_user_name: 'github-actions[bot]'
+          commit_user_email: 'github-actions[bot]@users.noreply.github.com'
+          skip_dirty_check: false
