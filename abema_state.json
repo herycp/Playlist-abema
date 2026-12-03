@@ -2693,7 +2693,13 @@
       "logo_url": "https://image.p-c2-x.abema-tv.com/image/channels/commercial/logo.png",
       "mpd_url": "https://linear-abematv.akamaized.net/channel/commercial/manifest.mpd",
       "data_sig": "5a95b63582ffd461464bde95997ed8424e853652ce83b1700f3ea90c431e4c70",
-      "kid_key_list": []
+      "kid_key_list": [
+        {
+          "kid": "m7u4GwM8Q9qqdPIdl4hh-w",
+          "k": "3uCaUTFeRqqKLsZJ6r6DUA",
+          "kty": "oct"
+        }
+      ]
     },
     "conan": {
       "id": "conan",
@@ -3841,6 +3847,11 @@
           "kid": "1Oc6-pM-RTO2oFS9JGAfmQ",
           "k": "8ygFSN1GR9uxfZyWuJOpnQ",
           "kty": "oct"
+        },
+        {
+          "kid": "qoxXiMWbQtKFClnda1JGfg",
+          "k": "lxSscaKXR9yMOPICcNpCiA",
+          "kty": "oct"
         }
       ]
     },
@@ -4041,6 +4052,11 @@
           "kid": "zJvaxVt2QC-nvDftgk0NvA",
           "k": "uuOEd9AySy65Sx3SFXvayw",
           "kty": "oct"
+        },
+        {
+          "kid": "BrAl6u1AT8G33mLUck9Sqw",
+          "k": "DHAvq-q8SdGgUgPzUhCN3Q",
+          "kty": "oct"
         }
       ]
     },
@@ -4180,6 +4196,11 @@
         {
           "kid": "nAfsGhiJTwiYltsiJ3mHwQ",
           "k": "BN6ea0bNRaeD0GuvpmMQyA",
+          "kty": "oct"
+        },
+        {
+          "kid": "liGDb8cNTXKiUcC0EXh84A",
+          "k": "O3w7O8X3QFaVD-5imgp-mQ",
           "kty": "oct"
         }
       ]
