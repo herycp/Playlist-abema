@@ -1259,11 +1259,6 @@
       "data_sig": "aba5ba811b02995c209f59c7a72de4c34066cc24a3f0292318ac8ab3455c8ac4",
       "kid_key_list": [
         {
-          "kid": "uqn45xtxTLuAO1mRWgXTFQ",
-          "k": "tECJlRikRgurAJUYXhr3gg",
-          "kty": "oct"
-        },
-        {
           "kid": "lUADKp2KSYS4kxZ_8yiSig",
           "k": "eJRY4I0QSiqhe8_BTcvGOA",
           "kty": "oct"
@@ -1497,6 +1492,11 @@
           "kid": "kVGRHYwIRVKVL4ecI94fOA",
           "k": "cZuLgjO4TyesFQJ0P37seQ",
           "kty": "oct"
+        },
+        {
+          "kid": "uUGpLVy_RnqfDwwicz7qcA",
+          "k": "8FpmOOEeTsW-HrPUIs1k0A",
+          "kty": "oct"
         }
       ]
     },
@@ -1683,11 +1683,6 @@
       "mpd_url": "https://linear-abematv.akamaized.net/channel/anime-live/manifest.mpd",
       "data_sig": "dd6d2fa22021faa5eca9defd15a5e223cc3fa60d8f1315981c0cf452b2b9934c",
       "kid_key_list": [
-        {
-          "kid": "EdWXoUSmSke6qZJHoB2ruA",
-          "k": "IXBe5sucR-GGu0JBaMiBZw",
-          "kty": "oct"
-        },
         {
           "kid": "EvQWwwAXT7CeJgqwlZziog",
           "k": "S6K_w6A8QtitU7zfMWcTbg",
@@ -1921,6 +1916,11 @@
         {
           "kid": "hH7V9GrGTvW_X1zHB_nkEQ",
           "k": "NE2RbO08Sw2UpuuyQHKmSA",
+          "kty": "oct"
+        },
+        {
+          "kid": "284rtVUoRHqCZnh8JFSxaA",
+          "k": "ukEiNnV-Q4eRRp8llArIhg",
           "kty": "oct"
         }
       ]
@@ -3917,11 +3917,6 @@
       "data_sig": "1e0a535fb5ed06dcc5b09a07bf2d781d8a19466888c41394bbaaa5a3960de9e0",
       "kid_key_list": [
         {
-          "kid": "OA4GprNbR-2-jWOUkgxFlw",
-          "k": "wCuYmAPzSRGZEEymBsSVrw",
-          "kty": "oct"
-        },
-        {
           "kid": "kvcEU8oZTKe1F-W7Xt33Nw",
           "k": "R3AoqxmrQnmhP4s3Rb2ODw",
           "kty": "oct"
@@ -4154,6 +4149,11 @@
         {
           "kid": "0Yk8Du-2Qgu0qLKoEREcUQ",
           "k": "gxLs0zOaR8G71h9taLo1gA",
+          "kty": "oct"
+        },
+        {
+          "kid": "qOEt-5A7RuWKHUW5WvZ3gw",
+          "k": "vMYX96gjTe2NAowO9FVdiA",
           "kty": "oct"
         }
       ]
@@ -5213,6 +5213,11 @@
         {
           "kid": "kWhrAMjERfalRMuz-e8Qjg",
           "k": "wL1cWr9XQGe5TLE73zvfuw",
+          "kty": "oct"
+        },
+        {
+          "kid": "iZusNoiXSlSoNzW3K4ePcg",
+          "k": "-vVlVkbYSeCQKWv-MScV2w",
           "kty": "oct"
         }
       ]
