@@ -3,7 +3,7 @@ name: Update Abema Playlist (JP VPN)
 on:
   schedule:
     - cron: '*/30 * * * *'    # Setiap 30 menit
-  workflow_dispatch:
+  workflow_dispatch:          # Bisa dijalankan manual
 
 permissions:
   contents: write
@@ -16,7 +16,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 20       # Turunkan timeout karena proses sudah dioptimalkan
 
     steps:
       - name: Checkout
@@ -35,7 +35,7 @@ jobs:
           sudo apt-get install -y openvpn curl iproute2
 
       # =====================================================================
-      # Step utama: patch .ovpn + connect + verifikasi + fallback fresh fetch
+      # STEP KONEKSI VPN (Dioptimalkan untuk kecepatan)
       # =====================================================================
       - name: Connect to a JP VPNGate server
         shell: bash
@@ -43,7 +43,7 @@ jobs:
           set -u
 
           # -------------------------------------------------------------------
-          # Patch .ovpn agar kompatibel dengan OpenVPN 2.6 di Ubuntu runner
+          # Patch .ovpn agar kompatibel dengan OpenVPN 2.6
           # -------------------------------------------------------------------
           patch_ovpn() {
             local f="$1"
@@ -62,38 +62,39 @@ jobs:
           }
 
           # -------------------------------------------------------------------
-          # Helper: ambil kode negara (primary: ifconfig.co, fallback: ipapi.co)
+          # Helper: ambil kode negara (timeout ketat 5 detik)
           # -------------------------------------------------------------------
           get_country() {
             local c
-            c=$(curl -s -m 10 https://ifconfig.co/country-iso 2>/dev/null | tr -d '[:space:]')
+            c=$(curl -s -m 5 https://ifconfig.co/country-iso 2>/dev/null | tr -d '[:space:]')
             if [ -z "$c" ] || [ ${#c} -ne 2 ]; then
-              c=$(curl -s -m 10 https://ipapi.co/country/ 2>/dev/null | tr -d '[:space:]')
+              c=$(curl -s -m 5 https://ipapi.co/country/ 2>/dev/null | tr -d '[:space:]')
             fi
             echo "$c"
           }
 
           # -------------------------------------------------------------------
-          # Helper: tunggu OpenVPN benar-benar connected (baca log)
+          # Helper: tunggu OpenVPN connected (timeout 20 detik, deteksi error cepat)
           # -------------------------------------------------------------------
           wait_vpn_ready() {
-            local log="$1" timeout=45
+            local log="$1" timeout=20
             for _ in $(seq 1 "$timeout"); do
               if grep -q 'Initialization Sequence Completed' "$log" 2>/dev/null; then
                 return 0
               fi
-              if grep -qE 'AUTH_FAILED|TLS Error|Cannot resolve' "$log" 2>/dev/null; then
-                echo "OpenVPN error: $(grep -E 'AUTH_FAILED|TLS Error|Cannot resolve' "$log" | tail -1)"
+              # Deteksi error umum agar tidak menunggu timeout penuh
+              if grep -qE 'AUTH_FAILED|TLS Error|Cannot resolve|Connection refused' "$log" 2>/dev/null; then
+                echo "OpenVPN error: $(grep -E 'AUTH_FAILED|TLS Error|Cannot resolve|Connection refused' "$log" | tail -1)"
                 return 1
               fi
               sleep 1
             done
-            echo "Timeout menunggu OpenVPN connected."
+            echo "Timeout (${timeout}s) menunggu OpenVPN connected."
             return 1
           }
 
           # -------------------------------------------------------------------
-          # Helper: satu percobaan koneksi ke server
+          # Helper: satu percobaan koneksi ke server dengan parameter agresif
           # -------------------------------------------------------------------
           try_connect() {
             local ovpn="$1"
@@ -102,26 +103,32 @@ jobs:
 
             sudo pkill -x openvpn 2>/dev/null || true
             sudo ip link delete tun0 2>/dev/null || true
-            sleep 2
+            sleep 1
 
             local log="/tmp/openvpn.log"
             : > "$log"
 
+            # Parameter OpenVPN dioptimalkan untuk kecepatan
             sudo openvpn --config "$ovpn" \
               --daemon \
               --log "$log" \
-              --writepid /tmp/openvpn.pid || true
+              --writepid /tmp/openvpn.pid \
+              --connect-retry 1 2 \
+              --connect-timeout 5 \
+              --hand-window 10 \
+              --ping 2 \
+              --ping-restart 10 || true
 
             if ! wait_vpn_ready "$log"; then
               echo "--- Log OpenVPN (tail) ---"
-              tail -n 20 "$log" || true
+              tail -n 15 "$log" || true
               return 1
             fi
 
             # Cek interface tun0 punya IPv4
             if ! ip -4 addr show tun0 2>/dev/null | grep -q 'inet '; then
               echo "tun0 tidak punya IPv4 — koneksi gagal."
-              tail -n 20 "$log" || true
+              tail -n 15 "$log" || true
               return 1
             fi
 
@@ -141,7 +148,6 @@ jobs:
           # Alur utama: coba semua OVPN tersimpan → fallback fresh
           # -------------------------------------------------------------------
           connected=0
-
           patch_all
 
           shopt -s nullglob
@@ -150,14 +156,11 @@ jobs:
           done
           shopt -u nullglob
 
-          # Fallback: kalau semua gagal, ambil OVPN fresh dari VPNGate
           if [ "$connected" = "0" ]; then
             echo ""
             echo "Semua OVPN tersimpan gagal. Ambil fresh dari VPNGate..."
             python get_vpngate_ovpn.py || true
-
             patch_all
-
             shopt -s nullglob
             for ovpn in ovpn/*.ovpn; do
               if try_connect "$ovpn"; then connected=1; break; fi
@@ -168,17 +171,16 @@ jobs:
           if [ "$connected" = "0" ]; then
             echo ""
             echo "✗ Semua percobaan VPN gagal."
-            echo "--- Log OpenVPN terakhir ---"
-            tail -n 50 /tmp/openvpn.log || true
+            tail -n 30 /tmp/openvpn.log || true
             exit 1
           fi
 
       # =====================================================================
-      # Verifikasi akhir: pastikan Abema API bisa diakses dari IP ini
+      # VERIFIKASI API ABEMA
       # =====================================================================
       - name: Verify JP connection by hitting Abema API
         run: |
-          code=$(curl -s -m 20 -o /dev/null -w "%{http_code}" \
+          code=$(curl -s -m 15 -o /dev/null -w "%{http_code}" \
             "https://api.p-c3-e.abema-tv.com/v1/channels")
           echo "Abema API HTTP status: $code"
           if [ "$code" != "200" ]; then
@@ -188,7 +190,7 @@ jobs:
           echo "✓ Abema API reachable dari IP Jepang."
 
       # =====================================================================
-      # Jalankan generator playlist
+      # JALANKAN GENERATOR
       # =====================================================================
       - name: Run playlist generator
         run: python generate_abema_m3u.py
@@ -196,9 +198,10 @@ jobs:
           ABEMA_STATE_FILE: abema_state.json
           ABEMA_PLAYLIST_FILE: playlist.m3u
           ABEMA_MAX_KID_KEY: '48'
+          ABEMA_CONCURRENCY: '10'
 
       # =====================================================================
-      # Commit hasil (playlist, state, dan OVPN baru kalau ada refresh)
+      # COMMIT HASIL
       # =====================================================================
       - name: Commit playlist + state + (opsional) OVPN baru
         uses: stefanzweifel/git-auto-commit-action@v5
