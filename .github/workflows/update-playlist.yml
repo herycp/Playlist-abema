@@ -8,7 +8,6 @@ on:
 permissions:
   contents: write
 
-# Cegah dua run jalan bersamaan
 concurrency:
   group: update-playlist
   cancel-in-progress: false
@@ -16,7 +15,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 20       # Batas waktu aman
+    timeout-minutes: 20
 
     steps:
       - name: Checkout
@@ -95,7 +94,7 @@ jobs:
             local log="/tmp/openvpn.log"
             : > "$log"
 
-            # Parameter agresif untuk koneksi cepat
+            # Tambahan </dev/null dan &> /dev/null agar shell tidak menggantung
             sudo openvpn --config "$ovpn" \
               --daemon \
               --log "$log" \
@@ -104,7 +103,7 @@ jobs:
               --connect-timeout 5 \
               --hand-window 10 \
               --ping 2 \
-              --ping-restart 10 || true
+              --ping-restart 10 < /dev/null &> /dev/null || true
 
             if ! wait_vpn_ready "$log"; then
               echo "--- Log OpenVPN (tail) ---"
@@ -159,11 +158,11 @@ jobs:
           fi
 
       # =====================================================================
-      # VERIFIKASI API ABEMA
+      # VERIFIKASI API ABEMA (Dengan timeout ketat)
       # =====================================================================
       - name: Verify JP connection by hitting Abema API
         run: |
-          code=$(curl -s -m 15 -o /dev/null -w "%{http_code}" \
+          code=$(curl -s -m 10 -o /dev/null -w "%{http_code}" \
             "https://api.p-c3-e.abema-tv.com/v1/channels")
           echo "Abema API HTTP status: $code"
           if [ "$code" != "200" ]; then
@@ -184,6 +183,16 @@ jobs:
           ABEMA_CONCURRENCY: '10'
 
       # =====================================================================
+      # HENTIKAN VPN SEGERA SETELAH GENERATOR SELESAI
+      # =====================================================================
+      - name: Kill OpenVPN daemon
+        if: always()
+        run: |
+          echo "Menghentikan proses OpenVPN agar runner tidak menunggu..."
+          sudo pkill -x openvpn || true
+          sudo pkill -f "openvpn --config" || true
+
+      # =====================================================================
       # COMMIT HASIL
       # =====================================================================
       - name: Commit playlist + state + (opsional) OVPN baru
@@ -194,14 +203,3 @@ jobs:
           commit_user_name: 'github-actions[bot]'
           commit_user_email: 'github-actions[bot]@users.noreply.github.com'
           skip_dirty_check: false
-
-      # =====================================================================
-      # HENTIKAN PROSES VPN (Mengatasi selisih waktu eksekusi / hanging)
-      # =====================================================================
-      - name: Kill OpenVPN daemon
-        if: always() # Pastikan step ini tetap jalan meskipun step sebelumnya gagal
-        run: |
-          echo "Menghentikan proses OpenVPN..."
-          sudo pkill -x openvpn || true
-          sudo pkill -f "openvpn --config" || true
-          echo "OpenVPN dihentikan."
