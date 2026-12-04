@@ -16,7 +16,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 20       # Turunkan timeout karena proses sudah dioptimalkan
+    timeout-minutes: 20       # Batas waktu aman
 
     steps:
       - name: Checkout
@@ -35,16 +35,13 @@ jobs:
           sudo apt-get install -y openvpn curl iproute2
 
       # =====================================================================
-      # STEP KONEKSI VPN (Dioptimalkan untuk kecepatan)
+      # STEP KONEKSI VPN
       # =====================================================================
       - name: Connect to a JP VPNGate server
         shell: bash
         run: |
           set -u
 
-          # -------------------------------------------------------------------
-          # Patch .ovpn agar kompatibel dengan OpenVPN 2.6
-          # -------------------------------------------------------------------
           patch_ovpn() {
             local f="$1"
             grep -q '^data-ciphers' "$f" || \
@@ -61,9 +58,6 @@ jobs:
             shopt -u nullglob
           }
 
-          # -------------------------------------------------------------------
-          # Helper: ambil kode negara (timeout ketat 5 detik)
-          # -------------------------------------------------------------------
           get_country() {
             local c
             c=$(curl -s -m 5 https://ifconfig.co/country-iso 2>/dev/null | tr -d '[:space:]')
@@ -73,16 +67,12 @@ jobs:
             echo "$c"
           }
 
-          # -------------------------------------------------------------------
-          # Helper: tunggu OpenVPN connected (timeout 20 detik, deteksi error cepat)
-          # -------------------------------------------------------------------
           wait_vpn_ready() {
             local log="$1" timeout=20
             for _ in $(seq 1 "$timeout"); do
               if grep -q 'Initialization Sequence Completed' "$log" 2>/dev/null; then
                 return 0
               fi
-              # Deteksi error umum agar tidak menunggu timeout penuh
               if grep -qE 'AUTH_FAILED|TLS Error|Cannot resolve|Connection refused' "$log" 2>/dev/null; then
                 echo "OpenVPN error: $(grep -E 'AUTH_FAILED|TLS Error|Cannot resolve|Connection refused' "$log" | tail -1)"
                 return 1
@@ -93,9 +83,6 @@ jobs:
             return 1
           }
 
-          # -------------------------------------------------------------------
-          # Helper: satu percobaan koneksi ke server dengan parameter agresif
-          # -------------------------------------------------------------------
           try_connect() {
             local ovpn="$1"
             echo ""
@@ -108,7 +95,7 @@ jobs:
             local log="/tmp/openvpn.log"
             : > "$log"
 
-            # Parameter OpenVPN dioptimalkan untuk kecepatan
+            # Parameter agresif untuk koneksi cepat
             sudo openvpn --config "$ovpn" \
               --daemon \
               --log "$log" \
@@ -125,7 +112,6 @@ jobs:
               return 1
             fi
 
-            # Cek interface tun0 punya IPv4
             if ! ip -4 addr show tun0 2>/dev/null | grep -q 'inet '; then
               echo "tun0 tidak punya IPv4 — koneksi gagal."
               tail -n 15 "$log" || true
@@ -144,9 +130,6 @@ jobs:
             return 1
           }
 
-          # -------------------------------------------------------------------
-          # Alur utama: coba semua OVPN tersimpan → fallback fresh
-          # -------------------------------------------------------------------
           connected=0
           patch_all
 
@@ -211,3 +194,14 @@ jobs:
           commit_user_name: 'github-actions[bot]'
           commit_user_email: 'github-actions[bot]@users.noreply.github.com'
           skip_dirty_check: false
+
+      # =====================================================================
+      # HENTIKAN PROSES VPN (Mengatasi selisih waktu eksekusi / hanging)
+      # =====================================================================
+      - name: Kill OpenVPN daemon
+        if: always() # Pastikan step ini tetap jalan meskipun step sebelumnya gagal
+        run: |
+          echo "Menghentikan proses OpenVPN..."
+          sudo pkill -x openvpn || true
+          sudo pkill -f "openvpn --config" || true
+          echo "OpenVPN dihentikan."
