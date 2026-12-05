@@ -4747,11 +4747,6 @@
       "data_sig": "dd58a296c8956bd1fd827bd4368802d37ebdfde10959018f30c6c48bfbca3266",
       "kid_key_list": [
         {
-          "kid": "t4BZYDHhSmSQCk_jN5CFdA",
-          "k": "JgT6X8-mQuquNYCCl8K-Bw",
-          "kty": "oct"
-        },
-        {
           "kid": "EheotHZ0SEmPVJIAPTfjXg",
           "k": "7t9xwwxaTAWRlEcoOOlLsw",
           "kty": "oct"
@@ -4984,6 +4979,11 @@
         {
           "kid": "2mHebOhDRsC1gjZqFaoPmg",
           "k": "BDFX45kfT-O7odmNmdJf0Q",
+          "kty": "oct"
+        },
+        {
+          "kid": "DUe4DZnpRne2kPmqSTnWqg",
+          "k": "iWa8jMDDT7icRl0umu5IZw",
           "kty": "oct"
         }
       ]
@@ -9783,7 +9783,13 @@
       "logo_url": "https://image.p-c2-x.abema-tv.com/image/channels/mahjong-2/logo.png",
       "mpd_url": "https://linear-abematv.akamaized.net/channel/mahjong-2/manifest.mpd",
       "data_sig": "0d1e626772c0d0e17e0088dcac8fd4574f9d659d4779bbffbc8077384e87fcec",
-      "kid_key_list": []
+      "kid_key_list": [
+        {
+          "kid": "SZHjbvf0SzGKIaKp6HjTMg",
+          "k": "7nswhrc-Tietj2N9Lr4B5w",
+          "kty": "oct"
+        }
+      ]
     },
     "motor-sport": {
       "id": "motor-sport",
