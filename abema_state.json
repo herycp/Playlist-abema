@@ -1259,11 +1259,6 @@
       "data_sig": "aba5ba811b02995c209f59c7a72de4c34066cc24a3f0292318ac8ab3455c8ac4",
       "kid_key_list": [
         {
-          "kid": "2KkzBGVOTvOzNDgFwssLqQ",
-          "k": "iCMBY0MRQY-o8UmID4ODvw",
-          "kty": "oct"
-        },
-        {
           "kid": "JHXPYNTjTwGU4iUlZZ2L7w",
           "k": "NLSnL2kLTbyvFaRl3At3QQ",
           "kty": "oct"
@@ -1496,6 +1491,11 @@
         {
           "kid": "7OA5tPzoTHu0xMcX3XNU0A",
           "k": "WCUvptIbT0iXDec5MsqhrQ",
+          "kty": "oct"
+        },
+        {
+          "kid": "jFQyEt78SJ2cLEDD5bDuuw",
+          "k": "4Z-Rn5fOT4-nC9JD223k2Q",
           "kty": "oct"
         }
       ]
@@ -4747,11 +4747,6 @@
       "data_sig": "dd58a296c8956bd1fd827bd4368802d37ebdfde10959018f30c6c48bfbca3266",
       "kid_key_list": [
         {
-          "kid": "NIo7iq8nQ9eFPjCJkzZzcA",
-          "k": "Du0ma_ltT4-M_AfOqY2rGQ",
-          "kty": "oct"
-        },
-        {
           "kid": "JmJchKkRQI2atTZXc2qtrA",
           "k": "zd_-1oGlQjuEgVhGLKVS9w",
           "kty": "oct"
@@ -4984,6 +4979,11 @@
         {
           "kid": "yuTmqSsDQ2OIQ47E9X_uXQ",
           "k": "AnenOdzcR_S7RTwf6hjg4g",
+          "kty": "oct"
+        },
+        {
+          "kid": "WHvSRKyCTmGtd-p5jJ0IFQ",
+          "k": "AJHYJBW8S1SB1fbyHChHkA",
           "kty": "oct"
         }
       ]
@@ -9766,6 +9766,15 @@
         }
       ]
     },
+    "mahjong-2": {
+      "id": "mahjong-2",
+      "name": "Mahjong 2 (麻雀チャンネル2)",
+      "api_name": "麻雀チャンネル2",
+      "logo_url": "https://image.p-c2-x.abema-tv.com/image/channels/mahjong-2/logo.png",
+      "mpd_url": "https://linear-abematv.akamaized.net/channel/mahjong-2/manifest.mpd",
+      "data_sig": "0d1e626772c0d0e17e0088dcac8fd4574f9d659d4779bbffbc8077384e87fcec",
+      "kid_key_list": []
+    },
     "motor-sport": {
       "id": "motor-sport",
       "name": "Motor Sport (MOTOR SPORTチャンネル)",
@@ -9829,11 +9838,6 @@
       "mpd_url": "https://linear-abematv.akamaized.net/channel/njpw/manifest.mpd",
       "data_sig": "89b0a40dd120459264d9cb0e3ffaeb0c7091fea075f54e855e706ae0e889e701",
       "kid_key_list": [
-        {
-          "kid": "mFokvBw8QMy4JATpuT97YA",
-          "k": "fl5nvsltRRecKa8WBhVTwA",
-          "kty": "oct"
-        },
         {
           "kid": "yy7CPoCYSESPxXUiwbk0Gw",
           "k": "w45SrrEJQfibGtPvQmkm-Q",
@@ -10067,6 +10071,11 @@
         {
           "kid": "kBRJYkdQSaSCU9hL5gKgRQ",
           "k": "gfBwyTgDQeGncRm2Xhu-dA",
+          "kty": "oct"
+        },
+        {
+          "kid": "LdwDblvJTKehhtf5YCbfJQ",
+          "k": "SqSAl89rQVS1ztfdH82TPA",
           "kty": "oct"
         }
       ]
