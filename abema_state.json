@@ -4645,6 +4645,11 @@
           "kid": "KmPH4JGLTvSFA_AoagrsGw",
           "k": "qAcAxpmlQh-uVhDjc1d4qA",
           "kty": "oct"
+        },
+        {
+          "kid": "lgL7tFt3SROhbAQmipya8w",
+          "k": "girUDgrQQx2bAZCv1Jr2vw",
+          "kty": "oct"
         }
       ]
     },
@@ -4656,11 +4661,6 @@
       "mpd_url": "https://linear-abematv.akamaized.net/channel/chinese-drama/manifest.mpd",
       "data_sig": "f24321106d2067f9ba2344377dbd65f58dcdfd166ab07c74ece71247b83c60ba",
       "kid_key_list": [
-        {
-          "kid": "GXHh3sR-TGWUgSdONYtUUw",
-          "k": "v-qk3RihRaKoqqh9is8VCw",
-          "kty": "oct"
-        },
         {
           "kid": "KPoKQcXeRjKFzNgrdmB64g",
           "k": "Y9sZAkSGQLibwbDyJ83yPA",
@@ -4894,6 +4894,11 @@
         {
           "kid": "g3oUxdXoQLaZ378n1I04CA",
           "k": "smCTIvqHTduUuj-eGcASXg",
+          "kty": "oct"
+        },
+        {
+          "kid": "dZKh2rnATu2W58DOzMnXPA",
+          "k": "8bzrkEXERnWVHexQqmPWgQ",
           "kty": "oct"
         }
       ]
