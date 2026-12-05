@@ -2647,11 +2647,6 @@
       "data_sig": "b4dec17b5b5f3d7efa1f78aaf2ef2062e42f02ed77929f207d29d24b93e36018",
       "kid_key_list": [
         {
-          "kid": "Bd55_B9CT2C0g-2iyo_faw",
-          "k": "qtV8BBrOQiGInfrCXsrA_g",
-          "kty": "oct"
-        },
-        {
           "kid": "afSqF305SMCAJv9LhA5ZTA",
           "k": "XZtJw3xXT_SAuSRzfbMRKw",
           "kty": "oct"
@@ -2885,6 +2880,11 @@
           "kid": "7VzLnbiNTleMlmACLcZWIg",
           "k": "MsVBITQSTPeRkloRg_bfog",
           "kty": "oct"
+        },
+        {
+          "kid": "xSpGbC1XSzKReq_mVBefrg",
+          "k": "YAzwC27lQsuJUbZUWl4qVg",
+          "kty": "oct"
         }
       ]
     },
@@ -2896,11 +2896,6 @@
       "mpd_url": "https://linear-abematv.akamaized.net/channel/asia-drama-2/manifest.mpd",
       "data_sig": "c57cb8e33ec31f3e07d3a97587b348ac4f4c4a1d1c230dae382af5d5bd1ddaff",
       "kid_key_list": [
-        {
-          "kid": "nKizoRIiTPuQh_-WLppa7Q",
-          "k": "r8O1TxO5Rdy7jg5yjywBoA",
-          "kty": "oct"
-        },
         {
           "kid": "3EhZy1vCTti5HHBQfvQSQg",
           "k": "NEDuqg4WTIexUKRjn8C5Mw",
@@ -3134,6 +3129,11 @@
         {
           "kid": "oM4efdxhRIOzfynX0rBU-Q",
           "k": "4-Ue-bUvTI23PKdrKQlFQg",
+          "kty": "oct"
+        },
+        {
+          "kid": "xLro4MoTQ5ynOHvWZ-pdLg",
+          "k": "-Q06hjx9Qae6IfQwS59E4w",
           "kty": "oct"
         }
       ]
@@ -10300,11 +10300,6 @@
       "data_sig": "42edc072c8c9608ae075b26b03e691200023d8c96beee7a1923792bafde5a14f",
       "kid_key_list": [
         {
-          "kid": "R-KXHHtDR3WfeL9Zq8KdRg",
-          "k": "UOzL64g1QEWR2dTsbQiihg",
-          "kty": "oct"
-        },
-        {
           "kid": "Zc3cD8_kSh-pizLkBx6QbA",
           "k": "LR6-ErqhScSxieQUoZa9jw",
           "kty": "oct"
@@ -10537,6 +10532,11 @@
         {
           "kid": "wohB-fTiR1emv8ZzCPzGFQ",
           "k": "Lxy3QbGwTfaAJSnMu6WRCA",
+          "kty": "oct"
+        },
+        {
+          "kid": "Ngnm3ItMRLGjXMLit6iuMQ",
+          "k": "S1aK9RPfSwC1grU7iZox9Q",
           "kty": "oct"
         }
       ]
