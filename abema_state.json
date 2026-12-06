@@ -5002,11 +5002,6 @@
       "data_sig": "dd58a296c8956bd1fd827bd4368802d37ebdfde10959018f30c6c48bfbca3266",
       "kid_key_list": [
         {
-          "kid": "S71uqrw9Q7iW8H_3AXjcRg",
-          "k": "JXdiZyWrR9S1FqoPI_6kYw",
-          "kty": "oct"
-        },
-        {
           "kid": "PgOKCPOVRCqtmeFhzqYTSg",
           "k": "CugYboWVQn2LQtYeR5bMhQ",
           "kty": "oct"
@@ -5239,6 +5234,11 @@
         {
           "kid": "OlvGCIg0SdCJvPeRrDlJbw",
           "k": "vmfGbpUrSa6JjsMHRL6ZVw",
+          "kty": "oct"
+        },
+        {
+          "kid": "EqECSFWwQTOg_RYyqENY_Q",
+          "k": "fDkG0pWBTX2sstMMY5SW5g",
           "kty": "oct"
         }
       ]
@@ -10361,21 +10361,6 @@
         }
       ]
     },
-    "mahjong-2": {
-      "id": "mahjong-2",
-      "name": "Mahjong 2 (麻雀チャンネル2)",
-      "api_name": "麻雀チャンネル2",
-      "logo_url": "https://image.p-c2-x.abema-tv.com/image/channels/mahjong-2/logo.png",
-      "mpd_url": "https://linear-abematv.akamaized.net/channel/mahjong-2/manifest.mpd",
-      "data_sig": "0d1e626772c0d0e17e0088dcac8fd4574f9d659d4779bbffbc8077384e87fcec",
-      "kid_key_list": [
-        {
-          "kid": "sbXzX_BASQaZGi1n9GRBeg",
-          "k": "d4R2J0cCSSuu-M10cO2szA",
-          "kty": "oct"
-        }
-      ]
-    },
     "motor-sport": {
       "id": "motor-sport",
       "name": "Motor Sport (MOTOR SPORTチャンネル)",
@@ -10459,11 +10444,6 @@
       "mpd_url": "https://linear-abematv.akamaized.net/channel/njpw/manifest.mpd",
       "data_sig": "89b0a40dd120459264d9cb0e3ffaeb0c7091fea075f54e855e706ae0e889e701",
       "kid_key_list": [
-        {
-          "kid": "361COq3RSCysk0sVqN1Vug",
-          "k": "amFUwCzyT5u4OSuhZnNK9A",
-          "kty": "oct"
-        },
         {
           "kid": "38OqupG7QDq0xD0Vt2sMiw",
           "k": "TExfCRc9RcmIRkbaXrcRqA",
@@ -10697,6 +10677,11 @@
         {
           "kid": "n75jmHNXQYuoYV_JTgioaw",
           "k": "oMVD8hlXSHu_JzPZa02NxA",
+          "kty": "oct"
+        },
+        {
+          "kid": "VWqtae3dSRuWzS6m4kb85g",
+          "k": "PTkd5aD4ScSbwv2ZuOmNhA",
           "kty": "oct"
         }
       ]
