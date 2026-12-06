@@ -759,11 +759,6 @@
       "data_sig": "f2a1edb8406f7d1b1d20d78709b45440c3eae87957cd1c2d20121744b2ad7aab",
       "kid_key_list": [
         {
-          "kid": "J8NSuh-4RyCFRXRVLNQr2w",
-          "k": "k_mfd_M8RlKe1rFq8aFT_w",
-          "kty": "oct"
-        },
-        {
           "kid": "d1GQ8sKjRVCQVKEegOgdzQ",
           "k": "RRfdKIv_QxylO1R0cOqbLg",
           "kty": "oct"
@@ -996,6 +991,11 @@
         {
           "kid": "NH9EsJyJR0W1iGAjK3FK9w",
           "k": "UcqErzQ2Rv6sHChA50M4eg",
+          "kty": "oct"
+        },
+        {
+          "kid": "y3yuCk7KQ0iiAKRVVwMrqw",
+          "k": "FJnFNqhLTV6nb3VVdgCOGQ",
           "kty": "oct"
         }
       ]
@@ -4757,11 +4757,6 @@
       "data_sig": "a343219377a0cbf628c30588facc750208624286754dc39719f26d983d624bae",
       "kid_key_list": [
         {
-          "kid": "xLFrVb4ARt6YwpThUCKQqA",
-          "k": "DmNHwN-DQT2Rgoj80Ze9aw",
-          "kty": "oct"
-        },
-        {
           "kid": "krFCs-PIT32t1nR3KnoyGA",
           "k": "RwuUhQVmRzCdAxs4uyG5tQ",
           "kty": "oct"
@@ -4995,6 +4990,11 @@
           "kid": "kW0I5deYSD6EJuSxcQQhPQ",
           "k": "KVbF--NNSZ21FaRPwEyoIw",
           "kty": "oct"
+        },
+        {
+          "kid": "G2Bgb2y-QumadgKzEHk8_Q",
+          "k": "IpLdHgfQTe-yG5kINvRCug",
+          "kty": "oct"
         }
       ]
     },
@@ -5006,11 +5006,6 @@
       "mpd_url": "https://linear-abematv.akamaized.net/channel/chiikawa/manifest.mpd",
       "data_sig": "dd58a296c8956bd1fd827bd4368802d37ebdfde10959018f30c6c48bfbca3266",
       "kid_key_list": [
-        {
-          "kid": "HCMMxS2QTZ-A4VoNGqVBJw",
-          "k": "7vpKOyMKR5ejJgTQULMN-w",
-          "kty": "oct"
-        },
         {
           "kid": "s41Zy0fiQBeWsQ50vi63Hw",
           "k": "4dQzJqR2SiOdHOziohNbBQ",
@@ -5244,6 +5239,11 @@
         {
           "kid": "kikZEEDVSvifwQIaC7SCjg",
           "k": "i-IDETpNTfy3puMkqVr8kQ",
+          "kty": "oct"
+        },
+        {
+          "kid": "vri9C1HKQ8OKwmYjagWXoQ",
+          "k": "Cq-8Yv79RAi0pCLXtshsyQ",
           "kty": "oct"
         }
       ]
@@ -6022,11 +6022,6 @@
       "data_sig": "73fab84964d187f9918908701968a0752c2f3636f9e5b78359c8aa4ea488dcfe",
       "kid_key_list": [
         {
-          "kid": "-BDprmn9RUC_z4HDBmk2jQ",
-          "k": "GUQTBbj2TTuXfTRTfugoAg",
-          "kty": "oct"
-        },
-        {
           "kid": "wDafbvd2QNqDSQtDh2AROA",
           "k": "y4FALMrwQkyLDJPnnhcJ0g",
           "kty": "oct"
@@ -6259,6 +6254,11 @@
         {
           "kid": "uDnLbhBySX2j-XORTb28nQ",
           "k": "-k1jp_d0Tty2-oBn_4vVsg",
+          "kty": "oct"
+        },
+        {
+          "kid": "3Y9H4lEKTEmcvuIk3qRQQg",
+          "k": "DJmquFSZSN-Xwrod5-hrig",
           "kty": "oct"
         }
       ]
@@ -10362,66 +10362,6 @@
         {
           "kid": "zTF5OgmWTuGY8wqz3qsCHw",
           "k": "TNvA5VFqQeWhB3bRN81KvA",
-          "kty": "oct"
-        }
-      ]
-    },
-    "motor-sport": {
-      "id": "motor-sport",
-      "name": "Motor Sport (MOTOR SPORTチャンネル)",
-      "api_name": "MOTOR SPORTチャンネル",
-      "logo_url": "https://image.p-c2-x.abema-tv.com/image/channels/motor-sport/logo.png",
-      "mpd_url": "https://linear-abematv.akamaized.net/channel/motor-sport/manifest.mpd",
-      "data_sig": "d3f4647f1c6cf36dd7a5e65676c96700e88a74d8dda0d924a7ec342569f3606c",
-      "kid_key_list": [
-        {
-          "kid": "uxO_gbiOSM63Lqr1X40qig",
-          "k": "QfUPtANyRter1F0cQ_qZcg",
-          "kty": "oct"
-        },
-        {
-          "kid": "KuhrGuUKQ86o_Z7hQwmc7Q",
-          "k": "GcAhh6UcRECKvoSDOLz7HA",
-          "kty": "oct"
-        },
-        {
-          "kid": "hmUcN4GbShSmTc4-cV89ZQ",
-          "k": "HElhXrjtSGiv8MRqqmz1Yw",
-          "kty": "oct"
-        },
-        {
-          "kid": "QQg34bNJQLSMYwjyTxfuJA",
-          "k": "wokjWtFjTSmLcGOip0Rcgw",
-          "kty": "oct"
-        },
-        {
-          "kid": "pryjUaKSSU6ITxXRJBZ9Eg",
-          "k": "p3lafSSoTgSYd-JqI1X2nA",
-          "kty": "oct"
-        },
-        {
-          "kid": "TUwK96F_S-Cnw9SZVJnCBA",
-          "k": "Ip7k7m7gRB2HYcCyxIp0Fw",
-          "kty": "oct"
-        },
-        {
-          "kid": "8iW4I-C-RBS7hAt_i11dNQ",
-          "k": "g03jxheuRBGhgGZwm_VQ5w",
-          "kty": "oct"
-        },
-        {
-          "kid": "Z25CfsfZSMicyoSM01UnHQ",
-          "k": "fVt25NYMSoSS5mGdhLKo6g",
-          "kty": "oct"
-        },
-        {
-          "kid": "a8gvbbasRyy8lZbQAxfkaQ",
-          "k": "RcFIRDf4QWuacKKSIKdRlQ",
-          "kty": "oct"
-        },
-        {
-          "kid": "7JSx17_LR0CEJzQEuSF7tQ",
-          "k": "0VncH8SATma0GEc8nMM4yw",
           "kty": "oct"
         }
       ]
