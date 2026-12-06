@@ -2499,11 +2499,6 @@
       "data_sig": "b0f1dbbf18f7022780d1a1abcc7e9eed311e556051b76d239b50860b4cd5d62e",
       "kid_key_list": [
         {
-          "kid": "Th9KIlcpRQSYlxXYfcv53A",
-          "k": "0b8GV-KISM-cNf4_UDBUUw",
-          "kty": "oct"
-        },
-        {
           "kid": "_--SgdE4TC2Mb3Ya0oEu4g",
           "k": "GYDiUH-IR5WNjD5Ukcernw",
           "kty": "oct"
@@ -2736,6 +2731,11 @@
         {
           "kid": "ju5YBzI1SLWtJpRozOFy9A",
           "k": "ko5ak6A2Q-SEs4WzzEIytA",
+          "kty": "oct"
+        },
+        {
+          "kid": "JP5YQgw6QaG684R31BG4eA",
+          "k": "M3-offc8SGGhtWXf0DJ2rg",
           "kty": "oct"
         }
       ]
@@ -3767,11 +3767,6 @@
       "data_sig": "5c02a4105343ff2795a237f9fef2b69d038bc6101261156593747ab9d81d8dae",
       "kid_key_list": [
         {
-          "kid": "1RLw7Y4zSfGUV3EWfKpMVQ",
-          "k": "muxlW83ETlSCOM3RpGzfSg",
-          "kty": "oct"
-        },
-        {
           "kid": "JG_VS0oMRu6Vwgm1e9OJrA",
           "k": "o7tzo-SgSTyBvP0-lHyYrA",
           "kty": "oct"
@@ -4004,6 +3999,11 @@
         {
           "kid": "KhzEsAboQraELL-yK69lUg",
           "k": "ZArV7FFiQFuZu9Ss_iSAqg",
+          "kty": "oct"
+        },
+        {
+          "kid": "LgTn4dg2Tb2NoyT7b77DfQ",
+          "k": "_N5dUz5SQ7G5dQIvjNjVhg",
           "kty": "oct"
         }
       ]
@@ -4710,6 +4710,11 @@
           "kid": "6NFzqq_vSRupfa-BqHYANA",
           "k": "cTwdcVdEQgOaPRW4ZTTELg",
           "kty": "oct"
+        },
+        {
+          "kid": "1RUD0KW8QbGNffnxARlXAA",
+          "k": "z_BaxhieSEeOo369JrrW1A",
+          "kty": "oct"
         }
       ]
     },
@@ -4972,11 +4977,6 @@
       "data_sig": "dd58a296c8956bd1fd827bd4368802d37ebdfde10959018f30c6c48bfbca3266",
       "kid_key_list": [
         {
-          "kid": "sSwm_YdgR1WOh_YNR7Qtzw",
-          "k": "6sPel8mtRoSHTqoNJPxdjw",
-          "kty": "oct"
-        },
-        {
           "kid": "MqDGVISQTMO0KnEAAOsutA",
           "k": "xOp2s13mQv2IMtDYfWXAuw",
           "kty": "oct"
@@ -5209,6 +5209,11 @@
         {
           "kid": "GvYmKeGZRmm5u52DU9Qkgw",
           "k": "mzGRbi01RJGQxRkfjmNRqw",
+          "kty": "oct"
+        },
+        {
+          "kid": "-92ZffV4S5-s2yBzm0TQwg",
+          "k": "GJ9JuT2RRbeuN3-_MaY5tA",
           "kty": "oct"
         }
       ]
@@ -10328,7 +10333,13 @@
       "logo_url": "https://image.p-c2-x.abema-tv.com/image/channels/mahjong-2/logo.png",
       "mpd_url": "https://linear-abematv.akamaized.net/channel/mahjong-2/manifest.mpd",
       "data_sig": "0d1e626772c0d0e17e0088dcac8fd4574f9d659d4779bbffbc8077384e87fcec",
-      "kid_key_list": []
+      "kid_key_list": [
+        {
+          "kid": "sbXzX_BASQaZGi1n9GRBeg",
+          "k": "d4R2J0cCSSuu-M10cO2szA",
+          "kty": "oct"
+        }
+      ]
     },
     "motor-sport": {
       "id": "motor-sport",
