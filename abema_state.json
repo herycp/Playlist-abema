@@ -3542,11 +3542,6 @@
       "data_sig": "3a90baa2889b958c0cee6500418d1d4e2b795c0f154b44b31c29d8b3a6bcecfa",
       "kid_key_list": [
         {
-          "kid": "IKgY-7cET6u_D4rz7oRxug",
-          "k": "e0S6nOpcTe6oqvGgRzuV5A",
-          "kty": "oct"
-        },
-        {
           "kid": "amhCNi-pSKKOrWd_aEnChw",
           "k": "Rzk6nsEjRHOiGsDnhgHIWw",
           "kty": "oct"
@@ -3779,6 +3774,11 @@
         {
           "kid": "dIvMgwDNTH6PnOFsk4ZDCw",
           "k": "r1cM5eXERseZdKQDy4B0WQ",
+          "kty": "oct"
+        },
+        {
+          "kid": "kOP6UlqyRCCWO73sAWjJJg",
+          "k": "IxjhSna_SRabezIcc6j47Q",
           "kty": "oct"
         }
       ]
@@ -10065,11 +10065,6 @@
       "data_sig": "08e8c8194c4cb36923b912f86aa7067c0986459a01fe512da785bf5b9d13d087",
       "kid_key_list": [
         {
-          "kid": "EfI7_8ViSwuovPTyDibYog",
-          "k": "_O9jJIvCQJaNbvTCeiSVGQ",
-          "kty": "oct"
-        },
-        {
           "kid": "1cUfVQmjSmWomY3oOWOryA",
           "k": "cuqTRVk0Td65RzkanORh0g",
           "kty": "oct"
@@ -10303,6 +10298,11 @@
           "kid": "6oL5BVRAQbiXGwTZABxvEg",
           "k": "vASmM8CmTki_EbQvOaBX7g",
           "kty": "oct"
+        },
+        {
+          "kid": "PDdwIzFgSuKoGK7xCMtwIA",
+          "k": "oqvNgn_qSAW0BXGsZVJm4g",
+          "kty": "oct"
         }
       ]
     },
@@ -10329,11 +10329,6 @@
       "mpd_url": "https://linear-abematv.akamaized.net/channel/njpw/manifest.mpd",
       "data_sig": "89b0a40dd120459264d9cb0e3ffaeb0c7091fea075f54e855e706ae0e889e701",
       "kid_key_list": [
-        {
-          "kid": "TPzAMVn1Q6WZCm2NqoUmwg",
-          "k": "ZeuaUefYRJeQCq9GVBxxgQ",
-          "kty": "oct"
-        },
         {
           "kid": "Uzg9t4YnR4WjWMrvL1Y47g",
           "k": "fTvcswn0Q5iOryr1X8wjlQ",
@@ -10567,6 +10562,11 @@
         {
           "kid": "81z05W_NR_mLy6MPQZj2kA",
           "k": "kIIaTVX1T6KD3nKreja3zA",
+          "kty": "oct"
+        },
+        {
+          "kid": "cEPegySmQPSuc1oM0SG5HQ",
+          "k": "8E1qFNw2RXC-1SOA5VSMyQ",
           "kty": "oct"
         }
       ]
