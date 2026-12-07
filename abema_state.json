@@ -759,11 +759,6 @@
       "data_sig": "f2a1edb8406f7d1b1d20d78709b45440c3eae87957cd1c2d20121744b2ad7aab",
       "kid_key_list": [
         {
-          "kid": "mCy33tBCSSOsiAmK61ppqg",
-          "k": "G2SCVaJ9SdCfdv6VernDcg",
-          "kty": "oct"
-        },
-        {
           "kid": "XfUXIcY1QmCPXfD7Ke2IuA",
           "k": "WObsnXtDRjCLWHmknryBPw",
           "kty": "oct"
@@ -997,6 +992,11 @@
           "kid": "otQjvOdhQxC5nc5PnqdLEg",
           "k": "6TxzVoYbQmiPuPMNS20CNw",
           "kty": "oct"
+        },
+        {
+          "kid": "rLASS8xSTgqgfltSktACoQ",
+          "k": "FZAS9-BHQ6mDOI_P1lpD3A",
+          "kty": "oct"
         }
       ]
     },
@@ -1008,11 +1008,6 @@
       "mpd_url": "https://linear-abematv.akamaized.net/channel/abema-anime-2/manifest.mpd",
       "data_sig": "73f40ba439f2a2e201fadba2d3def3b69301df700086833d07ddd7974dbd6985",
       "kid_key_list": [
-        {
-          "kid": "lyAJdUd_SN6D5rs0TUm6vA",
-          "k": "GRqVgvRlRZC_6s1n7FKVjg",
-          "kty": "oct"
-        },
         {
           "kid": "FlE-CburRh6nvuYmmbZJVw",
           "k": "gllddDLfS1SS09GV_-_KSA",
@@ -1246,6 +1241,11 @@
         {
           "kid": "jr4l_BLYSma0zHeRwyeF6g",
           "k": "I-fn-_0BQzmahpu8iiKyDg",
+          "kty": "oct"
+        },
+        {
+          "kid": "RddGJWpeRfeHrwFfQpUIyQ",
+          "k": "smH98qFDQYKUa67YDzx5ew",
           "kty": "oct"
         }
       ]
@@ -7176,11 +7176,6 @@
       "data_sig": "acfaff4cd9e207cf034ff4b4e90139f4148e046198c116b0f8a053ddd9511db1",
       "kid_key_list": [
         {
-          "kid": "MXPmDY-BSL6jApAinafgkQ",
-          "k": "r-qk0zfoQJyDbT0-Rjq9qg",
-          "kty": "oct"
-        },
-        {
           "kid": "vUQ8c2cIRQum1MFbRzg-Yw",
           "k": "_DjZf_CMShOuewOuvrm7IQ",
           "kty": "oct"
@@ -7413,6 +7408,11 @@
         {
           "kid": "kG9USdgbT6SB8N91_INCgQ",
           "k": "Iv8aLwq8TEiTK36pcQNE1A",
+          "kty": "oct"
+        },
+        {
+          "kid": "YmCJq3hoSkqGPfXN1Sr8dg",
+          "k": "tTYiGOTWSCCwvJ7d-1ycdA",
           "kty": "oct"
         }
       ]
@@ -10495,6 +10495,15 @@
           "kty": "oct"
         }
       ]
+    },
+    "mahjong-2": {
+      "id": "mahjong-2",
+      "name": "Mahjong 2 (麻雀チャンネル2)",
+      "api_name": "麻雀チャンネル2",
+      "logo_url": "https://image.p-c2-x.abema-tv.com/image/channels/mahjong-2/logo.png",
+      "mpd_url": "https://linear-abematv.akamaized.net/channel/mahjong-2/manifest.mpd",
+      "data_sig": "0d1e626772c0d0e17e0088dcac8fd4574f9d659d4779bbffbc8077384e87fcec",
+      "kid_key_list": []
     },
     "news-plus": {
       "id": "news-plus",
