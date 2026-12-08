@@ -2,159 +2,10 @@ name: Update Abema Playlist (JP VPN)
 
 on:
   schedule:
-    - cron: '*/30 * * * *'    # Setiap 30 menit
-  workflow_dispatch:          # Bisa dijalankan manual
-
-permissions:
-  contents: write
-
-concurrency:
-  group: update-playlist
-  cancel-in-progress: false
-
-jobs:
-  update:
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
-          sudo apt-get update
-          sudo apt-get install -y openvpn curl iproute2
-
-      # =====================================================================
-      # STEP KONEKSI VPN
-      # =====================================================================
-      - name: Connect to a JP VPNGate server
-        shell: bash
-        run: |
-          set -u
-
-          patch_ovpn() {
-            local f="$1"
-            grep -q '^data-ciphers' "$f" || \
-              echo 'data-ciphers AES-256-GCM:AES-128-GCM:AES-128-CBC' >> "$f"
-            grep -q '^cipher ' "$f" || \
-              echo 'cipher AES-128-CBC' >> "$f"
-            echo 'pull-filter ignore "route-ipv6"' >> "$f"
-            echo 'pull-filter ignore "ifconfig-ipv6"' >> "$f"
-          }
-
-          patch_all() {
-            shopt -s nullglob
-            for f in ovpn/*.ovpn; do patch_ovpn "$f"; done
-            shopt -u nullglob
-          }
-
-          get_country() {
-            local c
-            c=$(curl -s -m 5 https://ifconfig.co/country-iso 2>/dev/null | tr -d '[:space:]')
-            if [ -z "$c" ] || [ ${#c} -ne 2 ]; then
-              c=$(curl -s -m 5 https://ipapi.co/country/ 2>/dev/null | tr -d '[:space:]')
-            fi
-            echo "$c"
-          }
-
-          wait_vpn_ready() {
-            local log="$1" timeout=20
-            for _ in $(seq 1 "$timeout"); do
-              if grep -q 'Initialization Sequence Completed' "$log" 2>/dev/null; then
-                return 0
-              fi
-              if grep -qE 'AUTH_FAILED|TLS Error|Cannot resolve|Connection refused' "$log" 2>/dev/null; then
-                echo "OpenVPN error: $(grep -E 'AUTH_FAILED|TLS Error|Cannot resolve|Connection refused' "$log" | tail -1)"
-                return 1
-              fi
-              sleep 1
-            done
-            echo "Timeout (${timeout}s) menunggu OpenVPN connected."
-            return 1
-          }
-
-          try_connect() {
-            local ovpn="$1"
-            echo ""
-            echo "=== Mencoba $ovpn ==="
-
-            sudo pkill -x openvpn 2>/dev/null || true
-            sudo ip link delete tun0 2>/dev/null || true
-            sleep 1
-
-            local log="/tmp/openvpn.log"
-            : > "$log"
-
-            # Tambahan </dev/null dan &> /dev/null agar shell tidak menggantung
-            sudo openvpn --config "$ovpn" \
-              --daemon \
-              --log "$log" \
-              --writepid /tmp/openvpn.pid \
-              --connect-retry 1 2 \
-              --connect-timeout 5 \
-              --hand-window 10 \
-              --ping 2 \
-              --ping-restart 10 < /dev/null &> /dev/null || true
-
-            if ! wait_vpn_ready "$log"; then
-              echo "--- Log OpenVPN (tail) ---"
-              tail -n 15 "$log" || true
-              return 1
-            fi
-
-            if ! ip -4 addr show tun0 2>/dev/null | grep -q 'inet '; then
-              echo "tun0 tidak punya IPv4 — koneksi gagal."
-              tail -n 15 "$log" || true
-              return 1
-            fi
-
-            local country
-            country=$(get_country)
-            echo "IP country: '${country:-unknown}'"
-
-            if [ "$country" = "JP" ]; then
-              echo "✓ Terhubung ke Jepang via $ovpn"
-              return 0
-            fi
-            echo "✗ Bukan Jepang (${country:-unknown})"
-            return 1
-          }
-
-          connected=0
-          patch_all
-
-          shopt -s nullglob
-          for ovpn in ovpn/*.ovpn; do
-            if try_connect "$ovpn"; then connected=1; break; fi
-          done
-          shopt -u nullglob
-
-          if [ "$connected" = "0" ]; then
-            echo ""
-            echo "Semua OVPN tersimpan gagal. Ambil fresh dari VPNGate..."
-            python get_vpngate_ovpn.py || true
-            patch_all
-            shopt -s nullglob
-            for ovpn in ovpn/*.ovpn; do
-              if try_connect "$ovpn"; then connected=1; break; fi
-            done
-name: Update Abema Playlist (JP VPN)
-
-on:
-  schedule:
-    - cron: '*/30 * * * *'    # Cron GitHub Actions setiap 30 menit
-  workflow_dispatch:          # Manual / cron pihak ketiga via workflow_dispatch
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
   repository_dispatch:
-    types: [run-worker]       # Pemicu estafet otomatis & cron pihak ketiga via dispatches
+    types: [run-worker]
 
 permissions:
   contents: write
@@ -162,7 +13,7 @@ permissions:
 
 concurrency:
   group: update-playlist
-  cancel-in-progress: false   # Run aktif tidak dibatalkan; run baru ditahan di antrean
+  cancel-in-progress: false
 
 jobs:
   update:
@@ -188,10 +39,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y openvpn curl iproute2
 
-      # =====================================================================
-      # STEP KONEKSI VPN
-      # =====================================================================
-      - name: Connect to a JP VPNGate server
+      - name: Connect to JP VPNGate server
         shell: bash
         run: |
           set -u
@@ -260,7 +108,6 @@ jobs:
               --ping-restart 10 < /dev/null &> /dev/null || true
 
             if ! wait_vpn_ready "$log"; then
-              echo "--- Log OpenVPN (tail) ---"
               tail -n 15 "$log" || true
               return 1
             fi
@@ -283,38 +130,34 @@ jobs:
             return 1
           }
 
-          connected=0
+          try_all_ovpn() {
+            local ovpn
+            shopt -s nullglob
+            for ovpn in ovpn/*.ovpn; do
+              if try_connect "$ovpn"; then
+                shopt -u nullglob
+                return 0
+              fi
+            done
+            shopt -u nullglob
+            return 1
+          }
+
           patch_all
-
-          shopt -s nullglob
-          for ovpn in ovpn/*.ovpn; do
-            if try_connect "$ovpn"; then connected=1; break; fi
-          done
-          shopt -u nullglob
-
-          if [ "$connected" = "0" ]; then
+          if ! try_all_ovpn; then
             echo ""
             echo "Semua OVPN tersimpan gagal. Ambil fresh dari VPNGate..."
             python get_vpngate_ovpn.py || true
             patch_all
-            shopt -s nullglob
-            for ovpn in ovpn/*.ovpn; do
-              if try_connect "$ovpn"; then connected=1; break; fi
-            done
-            shopt -u nullglob
+            if ! try_all_ovpn; then
+              echo ""
+              echo "✗ Semua percobaan VPN gagal."
+              tail -n 30 /tmp/openvpn.log || true
+              exit 1
+            fi
           fi
 
-          if [ "$connected" = "0" ]; then
-            echo ""
-            echo "✗ Semua percobaan VPN gagal."
-            tail -n 30 /tmp/openvpn.log || true
-            exit 1
-          fi
-
-      # =====================================================================
-      # VERIFIKASI API ABEMA
-      # =====================================================================
-      - name: Verify JP connection by hitting Abema API
+      - name: Verify JP connection via Abema API
         run: |
           code=$(curl -s -m 10 -o /dev/null -w "%{http_code}" \
             "https://api.p-c3-e.abema-tv.com/v1/channels")
@@ -325,9 +168,6 @@ jobs:
           fi
           echo "✓ Abema API reachable dari IP Jepang."
 
-      # =====================================================================
-      # JALANKAN GENERATOR
-      # =====================================================================
       - name: Run playlist generator
         run: python generate_abema_m3u.py
         env:
@@ -336,20 +176,13 @@ jobs:
           ABEMA_MAX_KID_KEY: '48'
           ABEMA_CONCURRENCY: '10'
 
-      # =====================================================================
-      # HENTIKAN VPN SEGERA SETELAH GENERATOR SELESAI
-      # =====================================================================
-      - name: Kill OpenVPN daemon
+      - name: Stop OpenVPN daemon
         if: always()
         run: |
-          echo "Menghentikan proses OpenVPN agar runner tidak menunggu..."
           sudo pkill -x openvpn || true
           sudo pkill -f "openvpn --config" || true
 
-      # =====================================================================
-      # COMMIT HASIL
-      # =====================================================================
-      - name: Commit playlist + state + (opsional) OVPN baru
+      - name: Commit playlist, state, and OVPN files
         if: always()
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
@@ -359,10 +192,7 @@ jobs:
           commit_user_email: 'github-actions[bot]@users.noreply.github.com'
           skip_dirty_check: false
 
-      # =====================================================================
-      # ESTAFET LANGSUNG (BERHASIL MAUPUN GAGAL), KECUALI SUDAH ADA RUN ANTRE
-      # =====================================================================
-      - name: Trigger next worker run (atau serahkan ke run yang sudah antre)
+      - name: Hand off or trigger next worker
         if: always()
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -370,22 +200,12 @@ jobs:
           QUEUED_COUNT=$(gh api "repos/${{ github.repository }}/actions/runs?status=queued" \
             --jq '[.workflow_runs[] | select(.name == "Update Abema Playlist (JP VPN)")] | length')
 
-          echo "Jumlah run yang sedang antre (queued): $QUEUED_COUNT"
+          echo "Queued runs: $QUEUED_COUNT"
 
           if [ "$QUEUED_COUNT" -gt 0 ]; then
-            echo "✓ Sudah ada run baru (dari cron/trigger lain) di antrean. Chain lama berhenti dan estafet diambil alih oleh run tersebut."
+            echo "✓ Run baru sudah antre. Chain lama dihentikan dan estafet diserahkan."
           else
-            echo "Tidak ada run di antrean. Memicu worker berikutnya sekarang..."
+            echo "Tidak ada run antre. Memicu worker berikutnya..."
             gh api repos/${{ github.repository }}/dispatches \
               -f event_type=run-worker
           fi
-
-===================================================================
-      - name: Commit playlist + state + (opsional) OVPN baru
-        uses: stefanzweifel/git-auto-commit-action@v5
-        with:
-          commit_message: 'chore: update playlist + state'
-          file_pattern: 'playlist.m3u abema_state.json ovpn/*.ovpn'
-          commit_user_name: 'github-actions[bot]'
-          commit_user_email: 'github-actions[bot]@users.noreply.github.com'
-          skip_dirty_check: false
