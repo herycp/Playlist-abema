@@ -11,10 +11,6 @@ permissions:
   contents: write
   actions: write
 
-concurrency:
-  group: update-playlist
-  cancel-in-progress: false
-
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -23,8 +19,6 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -33,7 +27,6 @@ jobs:
 
       - name: Install dependencies
         run: |
-          set -e
           python -m pip install --upgrade pip
           pip install -r requirements.txt
           sudo apt-get update
@@ -191,22 +184,12 @@ jobs:
           commit_user_name: 'github-actions[bot]'
           commit_user_email: 'github-actions[bot]@users.noreply.github.com'
           skip_dirty_check: false
+          pull_before_push: true
 
-      - name: Hand off or trigger next worker
+      - name: Trigger next worker immediately
         if: always()
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          CURRENT_RUN_ID: ${{ github.run_id }}
         run: |
-          QUEUED_COUNT=$(gh api "repos/${{ github.repository }}/actions/runs?status=queued" \
-            --jq "[.workflow_runs[] | select(.name == \"Update Abema Playlist (JP VPN)\" and (.id > ($CURRENT_RUN_ID | tonumber)))] | length")
-
-          echo "Newer queued runs: $QUEUED_COUNT"
-
-          if [ "$QUEUED_COUNT" -gt 0 ]; then
-            echo "✓ Run baru dari trigger lain sudah antre. Chain lama dihentikan dan estafet diserahkan."
-          else
-            echo "Tidak ada run baru di antrean. Memicu worker berikutnya..."
-            gh api repos/${{ github.repository }}/dispatches \
-              -f event_type=run-worker
-          fi
+          gh api repos/${{ github.repository }}/dispatches \
+            -f event_type=run-worker
