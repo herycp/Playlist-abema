@@ -10930,11 +10930,6 @@
       "data_sig": "793d5f0225a3261ba408edbea83a966cac56cf821274467b7d2e7d5de37d5a94",
       "kid_key_list": [
         {
-          "kid": "-kxR0zsgQau0StJD0egcGw",
-          "k": "cZNzPNJ4Rie0mozf3YllnA",
-          "kty": "oct"
-        },
-        {
           "kid": "yUW8P4o9SxiauQwQvGNVyQ",
           "k": "Z3xBgMsyTGqeIwdS6MFbqA",
           "kty": "oct"
@@ -11168,6 +11163,11 @@
           "kid": "d0Dd5ZZ4Qk21ukisdl7g_Q",
           "k": "dgiHPD66QuuOg4zAb0ABGg",
           "kty": "oct"
+        },
+        {
+          "kid": "jUqkkuOjQgulmuBfF0Wq6g",
+          "k": "NfcNve_CRb2v86SZpsaM5Q",
+          "kty": "oct"
         }
       ]
     },
@@ -11179,11 +11179,6 @@
       "mpd_url": "https://linear-abematv.akamaized.net/channel/pokemon-2/manifest.mpd",
       "data_sig": "0ff1f9ad02016f718623b318d13598895a54e776930728078a7808a4a6902201",
       "kid_key_list": [
-        {
-          "kid": "C5PiTQrLQgqF-G7Clf4rew",
-          "k": "7t1xOvgXTgKVwsSMCiViuA",
-          "kty": "oct"
-        },
         {
           "kid": "ES8iSkTqS7GSQ_AzvXMcVw",
           "k": "Bwk6CTHZRqGt54YiT3Djgg",
@@ -11417,6 +11412,11 @@
         {
           "kid": "CmtDak41RSOu61CU-M6bYw",
           "k": "LI6K-CV7T2SgDZW0Hb-oyA",
+          "kty": "oct"
+        },
+        {
+          "kid": "_Wyo84_0QUCqZDjzTt_EDA",
+          "k": "InNz-U-lTqeDEaGqk86-VQ",
           "kty": "oct"
         }
       ]
