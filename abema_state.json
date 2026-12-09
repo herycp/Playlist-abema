@@ -259,11 +259,6 @@
       "data_sig": "04f97972e5c087f5752989cffd7872b2f83289e6d3da043b15a32e4f65dddfdb",
       "kid_key_list": [
         {
-          "kid": "mIfocp1mTI6HdUYO6DSF1g",
-          "k": "K0VV9Qr-Ta-6g0D14AuVRw",
-          "kty": "oct"
-        },
-        {
           "kid": "VsKLBRWHT7CXyWNaL0-ryg",
           "k": "vLLEu-0cRBuGLs_GA-NbYw",
           "kty": "oct"
@@ -497,6 +492,11 @@
           "kid": "uBiSJ6eXRgexpzA7x1hA2Q",
           "k": "Bm0pAtW6TqiOH7Jza4lBhw",
           "kty": "oct"
+        },
+        {
+          "kid": "BrtisKxiRY-L5Twnkdaw1w",
+          "k": "Nvcy1kHGQ8Ob27EC4z0j0Q",
+          "kty": "oct"
         }
       ]
     },
@@ -508,11 +508,6 @@
       "mpd_url": "https://linear-abematv.akamaized.net/channel/90s-anime-1/manifest.mpd",
       "data_sig": "2bd8b4800dda35d11097cea601924201e7b5aefa526a99bc71aa950bbe3bb8cd",
       "kid_key_list": [
-        {
-          "kid": "pDClTLNETO2cRWvYAT7w6w",
-          "k": "VWKWhqcDQGWUdXsaq5cdtA",
-          "kty": "oct"
-        },
         {
           "kid": "VUM4Jw1tQ3KXDLzTIdu69w",
           "k": "jMYF4K6HRh-XZK77AwT_eA",
@@ -746,6 +741,11 @@
         {
           "kid": "1cf2fdwhSKmrP3TZZRzS8w",
           "k": "bPpkKAQ9TTSSCBwOE7Gkag",
+          "kty": "oct"
+        },
+        {
+          "kid": "U7jDpJUCQo6OLvNEds-D4Q",
+          "k": "Lit_Jbw5S7mBdogZaVonPw",
           "kty": "oct"
         }
       ]
