@@ -1774,11 +1774,6 @@
       "data_sig": "dd6d2fa22021faa5eca9defd15a5e223cc3fa60d8f1315981c0cf452b2b9934c",
       "kid_key_list": [
         {
-          "kid": "kiqNSVDJRDea6TgVhzuuxA",
-          "k": "z_6_oXg_Rq2ttMGI1Z1uNg",
-          "kty": "oct"
-        },
-        {
           "kid": "7uyh4oeDTRiXT7xGpvYLqA",
           "k": "MMAf9TMISNynwDWzhD6rRA",
           "kty": "oct"
@@ -2012,6 +2007,11 @@
           "kid": "shhX9FZATtOHfvoeV1zfVg",
           "k": "C2eVZJoaRoWZfEs8AXmmvw",
           "kty": "oct"
+        },
+        {
+          "kid": "KxZ52Ng9S5yRf_fpI6ZdZg",
+          "k": "OdHdKcUPThKTz4sj5pXqkQ",
+          "kty": "oct"
         }
       ]
     },
@@ -2023,11 +2023,6 @@
       "mpd_url": "https://linear-abematv.akamaized.net/channel/anime-live2/manifest.mpd",
       "data_sig": "20e4679880091fa0e0d9890f3208fdb233115a5b916d2896da171e1768708409",
       "kid_key_list": [
-        {
-          "kid": "A7xmKXAcThmckxHnFuRWpQ",
-          "k": "pjzcdZYQSWmhmNpCYXnikA",
-          "kty": "oct"
-        },
         {
           "kid": "hRuHOOFQSIiFovtPlbAjuA",
           "k": "NN8BD4iwSH6cVHxoOm7DZA",
@@ -2261,6 +2256,11 @@
         {
           "kid": "a5CzZ_OtS_-Kvi54fIoGZA",
           "k": "EoXJydV6QJ6anl0D94Xl2g",
+          "kty": "oct"
+        },
+        {
+          "kid": "93CV9HQfTzmTEWy76hBK8Q",
+          "k": "wx18R78_Q6yjcncH5FIj7g",
           "kty": "oct"
         }
       ]
