@@ -4533,6 +4533,21 @@
         }
       ]
     },
+    "boatrace": {
+      "id": "boatrace",
+      "name": "Boatrace (BOATRACEチャンネル)",
+      "api_name": "BOATRACEチャンネル",
+      "logo_url": "https://image.p-c2-x.abema-tv.com/image/channels/boatrace/logo.png",
+      "mpd_url": "https://linear-abematv.akamaized.net/channel/boatrace/manifest.mpd",
+      "data_sig": "ae0873ec5429e1d4501b4b4cf5fb448558ffa8f1aab2327ce80c3ab6c25dad21",
+      "kid_key_list": [
+        {
+          "kid": "j2Jj8q6ASTOMgmlhtRFzkw",
+          "k": "48TjGqdBRFGMYcDPHk9CfA",
+          "kty": "oct"
+        }
+      ]
+    },
     "bungosd": {
       "id": "bungosd",
       "name": "Bungosd (文豪ストレイドッグスチャンネル)",
@@ -10014,11 +10029,6 @@
       "data_sig": "4965024c4d89951d7c6b2e59c02f7e6b6be7fd0d34c24e36b5115ba04015cad7",
       "kid_key_list": [
         {
-          "kid": "REA39vJaQbG7wX2LFjVZcg",
-          "k": "jbPLzjkNTeyeCMr1fI8xkA",
-          "kty": "oct"
-        },
-        {
           "kid": "NdTjr22XQxyGOq35AnG2ZA",
           "k": "ZVDs_VfPT-qCO34yCnLuCQ",
           "kty": "oct"
@@ -10251,6 +10261,11 @@
         {
           "kid": "b2seYPJsQVO9JM-Rp0jQ0Q",
           "k": "HHHpCUwsTMGucACtzoIGGQ",
+          "kty": "oct"
+        },
+        {
+          "kid": "1iz7B1ylTI6mu4BtebaMKg",
+          "k": "_DVORA3ETa6w0W26afhGRg",
           "kty": "oct"
         }
       ]
