@@ -4533,6 +4533,15 @@
         }
       ]
     },
+    "bungosd": {
+      "id": "bungosd",
+      "name": "Bungosd (文豪ストレイドッグスチャンネル)",
+      "api_name": "文豪ストレイドッグスチャンネル",
+      "logo_url": "https://image.p-c2-x.abema-tv.com/image/channels/bungosd/logo.png",
+      "mpd_url": "https://linear-abematv.akamaized.net/channel/bungosd/manifest.mpd",
+      "data_sig": "10b2773e2eed21198cc857e36f753346a9abc89be6680232f752c7fdb1710782",
+      "kid_key_list": []
+    },
     "chibimaruko": {
       "id": "chibimaruko",
       "name": "Chibimaruko (ちびまる子ちゃんチャンネル)",
@@ -6566,11 +6575,6 @@
       "data_sig": "a65533905c51cedec7c5b6be8a95344cf17d9f28bc9441987d2826783795ad38",
       "kid_key_list": [
         {
-          "kid": "3H7o7MrQQzG41stRj9XaTw",
-          "k": "VtN19M-pR8KaTgCkdIUfAQ",
-          "kty": "oct"
-        },
-        {
           "kid": "NbOL0ScpTEuIMlpj4cklNg",
           "k": "2X7u7i_2Q-GrKd4WjlCRNg",
           "kty": "oct"
@@ -6803,6 +6807,11 @@
         {
           "kid": "aoTzVr9DSRu6QDGwuG5U5Q",
           "k": "_aeTC8MqS5W9igULDYNVSg",
+          "kty": "oct"
+        },
+        {
+          "kid": "RlM_zL0NSNm0RuGVErzV3w",
+          "k": "jE-b2SfxRvWG_7ZwSuvgSA",
           "kty": "oct"
         }
       ]
@@ -11690,11 +11699,6 @@
       "data_sig": "0a69960fd070f2dc479c6a2496b622e1a020e6eb71bfa5f4a0aec46d806ac5fa",
       "kid_key_list": [
         {
-          "kid": "7dgQcZ1DTmeFTEJTo8cBlQ",
-          "k": "MW7eg5xuSNmQ5xzTgsEz1Q",
-          "kty": "oct"
-        },
-        {
           "kid": "zO6P6usySqyzw9cC6iWkYA",
           "k": "bZ-SX5XDSlm9qhwA8RAj4w",
           "kty": "oct"
@@ -11927,6 +11931,11 @@
         {
           "kid": "d4wmtYMuQOeI-nMvlbetdw",
           "k": "37ffl7FkQkqxqTOPL7DvQA",
+          "kty": "oct"
+        },
+        {
+          "kid": "Kowx5C9yQTKuVcPEd6mGHg",
+          "k": "vZOvUCQ4ScaLCoQJuXvX-A",
           "kty": "oct"
         }
       ]
