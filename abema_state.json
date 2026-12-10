@@ -5051,11 +5051,6 @@
       "data_sig": "f24321106d2067f9ba2344377dbd65f58dcdfd166ab07c74ece71247b83c60ba",
       "kid_key_list": [
         {
-          "kid": "5jhhrTmvRrSj8w5dU2amiQ",
-          "k": "TUNWed_fQXeOwxHzUQWltA",
-          "kty": "oct"
-        },
-        {
           "kid": "szSUlM8fTZCC5t_xE-UVIg",
           "k": "50WNKJi_Qr-dGFZulbAkgA",
           "kty": "oct"
@@ -5289,6 +5284,11 @@
           "kid": "N41pkhUJQAKsOG7q3l6TtA",
           "k": "oyjAcevXS2-_LQjdh7Tigg",
           "kty": "oct"
+        },
+        {
+          "kid": "DRBmkXiBRJuSZR9gHzjIeg",
+          "k": "0mEnmzgSQ7a8a_z05Oy3UQ",
+          "kty": "oct"
         }
       ]
     },
@@ -5315,11 +5315,6 @@
       "mpd_url": "https://linear-abematv.akamaized.net/channel/conan/manifest.mpd",
       "data_sig": "2e7ae44d6e72706d28c137b3bc2a0467748e74ce0d988db546ae69c26d38a0df",
       "kid_key_list": [
-        {
-          "kid": "KYzd2p_xSjGTaS38wwImyw",
-          "k": "Sj5uLuwMS0WCPxVsUVKBvw",
-          "kty": "oct"
-        },
         {
           "kid": "6IZt452xSeOR67TApcL3Lg",
           "k": "fR-bmTN7RritvFh-7E6pJA",
@@ -5553,6 +5548,11 @@
         {
           "kid": "CR4FiQx3SDWjUsSMko6qgA",
           "k": "mRMVvVoGQbG5vDEnc1J2wQ",
+          "kty": "oct"
+        },
+        {
+          "kid": "9Fqv0fpMSpSR3zpN0hzrEg",
+          "k": "n-aTvcqwSnetiNabgI9S4Q",
           "kty": "oct"
         }
       ]
