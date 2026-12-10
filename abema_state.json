@@ -10525,6 +10525,15 @@
         }
       ]
     },
+    "mahjong-2": {
+      "id": "mahjong-2",
+      "name": "Mahjong 2 (麻雀チャンネル2)",
+      "api_name": "麻雀チャンネル2",
+      "logo_url": "https://image.p-c2-x.abema-tv.com/image/channels/mahjong-2/logo.png",
+      "mpd_url": "https://linear-abematv.akamaized.net/channel/mahjong-2/manifest.mpd",
+      "data_sig": "0d1e626772c0d0e17e0088dcac8fd4574f9d659d4779bbffbc8077384e87fcec",
+      "kid_key_list": []
+    },
     "news-plus": {
       "id": "news-plus",
       "name": "News Plus (ABEMA NEWS会見チャンネル)",
@@ -11979,11 +11988,6 @@
       "data_sig": "b77cdaf327d6bbc19ab0ca3f2824a5a7e9ee46481f3aef1b9171c347a66bc6a1",
       "kid_key_list": [
         {
-          "kid": "DjKRhy9CR8KOGQ_TTdWJSA",
-          "k": "7EYbP0foQZWcQl6YYg1jgw",
-          "kty": "oct"
-        },
-        {
           "kid": "pK_TLmipQVCqsV9SKv0xnw",
           "k": "NjwBZrVhTcaCpR4ag6ba_g",
           "kty": "oct"
@@ -12216,6 +12220,11 @@
         {
           "kid": "G7aMHevDQICqhtR3DMXzgA",
           "k": "ktd0AsBBQoKcDU42IeBjpQ",
+          "kty": "oct"
+        },
+        {
+          "kid": "VHDs__nmSxiu1W8KFTHDHA",
+          "k": "EoqrWsTuQUCMmieFhw2GvA",
           "kty": "oct"
         }
       ]
