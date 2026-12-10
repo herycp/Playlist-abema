@@ -3792,11 +3792,6 @@
       "data_sig": "5c02a4105343ff2795a237f9fef2b69d038bc6101261156593747ab9d81d8dae",
       "kid_key_list": [
         {
-          "kid": "jOCuOEpTS3GitGNlgt_oQw",
-          "k": "LrKegY3uQq6qvjTFgmt6Bw",
-          "kty": "oct"
-        },
-        {
           "kid": "gXcOrDU-R8-8RSWfkJhftA",
           "k": "_1T4Zku2ToWEDV0h2Wfkkw",
           "kty": "oct"
@@ -4030,6 +4025,11 @@
           "kid": "x7zFI9-uSTazTALikv5IZw",
           "k": "duUE7T8bTQyKeLNPIexbUg",
           "kty": "oct"
+        },
+        {
+          "kid": "a5Au7jpyTka0C1Q8ikmIrQ",
+          "k": "-zGtcW3jQ4m7ZNC3NnSMew",
+          "kty": "oct"
         }
       ]
     },
@@ -4041,11 +4041,6 @@
       "mpd_url": "https://linear-abematv.akamaized.net/channel/asia-loveromance/manifest.mpd",
       "data_sig": "9c95c8dc42a667466aa38c849a6efb025ceb59eec7e9c96eb23fc94a86e208f5",
       "kid_key_list": [
-        {
-          "kid": "lYeSAiWFTHmd1YsH74yOaw",
-          "k": "bcye9x5uR2OSG6FGXYv6Bw",
-          "kty": "oct"
-        },
         {
           "kid": "SgkykfyKT3KilEqDe1bIRA",
           "k": "cH9a2tNAQjWoX-TkvB9tGw",
@@ -4279,6 +4274,11 @@
         {
           "kid": "OfleV8DURKqe3tco0LwW5w",
           "k": "iTPuU883TVqJf3VC2ANyVQ",
+          "kty": "oct"
+        },
+        {
+          "kid": "Y_xKChL2QP6NSB001RITKA",
+          "k": "ohUxEPqJROGg38dkMc1eDg",
           "kty": "oct"
         }
       ]
