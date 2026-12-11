@@ -2024,11 +2024,6 @@
       "data_sig": "20e4679880091fa0e0d9890f3208fdb233115a5b916d2896da171e1768708409",
       "kid_key_list": [
         {
-          "kid": "vVI9OD4SRsabx-u2KNnIrg",
-          "k": "thrFcjomQyyrN0tbEFzw3w",
-          "kty": "oct"
-        },
-        {
           "kid": "MDrh6gKtSuilKp2mN7sT_A",
           "k": "CA95Di4CTryaYzbDb0Tmuw",
           "kty": "oct"
@@ -2261,6 +2256,11 @@
         {
           "kid": "PAn9riwiQxysTzW2dJ4uuw",
           "k": "SzdJvfPtTjWClEXNHVn00w",
+          "kty": "oct"
+        },
+        {
+          "kid": "v5jyyK2ZRhGANHbDDkTqag",
+          "k": "rIb8pTEPRKiYGrIM92umtw",
           "kty": "oct"
         }
       ]
@@ -4292,11 +4292,6 @@
       "data_sig": "1e0a535fb5ed06dcc5b09a07bf2d781d8a19466888c41394bbaaa5a3960de9e0",
       "kid_key_list": [
         {
-          "kid": "KifAJq8dQJm7KHwRcnNaRg",
-          "k": "RfpNrNdBSQacoPrv7NMSaA",
-          "kty": "oct"
-        },
-        {
           "kid": "4aETtkW4Q0qrAhfKR5DXcg",
           "k": "dj2McifLTsqq6_fX50Gu4g",
           "kty": "oct"
@@ -4529,6 +4524,11 @@
         {
           "kid": "mefwJivWRgm7yzCJFjEaOw",
           "k": "ISDhMBWmR3mfisamyfo3Qw",
+          "kty": "oct"
+        },
+        {
+          "kid": "F2umemMiQC2-8u8rHGe4Qw",
+          "k": "cC49ufdLRGq0o7whE3ALdg",
           "kty": "oct"
         }
       ]
@@ -8940,11 +8940,6 @@
       "data_sig": "d89a65e0e06e0b26936834e529e63cdc3c2ef87738fdb7c7fcda2bbd8beab82d",
       "kid_key_list": [
         {
-          "kid": "s56a_kOHTRGq7nVCM3By9w",
-          "k": "wf19y3y0RoapzeUwqDyaKg",
-          "kty": "oct"
-        },
-        {
           "kid": "Y_DSmdK4TFS6qNJKt58XHg",
           "k": "-4dqLK41QLmhhZv6V1PH7w",
           "kty": "oct"
@@ -9177,6 +9172,11 @@
         {
           "kid": "8C2i9xsrSm-8lebATDsWbw",
           "k": "fI6DUph7ToqqDaNz4YQKLA",
+          "kty": "oct"
+        },
+        {
+          "kid": "Q75GN5JeQ9iVUDv-iWZZkg",
+          "k": "hKclqvZIS3ugxR0C2mevRA",
           "kty": "oct"
         }
       ]
@@ -10149,11 +10149,6 @@
       "data_sig": "4965024c4d89951d7c6b2e59c02f7e6b6be7fd0d34c24e36b5115ba04015cad7",
       "kid_key_list": [
         {
-          "kid": "abcwPXS8R8OGQVxfUb-Qnw",
-          "k": "LFmTlounSDSSP0fXX-Bw-g",
-          "kty": "oct"
-        },
-        {
           "kid": "_q92TAiRRnSFF0B1hQpdNQ",
           "k": "y2SyM9PuTRqpTUa8FENoIw",
           "kty": "oct"
@@ -10386,6 +10381,11 @@
         {
           "kid": "k1J5cwnqRU2Y1K6tLeZE3w",
           "k": "hkhGYdsSQAyIvQak-zfThw",
+          "kty": "oct"
+        },
+        {
+          "kid": "PlenSrwXTtGnykdk2COrmA",
+          "k": "druC1wMTR3SsIc0VwNfbDQ",
           "kty": "oct"
         }
       ]
@@ -10654,6 +10654,15 @@
           "kty": "oct"
         }
       ]
+    },
+    "motor-sport": {
+      "id": "motor-sport",
+      "name": "Motor Sport (MOTOR SPORTチャンネル)",
+      "api_name": "MOTOR SPORTチャンネル",
+      "logo_url": "https://image.p-c2-x.abema-tv.com/image/channels/motor-sport/logo.png",
+      "mpd_url": "https://linear-abematv.akamaized.net/channel/motor-sport/manifest.mpd",
+      "data_sig": "d3f4647f1c6cf36dd7a5e65676c96700e88a74d8dda0d924a7ec342569f3606c",
+      "kid_key_list": []
     },
     "news-plus": {
       "id": "news-plus",
