@@ -10399,11 +10399,6 @@
       "data_sig": "08e8c8194c4cb36923b912f86aa7067c0986459a01fe512da785bf5b9d13d087",
       "kid_key_list": [
         {
-          "kid": "d-dn2HH5SjWLgTST4EeUMQ",
-          "k": "rIU545itRqeN_FNmSbmZtw",
-          "kty": "oct"
-        },
-        {
           "kid": "kaswjhAhQv-TTXT-q9dJcA",
           "k": "gpmNd8BPTaGT323jjjVmTg",
           "kty": "oct"
@@ -10637,6 +10632,11 @@
           "kid": "fxKGBo0sSmaVW68Onn7pxQ",
           "k": "djmCUc65RlW2gKCopeWdLQ",
           "kty": "oct"
+        },
+        {
+          "kid": "DxB2jVgNRySuKdlO4bB4Uw",
+          "k": "pTUfVMJWSPelC3of6GfGkA",
+          "kty": "oct"
         }
       ]
     },
@@ -10672,11 +10672,6 @@
       "mpd_url": "https://linear-abematv.akamaized.net/channel/njpw/manifest.mpd",
       "data_sig": "89b0a40dd120459264d9cb0e3ffaeb0c7091fea075f54e855e706ae0e889e701",
       "kid_key_list": [
-        {
-          "kid": "WbQrIG7CQJSbJXY0guQzLg",
-          "k": "SRL4fjmZSV63SEQ22-eWWw",
-          "kty": "oct"
-        },
         {
           "kid": "TJi1KRIWTbO_QLipEdtiZw",
           "k": "Uhj7P9wuQfaleEo00ALS9g",
@@ -10910,6 +10905,11 @@
         {
           "kid": "nK8gZra_QaCRCQ36YqHD-w",
           "k": "J1ZjZvKhScCUS4xNs9m4_g",
+          "kty": "oct"
+        },
+        {
+          "kid": "rdgsfOVsSrWNxJY9LzdlyA",
+          "k": "TmgzRbiOTy6n823tOWQ9Fg",
           "kty": "oct"
         }
       ]
