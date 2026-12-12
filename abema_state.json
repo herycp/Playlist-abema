@@ -3542,11 +3542,6 @@
       "data_sig": "3a90baa2889b958c0cee6500418d1d4e2b795c0f154b44b31c29d8b3a6bcecfa",
       "kid_key_list": [
         {
-          "kid": "UQcs7gT2R7yc_T2pMiQhOQ",
-          "k": "UcqmzzuqQAO_pjBf1L9_eA",
-          "kty": "oct"
-        },
-        {
           "kid": "FS2ILeuGS2WgHqRGRv4lrw",
           "k": "F_XJJ-u5RpOBTztxnfoVnA",
           "kty": "oct"
@@ -3780,6 +3775,11 @@
           "kid": "ms6v4ENnTniYEva2hOxCcw",
           "k": "G5GyUxy4QhmWGIfz2zBRKQ",
           "kty": "oct"
+        },
+        {
+          "kid": "mGNdacnqRQyKAn4faiqawg",
+          "k": "AY-OS1WaS9u4lKdfrZx-DA",
+          "kty": "oct"
         }
       ]
     },
@@ -3791,11 +3791,6 @@
       "mpd_url": "https://linear-abematv.akamaized.net/channel/asia-love-comedy/manifest.mpd",
       "data_sig": "5c02a4105343ff2795a237f9fef2b69d038bc6101261156593747ab9d81d8dae",
       "kid_key_list": [
-        {
-          "kid": "Z_ID_ep8STKMCghPmWCnLQ",
-          "k": "WyBF49UdTniXk7DHhToUpw",
-          "kty": "oct"
-        },
         {
           "kid": "jbdw_sOqTxq6yB2JTg7iQQ",
           "k": "z2VajQZeSzOi-pg4hcKoMw",
@@ -4029,6 +4024,11 @@
         {
           "kid": "6OW5bZ9FQkSqWOhsrAJdkg",
           "k": "_Rurdn5lQoKYFuvuKQhsTA",
+          "kty": "oct"
+        },
+        {
+          "kid": "W98B5FCbQl-qUIQNm33U6Q",
+          "k": "S6GbhEBtT0-YPt0xZB4k5g",
           "kty": "oct"
         }
       ]
