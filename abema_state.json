@@ -4042,11 +4042,6 @@
       "data_sig": "9c95c8dc42a667466aa38c849a6efb025ceb59eec7e9c96eb23fc94a86e208f5",
       "kid_key_list": [
         {
-          "kid": "a6Inn7uKRxuIXFMFCazpWA",
-          "k": "mv_9HaYHQdaLtIeiZ_eo5g",
-          "kty": "oct"
-        },
-        {
           "kid": "F6Vnk_NmSk-gUBl5lyZ-yw",
           "k": "3vpdsPgYQkiYcE2pM3NVfg",
           "kty": "oct"
@@ -4280,6 +4275,11 @@
           "kid": "7GayyWy2SoWfzwp6iOvQ5w",
           "k": "qX0A9uuWRMGv3gv1ZJWO_Q",
           "kty": "oct"
+        },
+        {
+          "kid": "tQdyZUrdTRu7LH45PSimEQ",
+          "k": "n6PBXc5bShidN0a-Iid_kA",
+          "kty": "oct"
         }
       ]
     },
@@ -4291,11 +4291,6 @@
       "mpd_url": "https://linear-abematv.akamaized.net/channel/atashinchi/manifest.mpd",
       "data_sig": "1e0a535fb5ed06dcc5b09a07bf2d781d8a19466888c41394bbaaa5a3960de9e0",
       "kid_key_list": [
-        {
-          "kid": "ER-mT6AJQ_6qAeWsdUOb6w",
-          "k": "CUy_8fauSHWkwcrEWgViTQ",
-          "kty": "oct"
-        },
         {
           "kid": "vjV_nyjjSiuIeL8UwGxIpg",
           "k": "2odxX5VrRUeQblpN9McIvA",
@@ -4529,6 +4524,11 @@
         {
           "kid": "683EtMHSS6iAHcflNOEnfg",
           "k": "mdWD6_wqQJeziZ27s_6LuA",
+          "kty": "oct"
+        },
+        {
+          "kid": "ybKBwZwJSCuUvvd27UlSAg",
+          "k": "6v4T_cucQM-Fj8Ts2Ej3bw",
           "kty": "oct"
         }
       ]
