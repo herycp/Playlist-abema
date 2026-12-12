@@ -4292,11 +4292,6 @@
       "data_sig": "1e0a535fb5ed06dcc5b09a07bf2d781d8a19466888c41394bbaaa5a3960de9e0",
       "kid_key_list": [
         {
-          "kid": "Catk6yeVSViSqm6Yn_Nwbw",
-          "k": "cx7EISY_S_yoVBT1iJsTwg",
-          "kty": "oct"
-        },
-        {
           "kid": "5rVgw4G9SPeOym5fOPiBOw",
           "k": "2ms_uoaKS6W6RB-v6PgO9g",
           "kty": "oct"
@@ -4530,6 +4525,11 @@
           "kid": "mC12fH4BTDWOIpH6vWPYyQ",
           "k": "J3C0JHr0RvS62F-SR3Vjug",
           "kty": "oct"
+        },
+        {
+          "kid": "mNPBsJ0nTUu4v2bXSzYQeg",
+          "k": "bCYkj20-TtiClnaIGzEFaQ",
+          "kty": "oct"
         }
       ]
     },
@@ -4720,11 +4720,6 @@
       "mpd_url": "https://linear-abematv.akamaized.net/channel/chibimaruko/manifest.mpd",
       "data_sig": "a343219377a0cbf628c30588facc750208624286754dc39719f26d983d624bae",
       "kid_key_list": [
-        {
-          "kid": "IRT_Fm1RQBCzTHObEPeTxw",
-          "k": "idk0wuWeQZ6NtiycHOX2lg",
-          "kty": "oct"
-        },
         {
           "kid": "E63yccVGQ4ikG889xzN2yw",
           "k": "fFOEcdOvR1axoIKhN-uGdw",
@@ -4958,6 +4953,11 @@
         {
           "kid": "O_iUqYPDQE6qEwI4HWLUAw",
           "k": "kqGKlytjS-aFJaL8CS55Ew",
+          "kty": "oct"
+        },
+        {
+          "kid": "XfIPLscQRQqsJ-zfPYIKnA",
+          "k": "fPRH9Z9NTAqZPfPzqTcFqQ",
           "kty": "oct"
         }
       ]
