@@ -4763,21 +4763,6 @@
         }
       ]
     },
-    "boxing": {
-      "id": "boxing",
-      "name": "Boxing (ボクシングチャンネル)",
-      "api_name": "ボクシングチャンネル",
-      "logo_url": "https://image.p-c2-x.abema-tv.com/image/channels/boxing/logo.png",
-      "mpd_url": "https://linear-abematv.akamaized.net/channel/boxing/manifest.mpd",
-      "data_sig": "ca39fc15f34f8a4ce9623d142fc2da5e18190f4a19a01cbd25e93525e3da6cd2",
-      "kid_key_list": [
-        {
-          "kid": "VWQn-qJ3RyqXr1QvTL85xA",
-          "k": "rZt4q3yTSTyWdZTIVKybEA",
-          "kty": "oct"
-        }
-      ]
-    },
     "bungosd": {
       "id": "bungosd",
       "name": "Bungosd (文豪ストレイドッグスチャンネル)",
@@ -11649,11 +11634,6 @@
       "data_sig": "0ff1f9ad02016f718623b318d13598895a54e776930728078a7808a4a6902201",
       "kid_key_list": [
         {
-          "kid": "4pdFzFImSlm42vj3tWkWqQ",
-          "k": "s7GZEZNzS3-vQeeiOGb1iA",
-          "kty": "oct"
-        },
-        {
           "kid": "1Utq5l4aQkq8kiYA8Yzo6Q",
           "k": "uA_jflKGQN2fpRbooJJCGw",
           "kty": "oct"
@@ -11886,6 +11866,11 @@
         {
           "kid": "g7F1QDROTziPskQB3eYkew",
           "k": "eUxPlNUcQqqtVhZ6TNGyMg",
+          "kty": "oct"
+        },
+        {
+          "kid": "u8tevq-IRJmoQf8OyAJNaw",
+          "k": "-Q1oIaZmTfWH1GUpx7TKkg",
           "kty": "oct"
         }
       ]
