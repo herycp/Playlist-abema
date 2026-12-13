@@ -1259,11 +1259,6 @@
       "data_sig": "aba5ba811b02995c209f59c7a72de4c34066cc24a3f0292318ac8ab3455c8ac4",
       "kid_key_list": [
         {
-          "kid": "9QmLYLjvRimHCBM6f0J3IQ",
-          "k": "H0AsxqVmRcuNme8qGvDNIQ",
-          "kty": "oct"
-        },
-        {
           "kid": "3ByX3M_CTJSdwhvgrRaXEQ",
           "k": "uFNJghjYTd2qcrPCxmWYJw",
           "kty": "oct"
@@ -1497,6 +1492,11 @@
           "kid": "19Ea_4beT_6lErACjvQyzw",
           "k": "mgd1knfnTCiobf4J29YVDg",
           "kty": "oct"
+        },
+        {
+          "kid": "Ra7ayTIgQFmenBNUPg3c5A",
+          "k": "5wlt-ppaS1iiU1uMAKdLXg",
+          "kty": "oct"
         }
       ]
     },
@@ -1523,11 +1523,6 @@
       "mpd_url": "https://linear-abematv.akamaized.net/channel/abema-special/manifest.mpd",
       "data_sig": "cb5f66ed3129262d273ee16bb6cd5e2ae8c82f0ec9b33c236072baa42d4d39fa",
       "kid_key_list": [
-        {
-          "kid": "6iDQ-PQ1QMCwyjnjOzELvA",
-          "k": "-c3-eYA2QwWpowNVpJSG8Q",
-          "kty": "oct"
-        },
         {
           "kid": "isUejdxpRESZwxsEbm-siQ",
           "k": "KisdPa2VSNe04qCzIdE4IA",
@@ -1761,6 +1756,11 @@
         {
           "kid": "CKRmuFI6R2-ctKzizvnl2A",
           "k": "boDtjsahT-eyIigbyyVZDw",
+          "kty": "oct"
+        },
+        {
+          "kid": "pWSU3ScqSiuCQgDCEVCZOA",
+          "k": "rLUXHFmxQ1iyhHdJjsw5VQ",
           "kty": "oct"
         }
       ]
