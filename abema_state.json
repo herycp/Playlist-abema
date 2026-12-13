@@ -9055,11 +9055,6 @@
       "data_sig": "d89a65e0e06e0b26936834e529e63cdc3c2ef87738fdb7c7fcda2bbd8beab82d",
       "kid_key_list": [
         {
-          "kid": "8tN7BO4CQCumPiIUcs-mxA",
-          "k": "m8sYQ10RRzekQqLoPttpvw",
-          "kty": "oct"
-        },
-        {
           "kid": "6Igz__5JS1WrU3Z43cstag",
           "k": "MUxCdzNZQi2UyJ5ZPVCBIw",
           "kty": "oct"
@@ -9292,6 +9287,11 @@
         {
           "kid": "bqv6WH7xSFirWsVtDUoYIw",
           "k": "pQ9g-zU3RHqBxFLju0enVQ",
+          "kty": "oct"
+        },
+        {
+          "kid": "37LDesIDRDa1MXm6VWGPqw",
+          "k": "CSJsBi0WQzG9zwqif3TxFw",
           "kty": "oct"
         }
       ]
@@ -10791,76 +10791,6 @@
         {
           "kid": "YS-oQ_hwRUGb_f2hU-YlGA",
           "k": "uCyZGOTzTIeB0fSTQNRFJw",
-          "kty": "oct"
-        }
-      ]
-    },
-    "motor-sport": {
-      "id": "motor-sport",
-      "name": "Motor Sport (MOTOR SPORTチャンネル)",
-      "api_name": "MOTOR SPORTチャンネル",
-      "logo_url": "https://image.p-c2-x.abema-tv.com/image/channels/motor-sport/logo.png",
-      "mpd_url": "https://linear-abematv.akamaized.net/channel/motor-sport/manifest.mpd",
-      "data_sig": "d3f4647f1c6cf36dd7a5e65676c96700e88a74d8dda0d924a7ec342569f3606c",
-      "kid_key_list": [
-        {
-          "kid": "4YddH4mnQEaBpdA2dlvsYA",
-          "k": "sJF3glhSRc6BqVglDCa_oA",
-          "kty": "oct"
-        },
-        {
-          "kid": "KuhrGuUKQ86o_Z7hQwmc7Q",
-          "k": "GcAhh6UcRECKvoSDOLz7HA",
-          "kty": "oct"
-        },
-        {
-          "kid": "hmUcN4GbShSmTc4-cV89ZQ",
-          "k": "HElhXrjtSGiv8MRqqmz1Yw",
-          "kty": "oct"
-        },
-        {
-          "kid": "QQg34bNJQLSMYwjyTxfuJA",
-          "k": "wokjWtFjTSmLcGOip0Rcgw",
-          "kty": "oct"
-        },
-        {
-          "kid": "pryjUaKSSU6ITxXRJBZ9Eg",
-          "k": "p3lafSSoTgSYd-JqI1X2nA",
-          "kty": "oct"
-        },
-        {
-          "kid": "fA0NLR1dQFSX1HblU5t8dw",
-          "k": "aUJtvMNXROC7iEZxZAmD_Q",
-          "kty": "oct"
-        },
-        {
-          "kid": "esuL74rkRmqOu0xB90fmYw",
-          "k": "nMMXt1yxRcuUId-5hujISQ",
-          "kty": "oct"
-        },
-        {
-          "kid": "7JSx17_LR0CEJzQEuSF7tQ",
-          "k": "0VncH8SATma0GEc8nMM4yw",
-          "kty": "oct"
-        },
-        {
-          "kid": "SzxSPMbjTr-qFRpSKbFGOA",
-          "k": "Atnhq9Y8QsGFnVoHISUUng",
-          "kty": "oct"
-        },
-        {
-          "kid": "PxpbRjaEScqCSeGnvcnN2A",
-          "k": "UYJF6Np4RWOZ0BqX-c5gbQ",
-          "kty": "oct"
-        },
-        {
-          "kid": "pSPQHQs6RZGOC6Rzl8hiOQ",
-          "k": "Lz9IAIafSVed8hRJ3r53VQ",
-          "kty": "oct"
-        },
-        {
-          "kid": "-nteoQeaS6a-HvcB6L46PA",
-          "k": "dyBZo5p_SvWdwGh-BH5fWw",
           "kty": "oct"
         }
       ]
