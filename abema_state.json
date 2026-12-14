@@ -1009,11 +1009,6 @@
       "data_sig": "73f40ba439f2a2e201fadba2d3def3b69301df700086833d07ddd7974dbd6985",
       "kid_key_list": [
         {
-          "kid": "jHZn_koHQNyFSHSRjT9pug",
-          "k": "xYnOtdGEQ0qm4-9ik_IOzw",
-          "kty": "oct"
-        },
-        {
           "kid": "xit1HB94TaiYU1TqPxjUEQ",
           "k": "nsJ3N0adTFWXqWQJmyks0Q",
           "kty": "oct"
@@ -1247,6 +1242,11 @@
           "kid": "aRzD-HOnTmSiquMfTZO8fg",
           "k": "Xs2HNBOASaCqt9VQorvkkA",
           "kty": "oct"
+        },
+        {
+          "kid": "g-O0To5rQaebZw8JaszrVw",
+          "k": "0tIzMT4sRiyJC79Dsi1sug",
+          "kty": "oct"
         }
       ]
     },
@@ -1258,11 +1258,6 @@
       "mpd_url": "https://linear-abematv.akamaized.net/channel/abema-anime-3/manifest.mpd",
       "data_sig": "aba5ba811b02995c209f59c7a72de4c34066cc24a3f0292318ac8ab3455c8ac4",
       "kid_key_list": [
-        {
-          "kid": "Vk8qBtG0SeaSF9OZjRvo7g",
-          "k": "4C7fu6pwQYK0JiB5IOdb-A",
-          "kty": "oct"
-        },
         {
           "kid": "6Gv3Tkd0SYWnpdDTC-gcIA",
           "k": "RBmZ5zFGSP-QMauOTqLVDg",
@@ -1496,6 +1491,11 @@
         {
           "kid": "UJPLwBQwSmKg-Xlqo2FAFQ",
           "k": "FIfi5LjdQQ-dKED2dPgsJg",
+          "kty": "oct"
+        },
+        {
+          "kid": "3WvnG8BaT8GWrSbQZHt3sQ",
+          "k": "ddIs2QXBQiC8PpuRBVhcHQ",
           "kty": "oct"
         }
       ]
