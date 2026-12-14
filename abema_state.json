@@ -759,11 +759,6 @@
       "data_sig": "f2a1edb8406f7d1b1d20d78709b45440c3eae87957cd1c2d20121744b2ad7aab",
       "kid_key_list": [
         {
-          "kid": "alAmIeSkReeiE0gxUkpFEA",
-          "k": "bYLVz8VaSKKh52DsqEPsFA",
-          "kty": "oct"
-        },
-        {
           "kid": "o8-TGf3ZTUmi-eOYqzYIPA",
           "k": "JenIqtjJSaSlm15mDX2sJw",
           "kty": "oct"
@@ -997,6 +992,11 @@
           "kid": "k-y3CwiCSraQrFs8p2PB2g",
           "k": "ufQ-c6hmSe6dmSKbAPl7VQ",
           "kty": "oct"
+        },
+        {
+          "kid": "fui6CD2qTbudOCjDq6SmDA",
+          "k": "rrLOW3luTrGcrY-VDBm2Fw",
+          "kty": "oct"
         }
       ]
     },
@@ -1008,11 +1008,6 @@
       "mpd_url": "https://linear-abematv.akamaized.net/channel/abema-anime-2/manifest.mpd",
       "data_sig": "73f40ba439f2a2e201fadba2d3def3b69301df700086833d07ddd7974dbd6985",
       "kid_key_list": [
-        {
-          "kid": "aWWjd0b3SJCrJH0B3C8d3Q",
-          "k": "N7SaeSaCTEOOzoOjQimxKA",
-          "kty": "oct"
-        },
         {
           "kid": "zcrGAZi-T8iWVZRgyfn9uA",
           "k": "O6vfL9ubQguVIH-ca6eJ4Q",
@@ -1247,6 +1242,11 @@
           "kid": "vhCoMI1ZQuacXY1Iy90B6g",
           "k": "9m9gBPMmQzW7SEOWx22g9g",
           "kty": "oct"
+        },
+        {
+          "kid": "x_CrO9aJSz6fsddUczDxvg",
+          "k": "r1HHlK0iRG6AtnU7-ytwAQ",
+          "kty": "oct"
         }
       ]
     },
@@ -1258,11 +1258,6 @@
       "mpd_url": "https://linear-abematv.akamaized.net/channel/abema-anime-3/manifest.mpd",
       "data_sig": "aba5ba811b02995c209f59c7a72de4c34066cc24a3f0292318ac8ab3455c8ac4",
       "kid_key_list": [
-        {
-          "kid": "r1rxTD9dTbuSQ-E0QHmxJQ",
-          "k": "x5ZaFUzRSJ-JYhix7Lbqqw",
-          "kty": "oct"
-        },
         {
           "kid": "AkvqrD7nQGWS0sja1TaEYw",
           "k": "FkCMVZYYQkKOVQ6UT1RUHQ",
@@ -1496,6 +1491,11 @@
         {
           "kid": "CSVCAyjrQRi0HCDjVCNXPw",
           "k": "viagQWa_QVanWPsFIVoN5g",
+          "kty": "oct"
+        },
+        {
+          "kid": "CJssKW4jQSqi9QFFSvioCw",
+          "k": "GveWGp3LR0qB7RCeCJ95Pw",
           "kty": "oct"
         }
       ]
