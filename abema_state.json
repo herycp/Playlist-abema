@@ -5857,11 +5857,6 @@
       "data_sig": "7df0c54b652d69b55095e732e6b93caa479b778be1009f7ae6eef7c8cd7b9284",
       "kid_key_list": [
         {
-          "kid": "lER4rpq7TpeFojPA0FQQmg",
-          "k": "X9VzPT4uSPSGZgHEnv_GEw",
-          "kty": "oct"
-        },
-        {
           "kid": "hrYPM5sORlSKxDZ1sdeIdA",
           "k": "0m_fW2DvRh6WFQtGxI8ybw",
           "kty": "oct"
@@ -6094,6 +6089,11 @@
         {
           "kid": "5MTo26EVT2Gw2C0WwakmxQ",
           "k": "STj3Q892TPat8je2gp2qiA",
+          "kty": "oct"
+        },
+        {
+          "kid": "RbU_JTHbQJKD1qthRNFomA",
+          "k": "LYsl6EuJQ5mQdTeKc9FuKA",
           "kty": "oct"
         }
       ]
@@ -9116,11 +9116,6 @@
       "data_sig": "d89a65e0e06e0b26936834e529e63cdc3c2ef87738fdb7c7fcda2bbd8beab82d",
       "kid_key_list": [
         {
-          "kid": "TcwnfLVyRoaVfLK5YlcUOQ",
-          "k": "ISt4-vvZSzaqeCEjISb09A",
-          "kty": "oct"
-        },
-        {
           "kid": "X75cI8OeR5WoLHu9Vj4Jrw",
           "k": "ypgi1HrqQ76h9m2qxQOsNA",
           "kty": "oct"
@@ -9353,6 +9348,11 @@
         {
           "kid": "Nx5CVL43RUq_sPbkwRxfPw",
           "k": "CS0y6crwT9efuEpH7f-Vlw",
+          "kty": "oct"
+        },
+        {
+          "kid": "Uzxw2NY-QBKciIUGZZrg0g",
+          "k": "u3BK2ODZSp2KI-N6C11Yuw",
           "kty": "oct"
         }
       ]
@@ -10865,15 +10865,6 @@
           "kty": "oct"
         }
       ]
-    },
-    "mahjong-2": {
-      "id": "mahjong-2",
-      "name": "Mahjong 2 (麻雀チャンネル2)",
-      "api_name": "麻雀チャンネル2",
-      "logo_url": "https://image.p-c2-x.abema-tv.com/image/channels/mahjong-2/logo.png",
-      "mpd_url": "https://linear-abematv.akamaized.net/channel/mahjong-2/manifest.mpd",
-      "data_sig": "0d1e626772c0d0e17e0088dcac8fd4574f9d659d4779bbffbc8077384e87fcec",
-      "kid_key_list": []
     },
     "news-plus": {
       "id": "news-plus",
