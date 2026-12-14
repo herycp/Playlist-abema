@@ -4292,11 +4292,6 @@
       "data_sig": "1e0a535fb5ed06dcc5b09a07bf2d781d8a19466888c41394bbaaa5a3960de9e0",
       "kid_key_list": [
         {
-          "kid": "n_qJtP7FSmaxfoxUN7sGfA",
-          "k": "_0RJYuRsTq-LuWbNVDQB5w",
-          "kty": "oct"
-        },
-        {
           "kid": "4egjCTJ-TzW--2Qfh2yrhA",
           "k": "QtatsYyPQhKuQsfME0NVOg",
           "kty": "oct"
@@ -4530,6 +4525,11 @@
           "kid": "BpW3EYSyS8CfieRIqNpczQ",
           "k": "lZAHSvPmSdyHet49sGvdEQ",
           "kty": "oct"
+        },
+        {
+          "kid": "39s6zTaiRtydWKX1JEXsAg",
+          "k": "ms7BYtMIQhCAzxrKA_o5Hg",
+          "kty": "oct"
         }
       ]
     },
@@ -4541,11 +4541,6 @@
       "mpd_url": "https://linear-abematv.akamaized.net/channel/boatrace/manifest.mpd",
       "data_sig": "ae0873ec5429e1d4501b4b4cf5fb448558ffa8f1aab2327ce80c3ab6c25dad21",
       "kid_key_list": [
-        {
-          "kid": "mGA4h99xTFSDJehxziUPKQ",
-          "k": "DgDCC0-lQVakyI0KJ-HwaA",
-          "kty": "oct"
-        },
         {
           "kid": "_WbtyTBbT5G-ZhWlP3QKTg",
           "k": "39pYUqzwSgyyZ3FW4tohFg",
@@ -4779,6 +4774,11 @@
         {
           "kid": "pCtVMCIARNaFi-dapQsAEQ",
           "k": "jJIMNlGfSmSWt9u98aSStQ",
+          "kty": "oct"
+        },
+        {
+          "kid": "mmLaWlUCTVe5TlANLi62JA",
+          "k": "6ikg29hjQWS0ac954UvKVg",
           "kty": "oct"
         }
       ]
