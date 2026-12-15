@@ -7951,11 +7951,6 @@
       "data_sig": "a9841f0736b8eab502fad0734d1492459e21e8421c33aa875f51c048268eae4c",
       "kid_key_list": [
         {
-          "kid": "iL7fAVcMRsizeQ_d32l2pA",
-          "k": "I0TfviT6TMukcNrFrxi7iQ",
-          "kty": "oct"
-        },
-        {
           "kid": "s2j0Fkx9RvWghJ3dcped7w",
           "k": "M4N_hDXhS0mWZHunEutS8A",
           "kty": "oct"
@@ -8188,6 +8183,11 @@
         {
           "kid": "FVB99bO7THSRUIsMteRa1A",
           "k": "msYW6iMrTRSbgxaq5qZ-gQ",
+          "kty": "oct"
+        },
+        {
+          "kid": "CCb9-iaMQtOA0VQPKM-YGQ",
+          "k": "MkEDmdh7TFWKMlhAaZCBMA",
           "kty": "oct"
         }
       ]
@@ -10697,21 +10697,6 @@
         {
           "kid": "oBgaYYZATVaLNHDXI3ojLQ",
           "k": "iXevgN4OQ4WU3ns4hEGnkw",
-          "kty": "oct"
-        }
-      ]
-    },
-    "mahjong-2": {
-      "id": "mahjong-2",
-      "name": "Mahjong 2 (麻雀チャンネル2)",
-      "api_name": "麻雀チャンネル2",
-      "logo_url": "https://image.p-c2-x.abema-tv.com/image/channels/mahjong-2/logo.png",
-      "mpd_url": "https://linear-abematv.akamaized.net/channel/mahjong-2/manifest.mpd",
-      "data_sig": "0d1e626772c0d0e17e0088dcac8fd4574f9d659d4779bbffbc8077384e87fcec",
-      "kid_key_list": [
-        {
-          "kid": "PtxPvmcTSWSWbSuU4eZOiA",
-          "k": "PYx-gDC3RKystFOHEqWY9A",
           "kty": "oct"
         }
       ]
