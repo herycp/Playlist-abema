@@ -9,11 +9,6 @@
       "data_sig": "902e8660e7251b5521e198b9d27ea4b457d30b798082a3a1f5f8d4f567308826",
       "kid_key_list": [
         {
-          "kid": "jPzYtXecSou6QYvi0xIBTA",
-          "k": "NCWITZuuT4KVaEEy80VvhA",
-          "kty": "oct"
-        },
-        {
           "kid": "hmnC2o9mTGCeM9bdQfzEHQ",
           "k": "CPurN_FQRzeFLPPcaR_iOg",
           "kty": "oct"
@@ -247,6 +242,11 @@
           "kid": "f12c0w1KS3OP3dBF-opRRA",
           "k": "77kxfKCSTgeTgTK05RdDww",
           "kty": "oct"
+        },
+        {
+          "kid": "IdpzFXgDQEG8AOrQJnwvUg",
+          "k": "XhsSN3RVQ2mbSpQqBJB3Dg",
+          "kty": "oct"
         }
       ]
     },
@@ -258,11 +258,6 @@
       "mpd_url": "https://linear-abematv.akamaized.net/channel/80s-anime-1/manifest.mpd",
       "data_sig": "04f97972e5c087f5752989cffd7872b2f83289e6d3da043b15a32e4f65dddfdb",
       "kid_key_list": [
-        {
-          "kid": "gU_x5lPNSUW9mA8QX7kvrg",
-          "k": "UxhRx9XRTCmVWUQtZn_bpg",
-          "kty": "oct"
-        },
         {
           "kid": "wThUWaLERHaFqLJY2zc_RQ",
           "k": "r7fgIzjBQum-K_T7iHd7oQ",
@@ -496,6 +491,11 @@
         {
           "kid": "DfDheVIYRP6nTxnx8TpbSA",
           "k": "mjB4m9rKRM6ebAWL33HzbA",
+          "kty": "oct"
+        },
+        {
+          "kid": "Eb8cPUodT2e-CW_gEcG-rg",
+          "k": "A0a_PkJnT-izSiidGZdh5w",
           "kty": "oct"
         }
       ]
