@@ -3042,11 +3042,6 @@
       "data_sig": "c57cb8e33ec31f3e07d3a97587b348ac4f4c4a1d1c230dae382af5d5bd1ddaff",
       "kid_key_list": [
         {
-          "kid": "WTniPo5lR_-bZYeIik6ZgQ",
-          "k": "e9SwK7-iRYuBSUDRp0Lrfw",
-          "kty": "oct"
-        },
-        {
           "kid": "nfo3BzqnRsmCoa0dHot74w",
           "k": "za6R7cdgQYOJzZcX9q9PhQ",
           "kty": "oct"
@@ -3280,6 +3275,11 @@
           "kid": "WWkxC8rPSCC74-EbrOpt7g",
           "k": "Gr4WumcCRVKbK4SifCfmwQ",
           "kty": "oct"
+        },
+        {
+          "kid": "J58fhUP8QwyiXkzSE21l_g",
+          "k": "-dT2JgUgTYOqmPPb7_jo4g",
+          "kty": "oct"
         }
       ]
     },
@@ -3291,11 +3291,6 @@
       "mpd_url": "https://linear-abematv.akamaized.net/channel/asia-drama-4/manifest.mpd",
       "data_sig": "346eb9abe88184e6615988c26835f6d3e57b42b3055361ea73285f777ad3d165",
       "kid_key_list": [
-        {
-          "kid": "zktLFgt6ThiKDBObE_9Ljw",
-          "k": "j3V_xEYuQG21EZeCd09Ahg",
-          "kty": "oct"
-        },
         {
           "kid": "ip-h8P71SXOJ69P8JdVEmQ",
           "k": "yYRzZvp8Rei4i1eeKnGrmw",
@@ -3529,6 +3524,11 @@
         {
           "kid": "DDOBDApIR-6rTjiO7CorBQ",
           "k": "_UFbZl_ES2OBPSdulANLhA",
+          "kty": "oct"
+        },
+        {
+          "kid": "pnkNNAM-QM2mdnKkHLVqVQ",
+          "k": "0OG0FxvGTuW1Cr93DXmPTA",
           "kty": "oct"
         }
       ]
