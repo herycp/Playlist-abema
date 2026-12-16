@@ -3292,11 +3292,6 @@
       "data_sig": "346eb9abe88184e6615988c26835f6d3e57b42b3055361ea73285f777ad3d165",
       "kid_key_list": [
         {
-          "kid": "wZ1XqsBUTEa5o6VQ1W6Z5A",
-          "k": "IlpSHs1PT5K7acLWFn1lWg",
-          "kty": "oct"
-        },
-        {
           "kid": "0mGY5AOkTTStDzWTowDusA",
           "k": "Xbz45KgzRxi9IpjV4et7sg",
           "kty": "oct"
@@ -3529,6 +3524,11 @@
         {
           "kid": "jXjbvVTKS8Kcpkdk7cVmaQ",
           "k": "CA3K7Ro-TdidFd1w507XwA",
+          "kty": "oct"
+        },
+        {
+          "kid": "HmEI0IEPSNmxpLbtdFs9Bg",
+          "k": "LhNIMgBQTKmKWr0hQitqTw",
           "kty": "oct"
         }
       ]
@@ -4292,11 +4292,6 @@
       "data_sig": "1e0a535fb5ed06dcc5b09a07bf2d781d8a19466888c41394bbaaa5a3960de9e0",
       "kid_key_list": [
         {
-          "kid": "OxkF5COcRm-Uw-G9YTMpHA",
-          "k": "Z-xICnHmR-Cr80est5KGAA",
-          "kty": "oct"
-        },
-        {
           "kid": "L42ir5QIQIaqS9gKqrh-Pw",
           "k": "BK8dTDuJR7OpjrbgN00jTA",
           "kty": "oct"
@@ -4529,6 +4524,11 @@
         {
           "kid": "6AG2-chgTF6fjCE6R6Aiiw",
           "k": "j9gKEYdNRuyw6U4nzJOCzw",
+          "kty": "oct"
+        },
+        {
+          "kid": "jKyDGM2KSrKenk4pf9AxAA",
+          "k": "Yy4ihxwrR-2yWR7wK2FFcA",
           "kty": "oct"
         }
       ]
@@ -7951,11 +7951,6 @@
       "data_sig": "a9841f0736b8eab502fad0734d1492459e21e8421c33aa875f51c048268eae4c",
       "kid_key_list": [
         {
-          "kid": "POKMop6US8iUqRta7adIJg",
-          "k": "4UJr5FyQS12DXp4Au2R91g",
-          "kty": "oct"
-        },
-        {
           "kid": "fOO3fR-4TJSqQxBzFMvI7A",
           "k": "pLvqxzCkQliqvhTp-TNLUg",
           "kty": "oct"
@@ -8188,6 +8183,11 @@
         {
           "kid": "KKf8dfQKTmeLsiQtfLoo-Q",
           "k": "E4T64TejQ2eXBC-fY3CSZw",
+          "kty": "oct"
+        },
+        {
+          "kid": "gxJVpO04Tf-88qrttFxFLA",
+          "k": "lqdER4vOTl-A_NIQjI1pNw",
           "kty": "oct"
         }
       ]
@@ -10708,7 +10708,13 @@
       "logo_url": "https://image.p-c2-x.abema-tv.com/image/channels/mahjong-2/logo.png",
       "mpd_url": "https://linear-abematv.akamaized.net/channel/mahjong-2/manifest.mpd",
       "data_sig": "0d1e626772c0d0e17e0088dcac8fd4574f9d659d4779bbffbc8077384e87fcec",
-      "kid_key_list": []
+      "kid_key_list": [
+        {
+          "kid": "kSLgdarySzG3nwPZNWjOMw",
+          "k": "SI_gnOwqRaiO0QwIfVM0bw",
+          "kty": "oct"
+        }
+      ]
     },
     "news-plus": {
       "id": "news-plus",
@@ -11984,11 +11990,6 @@
       "data_sig": "0a69960fd070f2dc479c6a2496b622e1a020e6eb71bfa5f4a0aec46d806ac5fa",
       "kid_key_list": [
         {
-          "kid": "ilAeDPzKSrGZqwTtsOZkXg",
-          "k": "0i-Vh5jnS3emESTrsEprBw",
-          "kty": "oct"
-        },
-        {
           "kid": "hlnm8isFSuiyVQZNm8V3OA",
           "k": "VhEn85ljS9ueNrcOGEcUEg",
           "kty": "oct"
@@ -12221,6 +12222,11 @@
         {
           "kid": "Zft6qhMCQYe3AARgpBJ2mw",
           "k": "hE7I1ahyQAC3Q631tAMuEQ",
+          "kty": "oct"
+        },
+        {
+          "kid": "ttz6jHGCTi-h2sQ4vtr5Jw",
+          "k": "uQIY9UwQS-2iwa-hMjclog",
           "kty": "oct"
         }
       ]
