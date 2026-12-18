@@ -2024,11 +2024,6 @@
       "data_sig": "20e4679880091fa0e0d9890f3208fdb233115a5b916d2896da171e1768708409",
       "kid_key_list": [
         {
-          "kid": "HnaE_I4DRZa5WVLXzDR1zw",
-          "k": "zDu8CHB3TRilwW9xZ9Jwug",
-          "kty": "oct"
-        },
-        {
           "kid": "vg1So6nPRqegG1ZxET2BdQ",
           "k": "ix-exLzdTGqyGVM-GLVDLg",
           "kty": "oct"
@@ -2262,6 +2257,11 @@
           "kid": "XfWv_Vg0QzGXDGZU1mN-fQ",
           "k": "J2dW517lQ5SHAQakDVYHyg",
           "kty": "oct"
+        },
+        {
+          "kid": "w1btuA9rQJClulE1g0T9Og",
+          "k": "y6ZUNZgUSb2654K0HzbGrg",
+          "kty": "oct"
         }
       ]
     },
@@ -2273,11 +2273,6 @@
       "mpd_url": "https://linear-abematv.akamaized.net/channel/anime-live3/manifest.mpd",
       "data_sig": "b0aedbe80c3c9a2761c959872d29d86a137cbcd290779cfc26981985d6700f28",
       "kid_key_list": [
-        {
-          "kid": "zqWk24iqRsW3DYvob9eN1Q",
-          "k": "yjrzlSiFTie1RfXAuKrUCA",
-          "kty": "oct"
-        },
         {
           "kid": "CRqYzfQCQEOofteJx-sQmw",
           "k": "xGsFLmnSSuWNPWH5rjvvdQ",
@@ -2511,6 +2506,11 @@
         {
           "kid": "EFvAEuhcSc22jBWw4li0rQ",
           "k": "HsPQ0cAKSfScT6LyUixL8g",
+          "kty": "oct"
+        },
+        {
+          "kid": "BDdQhGttSu-3o7okBhcPpw",
+          "k": "s_M5uIpOQSCVcdz1bipLlA",
           "kty": "oct"
         }
       ]
@@ -7261,11 +7261,6 @@
       "data_sig": "acfaff4cd9e207cf034ff4b4e90139f4148e046198c116b0f8a053ddd9511db1",
       "kid_key_list": [
         {
-          "kid": "40y2m4PsRlOFVsTg7OC-hQ",
-          "k": "eVQ2Dey6Sg-Q9lK7ejAkWA",
-          "kty": "oct"
-        },
-        {
           "kid": "iMj2oK_5RbWoXQ2FDTXcMw",
           "k": "YyOLQ5ocTwyE3bY4emI9yA",
           "kty": "oct"
@@ -7498,6 +7493,11 @@
         {
           "kid": "ccd6SzZTQYyYt3Avey3pBw",
           "k": "p9QBj13XTbKpDn404onFRQ",
+          "kty": "oct"
+        },
+        {
+          "kid": "OWPKKpy0QjuRE-tq6Zpk0A",
+          "k": "ZjeXu-RFSbC9ZGrdK5o2tg",
           "kty": "oct"
         }
       ]
