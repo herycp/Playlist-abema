@@ -5312,11 +5312,6 @@
       "data_sig": "f24321106d2067f9ba2344377dbd65f58dcdfd166ab07c74ece71247b83c60ba",
       "kid_key_list": [
         {
-          "kid": "m43BXegdQsu2-piPQn7uwA",
-          "k": "WGcYhrjfQsqbJZ1h3hJZhA",
-          "kty": "oct"
-        },
-        {
           "kid": "HCGtnrW7RIWDRYsMNLYBPQ",
           "k": "u7WnvANdSsqQqvSZ3jNoqw",
           "kty": "oct"
@@ -5549,6 +5544,11 @@
         {
           "kid": "QVRl8lGRR96N1wHZxy9asg",
           "k": "mLnEj1nnRvKwTSHD5td-0g",
+          "kty": "oct"
+        },
+        {
+          "kid": "y8IYsXy7SBiJzuMpxXl4-Q",
+          "k": "HY1rrnQxS5CQ22WGhSQoaA",
           "kty": "oct"
         }
       ]
@@ -10850,6 +10850,15 @@
           "kty": "oct"
         }
       ]
+    },
+    "motor-sport": {
+      "id": "motor-sport",
+      "name": "Motor Sport (MOTOR SPORTチャンネル)",
+      "api_name": "MOTOR SPORTチャンネル",
+      "logo_url": "https://image.p-c2-x.abema-tv.com/image/channels/motor-sport/logo.png",
+      "mpd_url": "https://linear-abematv.akamaized.net/channel/motor-sport/manifest.mpd",
+      "data_sig": "d3f4647f1c6cf36dd7a5e65676c96700e88a74d8dda0d924a7ec342569f3606c",
+      "kid_key_list": []
     },
     "news-plus": {
       "id": "news-plus",
