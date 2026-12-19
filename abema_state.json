@@ -3042,11 +3042,6 @@
       "data_sig": "c57cb8e33ec31f3e07d3a97587b348ac4f4c4a1d1c230dae382af5d5bd1ddaff",
       "kid_key_list": [
         {
-          "kid": "O9LgZCexR7Gj706o_jw9oQ",
-          "k": "kb6tIav6SwSMux2ZVaLPoQ",
-          "kty": "oct"
-        },
-        {
           "kid": "_RgagdJ3RPGokLU5v9V_Jw",
           "k": "XW2GHbztRCG9UbdOpNLHAA",
           "kty": "oct"
@@ -3279,6 +3274,11 @@
         {
           "kid": "Log-BpcvR16GGDtczLDiDA",
           "k": "1SBdLNUFS_uQLxgiMS3qSw",
+          "kty": "oct"
+        },
+        {
+          "kid": "7WBtr1FpSnKVqSsmS2RG_A",
+          "k": "A5n0TtVhSiKldNGke1E6Eg",
           "kty": "oct"
         }
       ]
