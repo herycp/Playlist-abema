@@ -5067,11 +5067,6 @@
       "data_sig": "dd58a296c8956bd1fd827bd4368802d37ebdfde10959018f30c6c48bfbca3266",
       "kid_key_list": [
         {
-          "kid": "gr-_g6H2QGiqMMu8vWZXKQ",
-          "k": "SZvvjIh5TsSe4mNKXgX-8g",
-          "kty": "oct"
-        },
-        {
           "kid": "zPG-jy_pS9GLoqe4y_jHlQ",
           "k": "-ATALH5nTKa-SzL5CS3-WA",
           "kty": "oct"
@@ -5305,6 +5300,11 @@
           "kid": "OP3wgfXJSaK6ofb6WMiHJw",
           "k": "qZIXT57zSHOkd-RNhzW8Kg",
           "kty": "oct"
+        },
+        {
+          "kid": "5y6zVfQQTs2FGy5PL-88Fw",
+          "k": "hPRufkQ-S-mqPHUiAjI5Hg",
+          "kty": "oct"
         }
       ]
     },
@@ -5316,11 +5316,6 @@
       "mpd_url": "https://linear-abematv.akamaized.net/channel/chinese-drama/manifest.mpd",
       "data_sig": "f24321106d2067f9ba2344377dbd65f58dcdfd166ab07c74ece71247b83c60ba",
       "kid_key_list": [
-        {
-          "kid": "08u-IQmVRXegxSaVtsfusQ",
-          "k": "zLe5h-83TaCVI-t4TX-PFA",
-          "kty": "oct"
-        },
         {
           "kid": "zqu43O1gRRKfCs611S6pcw",
           "k": "wHZAAyLlTtuRp3c5rlCymw",
@@ -5554,6 +5549,11 @@
         {
           "kid": "j6l049BbRj2GuxS4q3z8ag",
           "k": "fAbo2VsWRWysNIqLcmWW5w",
+          "kty": "oct"
+        },
+        {
+          "kid": "LhOfoFWkTyK7NsUxOoXc7A",
+          "k": "_vrZ8InvQ12n7sSC1MXZZQ",
           "kty": "oct"
         }
       ]
