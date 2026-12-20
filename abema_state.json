@@ -5122,11 +5122,6 @@
       "data_sig": "dd58a296c8956bd1fd827bd4368802d37ebdfde10959018f30c6c48bfbca3266",
       "kid_key_list": [
         {
-          "kid": "c_AzjNMFS-SX56OSMSTbwQ",
-          "k": "24ebBTokRkOnNPJ3b2dvdg",
-          "kty": "oct"
-        },
-        {
           "kid": "22BmN-iqTlmmkNpr2_6r_g",
           "k": "Z0_acED8S0GEQLg39mOY3A",
           "kty": "oct"
@@ -5358,6 +5353,11 @@
         },
         {
           "kid": "gqpR6zC3RMav6Mv2mIInnA",
+          "k": "7t5i7zwjTCaLSNui31JAUw",
+          "kty": "oct"
+        },
+        {
+          "kid": "Fooc9COWT_uUIuMTj1_CbA",
           "k": "7t5i7zwjTCaLSNui31JAUw",
           "kty": "oct"
         }
@@ -7886,6 +7886,15 @@
           "kty": "oct"
         }
       ]
+    },
+    "fighting-sports2": {
+      "id": "fighting-sports2",
+      "name": "Fighting Sports2 (格闘 2チャンネル)",
+      "api_name": "格闘 2チャンネル",
+      "logo_url": "https://image.p-c2-x.abema-tv.com/image/channels/fighting-sports2/logo.png",
+      "mpd_url": "https://linear-abematv.akamaized.net/channel/fighting-sports2/manifest.mpd",
+      "data_sig": "ba74f09406d71ce169f9f8a1aca46aee002b0e6cc6ec1c02afdaa09c1f5dafc6",
+      "kid_key_list": []
     },
     "fishing": {
       "id": "fishing",
