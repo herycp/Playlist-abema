@@ -759,11 +759,6 @@
       "data_sig": "f2a1edb8406f7d1b1d20d78709b45440c3eae87957cd1c2d20121744b2ad7aab",
       "kid_key_list": [
         {
-          "kid": "d1FgzsHeTG-yMn-YlZpnkg",
-          "k": "DGgrTojqTvaiJJxmrh_zdA",
-          "kty": "oct"
-        },
-        {
           "kid": "ppHHVATdQjibxegYAc8J4Q",
           "k": "EyTJ6fEbRA2asM2IDy-A9g",
           "kty": "oct"
@@ -996,6 +991,11 @@
         {
           "kid": "SuJTuWboT5S9NVeWZeNCzQ",
           "k": "JQx4NIkZQ5uI-V367I0yAg",
+          "kty": "oct"
+        },
+        {
+          "kid": "6e6OgZccT16deiHfAjk-ng",
+          "k": "RPIi2Ds0Slqa1BJa6QQJNg",
           "kty": "oct"
         }
       ]
@@ -5122,11 +5122,6 @@
       "data_sig": "dd58a296c8956bd1fd827bd4368802d37ebdfde10959018f30c6c48bfbca3266",
       "kid_key_list": [
         {
-          "kid": "rQpXFx44QP6vkRTrb-aj-g",
-          "k": "dhzZa9iuSry5iFzTeTeR6A",
-          "kty": "oct"
-        },
-        {
           "kid": "0KydDPONRTaCddWqtGxpZg",
           "k": "lkmzS7FrTKyrvQ4odFR-4g",
           "kty": "oct"
@@ -5359,6 +5354,11 @@
         {
           "kid": "YPvVd8geRAuB60BjUgTYbA",
           "k": "FT2u789pQCKa4I_P-QVvpg",
+          "kty": "oct"
+        },
+        {
+          "kid": "XTa3LNSRTmqllfinKgKWww",
+          "k": "DEEonYuDS0O3USDOMRwWbQ",
           "kty": "oct"
         }
       ]
@@ -7146,11 +7146,6 @@
       "data_sig": "3425fb01915c316d0ee510b520586c8b0dddde30bab8ad971a2b07342cd08a72",
       "kid_key_list": [
         {
-          "kid": "bm8e8D9cRcaPWqD6a6GHnw",
-          "k": "xmUdr46dTi6p4hqNPTRBaw",
-          "kty": "oct"
-        },
-        {
           "kid": "4eD3svKbSeGNsNCXpw3FdQ",
           "k": "PpFz8GZCR2eAgIP7psxs1g",
           "kty": "oct"
@@ -7383,6 +7378,11 @@
         {
           "kid": "nXiYz81FRziH-6rEB535Ew",
           "k": "goZNeJElRW-yAMZAp5cVhA",
+          "kty": "oct"
+        },
+        {
+          "kid": "jQ3uUxKgSH6yJ39GwGfARQ",
+          "k": "cTWoJQdXT56gbd5Fd3sJsQ",
           "kty": "oct"
         }
       ]
@@ -8661,11 +8661,6 @@
       "data_sig": "40a0f29811f0d78bd1f6aabed5d21c63ea1933e2f01256ba93fad98dceabfab1",
       "kid_key_list": [
         {
-          "kid": "wtM1l4BmSoa4uL1M3oEiwg",
-          "k": "931vsHHWREm_h_SiUxFFgQ",
-          "kty": "oct"
-        },
-        {
           "kid": "oigV-KIXT3-oxuKaMC-zyQ",
           "k": "szCNFTaYQkWKXfdlOW1Sbg",
           "kty": "oct"
@@ -8898,6 +8893,11 @@
         {
           "kid": "HmRBB3DeTleaf6vDh_Ya1Q",
           "k": "UNJA3sBkTcOsdzWVI8JJnw",
+          "kty": "oct"
+        },
+        {
+          "kid": "DrUPeEzsSyqgsryM7Q0-Xw",
+          "k": "-bjvJv7UR3KvN6uhB4-g0Q",
           "kty": "oct"
         }
       ]
@@ -10420,11 +10420,6 @@
       "data_sig": "4965024c4d89951d7c6b2e59c02f7e6b6be7fd0d34c24e36b5115ba04015cad7",
       "kid_key_list": [
         {
-          "kid": "hkeB4dHsS7mF9ULpNUGY_Q",
-          "k": "KQ_fqMuKRQa3Zsz6epNC0w",
-          "kty": "oct"
-        },
-        {
           "kid": "2ch-DM8OThOLWng0ElLH_A",
           "k": "rXUImJohRRuB25L0zYii9Q",
           "kty": "oct"
@@ -10657,6 +10652,11 @@
         {
           "kid": "itT10lY_Rri-s9Tgq1MY0Q",
           "k": "SgW-6PGFRfKV-nnQhs5yag",
+          "kty": "oct"
+        },
+        {
+          "kid": "ipwIP6a_RSKtN1Hc4DXxsQ",
+          "k": "zL7qTX_eTVONkWoikRcXLQ",
           "kty": "oct"
         }
       ]
@@ -11993,7 +11993,13 @@
       "logo_url": "https://image.p-c2-x.abema-tv.com/image/channels/rizin/logo.png",
       "mpd_url": "https://linear-abematv.akamaized.net/channel/rizin/manifest.mpd",
       "data_sig": "802836986e219b0d3d9a3e13874c118925e1615f148d7230e11eea0ec8d5e72a",
-      "kid_key_list": []
+      "kid_key_list": [
+        {
+          "kid": "GTpJWRmkTh2BO2PQ5PI1uQ",
+          "k": "mVKnYZPJRfyNIyG1FegEWw",
+          "kty": "oct"
+        }
+      ]
     },
     "shogi": {
       "id": "shogi",
