@@ -2024,11 +2024,6 @@
       "data_sig": "20e4679880091fa0e0d9890f3208fdb233115a5b916d2896da171e1768708409",
       "kid_key_list": [
         {
-          "kid": "DIfo5ORvS12w913U8otPog",
-          "k": "0Fg9r5_jSyaJKw9dhHuTKg",
-          "kty": "oct"
-        },
-        {
           "kid": "fkpxrA6PQ62lweZ1newA3A",
           "k": "m37MmdLbRYGt6bSR7749YQ",
           "kty": "oct"
@@ -2262,6 +2257,11 @@
           "kid": "RqtvuRnhS3KBdAKRxmkSzA",
           "k": "_k64AkzwT8GB3XQZUOR3nw",
           "kty": "oct"
+        },
+        {
+          "kid": "xmgjKmY7QyektgoZ5WFt8w",
+          "k": "WbG5wYBSQyCvf8_hfa5cKw",
+          "kty": "oct"
         }
       ]
     },
@@ -2273,11 +2273,6 @@
       "mpd_url": "https://linear-abematv.akamaized.net/channel/anime-live3/manifest.mpd",
       "data_sig": "b0aedbe80c3c9a2761c959872d29d86a137cbcd290779cfc26981985d6700f28",
       "kid_key_list": [
-        {
-          "kid": "X9ro7mrdRVOa1d-FVrOucw",
-          "k": "H2vLHbuhQcyxp2IfsioJqQ",
-          "kty": "oct"
-        },
         {
           "kid": "wWIRM5NiSqaQ5Uz2XfYtQQ",
           "k": "nyMoxFnyTb6Wqy4q5CZYMg",
@@ -2511,6 +2506,11 @@
         {
           "kid": "7XmuJ1jfRNCl9afe7NlyYw",
           "k": "67R6DQlSSIeKI_sKTc_sKw",
+          "kty": "oct"
+        },
+        {
+          "kid": "06B-2CmERYC6nJJVIxX6bw",
+          "k": "6Phle7OjRPGC37w88tkQOw",
           "kty": "oct"
         }
       ]
@@ -5122,11 +5122,6 @@
       "data_sig": "dd58a296c8956bd1fd827bd4368802d37ebdfde10959018f30c6c48bfbca3266",
       "kid_key_list": [
         {
-          "kid": "gfn812HERCeBnOeNSWt60Q",
-          "k": "ZJoGoRpaRoePbUBo0ZLgjA",
-          "kty": "oct"
-        },
-        {
           "kid": "O5wNGIL7RcykwHiOe3I3wA",
           "k": "nERi4YWvS92EG-YtbfJRAw",
           "kty": "oct"
@@ -5359,6 +5354,11 @@
         {
           "kid": "CfeE1Ii3RoGaYptiNtP-Tg",
           "k": "drbctc9uRVa1myuP8kyqNg",
+          "kty": "oct"
+        },
+        {
+          "kid": "1oEnsasSSqq1tSLI1_VfxQ",
+          "k": "0LqLyR1URUeivEEJ5ECc8w",
           "kty": "oct"
         }
       ]
@@ -8905,11 +8905,6 @@
       "data_sig": "9c71c8b1ced92fe1a59aaabb3f0b87f5f66fd8b6515b8b2fb30f56579a55e97f",
       "kid_key_list": [
         {
-          "kid": "Xk-BMN2aS_iaQb2xNCBr2A",
-          "k": "HSvgZ34ESeKyutbSjDwEhw",
-          "kty": "oct"
-        },
-        {
           "kid": "cugPyh3bRmqoeZqxPqd8gw",
           "k": "y3nFLPqvQTuly4PpG4YFiQ",
           "kty": "oct"
@@ -9142,6 +9137,11 @@
         {
           "kid": "BIQn81sPT7WjJH8oJ7EF8g",
           "k": "jtldoKzyQXqaY-tjExeBpQ",
+          "kty": "oct"
+        },
+        {
+          "kid": "IUCOIP0cQIaeJhpK784O6Q",
+          "k": "-GQDJWKCTZ-E_Ixhym52rw",
           "kty": "oct"
         }
       ]
@@ -11979,6 +11979,15 @@
           "kty": "oct"
         }
       ]
+    },
+    "rizin": {
+      "id": "rizin",
+      "name": "Rizin (RIZINチャンネル)",
+      "api_name": "RIZINチャンネル",
+      "logo_url": "https://image.p-c2-x.abema-tv.com/image/channels/rizin/logo.png",
+      "mpd_url": "https://linear-abematv.akamaized.net/channel/rizin/manifest.mpd",
+      "data_sig": "802836986e219b0d3d9a3e13874c118925e1615f148d7230e11eea0ec8d5e72a",
+      "kid_key_list": []
     },
     "shogi": {
       "id": "shogi",
