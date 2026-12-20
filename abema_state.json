@@ -3292,11 +3292,6 @@
       "data_sig": "346eb9abe88184e6615988c26835f6d3e57b42b3055361ea73285f777ad3d165",
       "kid_key_list": [
         {
-          "kid": "uso9Z3EsTIWdcySBR3TkeA",
-          "k": "AL827A7DQ3uMmBtjYWuP6w",
-          "kty": "oct"
-        },
-        {
           "kid": "iiIrSuzwQ7eXyC5OuJRFyA",
           "k": "DDTBysVNSviMV6zPxIaKOw",
           "kty": "oct"
@@ -3530,6 +3525,11 @@
           "kid": "c5YAL_GxQqiY_P3NWpKFhg",
           "k": "lsdFzYIXRZCkaLiWsvV5_g",
           "kty": "oct"
+        },
+        {
+          "kid": "lDujCOBTS4S7BWmsyWayuA",
+          "k": "pr8CKSnASDWKs9kHpWsgdg",
+          "kty": "oct"
         }
       ]
     },
@@ -3541,11 +3541,6 @@
       "mpd_url": "https://linear-abematv.akamaized.net/channel/asia-historical/manifest.mpd",
       "data_sig": "3a90baa2889b958c0cee6500418d1d4e2b795c0f154b44b31c29d8b3a6bcecfa",
       "kid_key_list": [
-        {
-          "kid": "gKfrM0l9RFKrVH6cXPJUSQ",
-          "k": "jJhva46eR2GAW05GtEVP-w",
-          "kty": "oct"
-        },
         {
           "kid": "Hcx66lpyTPie1dorMOctqw",
           "k": "lOTRcpYESyqm71q1QkQKtw",
@@ -3779,6 +3774,11 @@
         {
           "kid": "sZobPD2PTPOQXyjEneHVuQ",
           "k": "gws_AAbWSSuP1ZkiCX5GAg",
+          "kty": "oct"
+        },
+        {
+          "kid": "BViEHh_-TWms8YqEVF7I-A",
+          "k": "OXkHMeDWSACO99jQsD0Tig",
           "kty": "oct"
         }
       ]
