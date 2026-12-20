@@ -1,8 +1,6 @@
 name: Update Abema Playlist (JP VPN)
 
 on:
-  schedule:
-    - cron: '*/30 * * * *'
   workflow_dispatch:
   repository_dispatch:
     types: [run-worker]
