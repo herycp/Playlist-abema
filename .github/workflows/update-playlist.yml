@@ -4,6 +4,12 @@ on:
   schedule:
     - cron: '*/30 * * * *'
   workflow_dispatch:
+    inputs:
+      force_refresh:
+        description: 'Force schedule refresh (default: hanya jam 23:00 JST)'
+        required: false
+        default: 'false'
+        type: boolean
 
 permissions:
   contents: write
@@ -34,30 +40,46 @@ jobs:
           sudo apt-get install -y openvpn curl iproute2
 
       # =====================================================================
-      # PRE-CHECK: Apakah run ini butuh VPN?
+      # PRE-CHECK: butuh VPN? butuh restock schedule (jam 23 JST)?
       # =====================================================================
-      - name: Pre-check whether VPN is needed
+      - name: Pre-check
         id: precheck
         shell: bash
+        env:
+          FORCE_REFRESH: ${{ github.event.inputs.force_refresh || 'false' }}
         run: |
           set -u
           python - <<'PY' > /tmp/precheck.out 2> /tmp/precheck.err
           import datetime, json, os, time
 
+          FORCE_REFRESH = os.environ.get("FORCE_REFRESH", "false").lower() in ("1", "true", "yes")
+
           JST = datetime.timezone(datetime.timedelta(hours=9))
-          today = datetime.datetime.now(JST).strftime("%Y%m%d")
+          now_dt = datetime.datetime.now(JST)
+          today = now_dt.strftime("%Y%m%d")
+          tomorrow = (now_dt + datetime.timedelta(days=1)).strftime("%Y%m%d")
           now = int(time.time())
 
           need_vpn = False
+          next_day_flag = False
           reasons = []
 
-          if not os.path.exists("queue_state.json"):
+          queue_exists = os.path.exists("queue_state.json")
+          keys_exists = os.path.exists("vod_kid_key.json")
+
+          if not keys_exists:
               need_vpn = True
-              reasons.append("no_queue_file")
+              reasons.append("no_keys_file")
+
+          if not queue_exists:
+              # Auto-bootstrap oleh script; VPN perlu karena belum ada KID cache
+              need_vpn = True
+              reasons.append("no_queue_file(bootstrap)")
           else:
               try:
                   q = json.load(open("queue_state.json", encoding="utf-8"))
                   items = q.get("items", {}) or {}
+                  meta = q.get("__meta__", {}) or {}
 
                   eligible = 0
                   for k, v in items.items():
@@ -76,23 +98,34 @@ jobs:
                       need_vpn = True
                       reasons.append(f"vod_eligible={eligible}")
 
-                  meta = q.get("__meta__", {}) or {}
+                  # Schedule restock: hanya di jam 23:00-23:59 JST
                   queue_date = str(meta.get("date", ""))
-                  if queue_date != today:
-                      need_vpn = True
-                      reasons.append(f"schedule_stale({queue_date}->{today})")
+                  if now_dt.hour == 23:
+                      if queue_date != tomorrow:
+                          next_day_flag = True
+                          reasons.append(f"restock_23(queue={queue_date},target={tomorrow})")
+                      else:
+                          reasons.append("restock_already_done")
+                  else:
+                      reasons.append(f"hour_{now_dt.hour:02d}_no_restock")
+
+                  if FORCE_REFRESH:
+                      next_day_flag = (now_dt.hour == 23)
+                      if not next_day_flag:
+                          reasons.append("force_refresh(today)")
+                      else:
+                          reasons.append("force_refresh(tomorrow)")
               except Exception as e:
+                  next_day_flag = False
                   need_vpn = True
-                  reasons.append(f"queue_error:{type(e).__name__}:{e}")
+                  reasons.append(f"queue_error:{type(e).__name__}")
 
-          if not os.path.exists("vod_kid_key.json"):
-              need_vpn = True
-              reasons.append("no_keys_file")
+          if FORCE_REFRESH and not queue_exists:
+              reasons.append("force_refresh_bootstrap")
 
-          flag = "true" if need_vpn else "false"
-          reason_str = " ".join(reasons) if reasons else "none"
-          print(f"need_vpn={flag}")
-          print(f"reason={reason_str}")
+          print(f"need_vpn={'true' if need_vpn else 'false'}")
+          print(f"next_day_flag={'true' if next_day_flag else 'false'}")
+          print(f"reason={' '.join(reasons) if reasons else 'none'}")
           PY
           cat /tmp/precheck.out >> "$GITHUB_OUTPUT"
           echo "[precheck] ===== OUTPUT ====="
@@ -102,11 +135,12 @@ jobs:
 
       - name: Show pre-check result
         run: |
-          echo "need_vpn = ${{ steps.precheck.outputs.need_vpn }}"
-          echo "reason   = ${{ steps.precheck.outputs.reason }}"
+          echo "need_vpn      = ${{ steps.precheck.outputs.need_vpn }}"
+          echo "next_day_flag = ${{ steps.precheck.outputs.next_day_flag }}"
+          echo "reason        = ${{ steps.precheck.outputs.reason }}"
 
       # =====================================================================
-      # VPN CONNECT (conditional)
+      # VPN CONNECT (hanya jika perlu MPD / bootstrap)
       # =====================================================================
       - name: Connect to a JP VPNGate server
         if: steps.precheck.outputs.need_vpn == 'true'
@@ -241,27 +275,21 @@ jobs:
           echo "✓ Abema API reachable."
 
       # =====================================================================
-      # RUN SCRIPT
+      # RUN SCRIPT — hanya argumen dinamis; tidak ada --redownload-schedule statis
       # =====================================================================
-      - name: Run abema_key_grabber (VPN mode)
-        if: steps.precheck.outputs.need_vpn == 'true'
+      - name: Run abema_key_grabber
+        shell: bash
         run: |
+          EXTRA_ARGS=()
+          if [ "${{ steps.precheck.outputs.next_day_flag }}" = "true" ]; then
+            EXTRA_ARGS+=(--next-day)
+          fi
+          if [ "${{ steps.precheck.outputs.need_vpn }}" != "true" ]; then
+            EXTRA_ARGS+=(--skip-mpd)
+          fi
+          echo ">>> Extra args: ${EXTRA_ARGS[*]}"
           python abema_key_grabber.py \
-            --redownload-schedule \
-            --workers 10 \
-            --keys-file vod_kid_key.json \
-            --queue-file queue_state.json \
-            --playlist-in playlist.m3u \
-            --playlist-out playlist.m3u \
-            --report-file pending_report.md
-
-      - name: Run abema_key_grabber (no-VPN mode --skip-mpd)
-        if: steps.precheck.outputs.need_vpn != 'true'
-        run: |
-          echo ">>> Skipping VPN. Running with --skip-mpd."
-          python abema_key_grabber.py \
-            --redownload-schedule \
-            --skip-mpd \
+            "${EXTRA_ARGS[@]}" \
             --workers 10 \
             --keys-file vod_kid_key.json \
             --queue-file queue_state.json \
@@ -270,7 +298,7 @@ jobs:
             --report-file pending_report.md
 
       # =====================================================================
-      # KILL VPN (conditional)
+      # KILL VPN
       # =====================================================================
       - name: Kill OpenVPN daemon
         if: always() && steps.precheck.outputs.need_vpn == 'true'
@@ -286,7 +314,7 @@ jobs:
         if: always()
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
-          commit_message: 'chore: update playlist + state [vpn=${{ steps.precheck.outputs.need_vpn }}]'
+          commit_message: 'chore: update playlist + state [vpn=${{ steps.precheck.outputs.need_vpn }} nextday=${{ steps.precheck.outputs.next_day_flag }}]'
           file_pattern: 'playlist.m3u queue_state.json vod_kid_key.json pending_report.md ovpn/*.ovpn'
           commit_user_name: 'github-actions[bot]'
           commit_user_email: 'github-actions[bot]@users.noreply.github.com'

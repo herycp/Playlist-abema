@@ -48,7 +48,13 @@ from abema_config import (
     VOD_URGENT_WINDOW_SEC,
 )
 from abema_utils import (
-    dbg, fmt_jst, load_json, normalize_kids_list, now_ts, save_json, union_kids,
+    dbg,
+    fmt_jst,
+    load_json,
+    normalize_kids_list,
+    now_ts,
+    save_json,
+    union_kids,
 )
 
 
@@ -622,7 +628,12 @@ def load_queue_state(path: str) -> Dict[str, Dict[str, Any]]:
     return {}
 
 
-def save_queue_state(path: str, date_str: str, queue_map: Dict[str, Dict[str, Any]]) -> None:
+def save_queue_state(
+    path: str,
+    date_str: str,
+    queue_map: Dict[str, Dict[str, Any]],
+    extra_meta: Optional[Dict[str, Any]] = None,
+) -> None:
     now = now_ts()
     items_with_kids = sum(1 for v in queue_map.values() if isinstance(v, dict) and v.get("kids"))
     marked_for_delete = sum(
@@ -643,17 +654,20 @@ def save_queue_state(path: str, date_str: str, queue_map: Dict[str, Dict[str, An
     total_attempts = sum(
         int(v.get("mpd_attempts") or 0) for v in queue_map.values() if isinstance(v, dict)
     )
+    meta = {
+        "date": date_str,
+        "updated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        "remaining": len(queue_map),
+        "items_with_saved_kids": items_with_kids,
+        "marked_for_delete": marked_for_delete,
+        "mpd_abandoned": abandoned_count,
+        "currently_throttled": throttled_count,
+        "total_mpd_attempts": total_attempts,
+    }
+    if extra_meta:
+        meta.update(extra_meta)
     save_json(path, {
-        "__meta__": {
-            "date": date_str,
-            "updated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
-            "remaining": len(queue_map),
-            "items_with_saved_kids": items_with_kids,
-            "marked_for_delete": marked_for_delete,
-            "mpd_abandoned": abandoned_count,
-            "currently_throttled": throttled_count,
-            "total_mpd_attempts": total_attempts,
-        },
+        "__meta__": meta,
         "items": queue_map,
     })
 

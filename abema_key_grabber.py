@@ -4,13 +4,18 @@ abema_key_grabber.py
 
 Entry point. Urutan eksekusi:
   1. Load state (keys store, playlist existing, queue state)
-  2. --redownload-schedule (jadwal) -> gabung ke antrean
+  2. (Opsional) fetch jadwal -> gabung ke antrean
   3. process_queue (VOD) -> isi channel_keys dari jadwal/antrean
   4. sync_channels_from_api (manifest / MPD channel live) -> DICEK PALING BELAKANG
   5. Sanitasi + save JSON + report + render playlist.
 
-Mode --skip-mpd: semua MPD fetch (VOD & live) dilewati; hanya license KID cached
-yang diproses. Berguna saat VPN tidak aktif.
+Mode khusus:
+  --next-day        : fetch jadwal untuk tanggal esok hari (implies --redownload-schedule)
+  --skip-mpd        : skip semua MPD fetch (gunakan KID cached). Untuk mode tanpa VPN.
+  --quiet / -q      : matikan log [debug].
+
+Auto-bootstrap: jika queue_state.json kosong, script otomatis fetch jadwal
+hari ini meski --redownload-schedule tidak diberikan.
 """
 
 import argparse
@@ -33,7 +38,7 @@ from abema_queue import (
 )
 from abema_schedule import fetch_schedule_tasks
 from abema_sync import process_queue, sync_channels_from_api
-from abema_utils import dbg, err, load_json, merge_keys, set_debug, target_date_str
+from abema_utils import dbg, err, load_json, merge_keys, now_ts, set_debug, target_date_str
 
 
 def main() -> None:
@@ -44,7 +49,7 @@ def main() -> None:
     p.add_argument(
         "--redownload-schedule", "--refresh-schedule", dest="redownload_schedule",
         action="store_true",
-        help="Unduh ulang jadwal VOD untuk tanggal target (default: hari ini) dan masukkan ke antrean.",
+        help="Unduh ulang jadwal VOD untuk tanggal target. Note: --next-day meng-implisitkan flag ini.",
     )
     p.add_argument(
         "--refresh-kids", action="store_true",
@@ -52,7 +57,7 @@ def main() -> None:
     )
     p.add_argument(
         "--next-day", action="store_true",
-        help="Gunakan tanggal esok hari (+1 hari JST) untuk jadwal.",
+        help="Gunakan tanggal esok hari (+1 hari JST) untuk jadwal. Implies --redownload-schedule.",
     )
     p.add_argument(
         "--schedule-date",
@@ -76,7 +81,7 @@ def main() -> None:
     )
     p.add_argument(
         "--use-ds-host", action="store_true",
-        help="Ganti host MPD linear ke ds-linear-abematv.akamaized.net.",
+        help="Ganti host MPD linear ke ds-linear-abema.akamaized.net.",
     )
     p.add_argument(
         "--playlist-only", action="store_true",
@@ -120,6 +125,19 @@ def main() -> None:
     if args.skip_mpd:
         set_skip_mpd(True)
         dbg("--skip-mpd aktif: semua MPD fetch akan dilewati (hanya license KID cached)")
+
+    # --next-day implies --redownload-schedule
+    if args.next_day and not args.redownload_schedule:
+        dbg("--next-day: meng-implisitkan --redownload-schedule")
+        args.redownload_schedule = True
+
+    # Auto-bootstrap: queue kosong -> fetch jadwal otomatis
+    if not args.redownload_schedule and not args.playlist_only and not args.merge_keys_file:
+        raw_probe = load_json(args.queue_file, {})
+        probe_items = raw_probe.get("items", {}) if isinstance(raw_probe, dict) else {}
+        if not probe_items:
+            dbg("queue kosong -> auto-enable --redownload-schedule untuk bootstrap")
+            args.redownload_schedule = True
 
     cur_date = target_date_str(args.schedule_date, bool(args.next_day))
     old_channel_keys = load_keys_store(args.keys_file)
@@ -172,6 +190,10 @@ def main() -> None:
         return
 
     # Alur utama
+    raw_q_data = load_json(args.queue_file, {})
+    raw_q_meta = raw_q_data.get("__meta__", {}) if isinstance(raw_q_data, dict) else {}
+    schedule_refreshed_at = raw_q_meta.get("schedule_refreshed_at")
+
     queue_map = load_queue_state(args.queue_file)
     dbg(f"antrean awal: {len(queue_map)} item")
 
@@ -180,14 +202,18 @@ def main() -> None:
     shared_session = make_session(pool_size=max(32, args.workers * 2))
 
     # Step 1: Jadwal dulu
+    schedule_fetched_ok = not args.redownload_schedule
     if args.redownload_schedule:
         try:
             client = AbemaClient(shared_session)
             fresh_tasks = fetch_schedule_tasks(client, cur_date, workers=args.workers)
             queue_map = curate_queue([list(queue_map.values()), fresh_tasks])
+            schedule_refreshed_at = now_ts()
+            schedule_fetched_ok = True
             dbg(f"antrean setelah redownload ({cur_date}): {len(queue_map)}")
         except Exception as e:
             err(f"gagal redownload schedule: {e}")
+            schedule_fetched_ok = False
 
     # Step 2: VOD queue
     try:
@@ -215,7 +241,18 @@ def main() -> None:
     # Step 4: Sanitasi & simpan
     sanitize_channel_keys(channel_keys)
     save_keys_store(args.keys_file, cur_date, channel_keys)
-    save_queue_state(args.queue_file, cur_date, queue_map)
+
+    # Preserve old queue date kalau fetch jadwal gagal, agar restock tidak ter-skip di run berikutnya
+    if args.redownload_schedule and not schedule_fetched_ok:
+        cur_date_for_save = raw_q_meta.get("date") or cur_date
+        dbg(f"schedule fetch gagal; queue date dipertahankan: {cur_date_for_save}")
+    else:
+        cur_date_for_save = cur_date
+
+    save_queue_state(
+        args.queue_file, cur_date_for_save, queue_map,
+        extra_meta={"schedule_refreshed_at": schedule_refreshed_at},
+    )
     write_pending_report(args.report_file, queue_map, cur_date)
     render_and_write_playlist(
         args.playlist_in, args.playlist_out, channel_keys,
@@ -226,9 +263,9 @@ def main() -> None:
     total_keys = sum(len(v) for v in channel_keys.values())
     saved_kids = sum(1 for v in queue_map.values() if isinstance(v, dict) and v.get("kids"))
     print(
-        f"[done] date={cur_date} channels_with_keys={len(channel_keys)} "
-        f"total_keys={total_keys} remaining_queue={len(queue_map)} "
-        f"saved_kids={saved_kids} report={args.report_file}"
+        f"[done] date={cur_date} queue_date={cur_date_for_save} "
+        f"channels_with_keys={len(channel_keys)} total_keys={total_keys} "
+        f"remaining_queue={len(queue_map)} saved_kids={saved_kids} report={args.report_file}"
     )
 
 
