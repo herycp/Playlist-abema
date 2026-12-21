@@ -48,7 +48,7 @@ CHANNEL_GROUP_RULES = [
     ("Sports & Racing", [
         "boatrace", "motorsport", "motor-sport", "keirin-auto", "keirin",
         "autorace", "auto-race", "fighting-sports", "world-sports", "njpw",
-        "baseball", "soccer", "golf", "tennis", "sports",
+        "baseball", "soccer", "golf", "tennis", "sports","rizin",
     ]),
     ("Asian & K-Drama", [
         "asia-drama", "asia-love-comedy", "asia-loveromance", "asia-historical",
