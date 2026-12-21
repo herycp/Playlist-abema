@@ -1,4 +1,4 @@
-name: Update Abema Playlist (JP VPN)
+name: Update Abema Playlist (JP VPN - Conditional)
 
 on:
   schedule:
@@ -28,11 +28,10 @@ jobs:
 
       - name: Install dependencies
         run: |
-          set -euo pipefail
           python -m pip install --upgrade pip
           pip install -r requirements.txt
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends openvpn curl iproute2 ca-certificates
+          sudo apt-get install -y openvpn curl iproute2
 
       # =====================================================================
       # PRE-CHECK: Apakah run ini butuh VPN?
@@ -41,7 +40,7 @@ jobs:
         id: precheck
         shell: bash
         run: |
-          set -euo pipefail
+          set -u
           python - <<'PY' > /tmp/precheck.out 2> /tmp/precheck.err
           import datetime, json, os, time
 
@@ -57,15 +56,16 @@ jobs:
               reasons.append("no_queue_file")
           else:
               try:
-                  with open("queue_state.json", encoding="utf-8") as fh:
-                      q = json.load(fh)
-                  items = q.get("items") or {}
+                  q = json.load(open("queue_state.json", encoding="utf-8"))
+                  items = q.get("items", {}) or {}
 
                   eligible = 0
-                  for _, v in items.items():
+                  for k, v in items.items():
                       if not isinstance(v, dict):
                           continue
-                      if v.get("kids") or v.get("mpd_abandoned"):
+                      if v.get("kids"):
+                          continue
+                      if v.get("mpd_abandoned"):
                           continue
                       nxt = v.get("next_mpd_try_at")
                       if nxt is not None and int(nxt) > now:
@@ -76,7 +76,7 @@ jobs:
                       need_vpn = True
                       reasons.append(f"vod_eligible={eligible}")
 
-                  meta = q.get("__meta__") or {}
+                  meta = q.get("__meta__", {}) or {}
                   queue_date = str(meta.get("date", ""))
                   if queue_date != today:
                       need_vpn = True
@@ -97,10 +97,8 @@ jobs:
           cat /tmp/precheck.out >> "$GITHUB_OUTPUT"
           echo "[precheck] ===== OUTPUT ====="
           cat /tmp/precheck.out
-          if [ -s /tmp/precheck.err ]; then
-            echo "[precheck] ===== STDERR ====="
-            cat /tmp/precheck.err
-          fi
+          echo "[precheck] ===== STDERR ====="
+          cat /tmp/precheck.err || true
 
       - name: Show pre-check result
         run: |
@@ -111,7 +109,6 @@ jobs:
       # VPN CONNECT (conditional)
       # =====================================================================
       - name: Connect to a JP VPNGate server
-        id: vpn
         if: steps.precheck.outputs.need_vpn == 'true'
         shell: bash
         run: |
@@ -123,10 +120,8 @@ jobs:
               echo 'data-ciphers AES-256-GCM:AES-128-GCM:AES-128-CBC' >> "$f"
             grep -q '^cipher ' "$f" || \
               echo 'cipher AES-128-CBC' >> "$f"
-            grep -q '^pull-filter ignore "route-ipv6"' "$f" || \
-              echo 'pull-filter ignore "route-ipv6"' >> "$f"
-            grep -q '^pull-filter ignore "ifconfig-ipv6"' "$f" || \
-              echo 'pull-filter ignore "ifconfig-ipv6"' >> "$f"
+            echo 'pull-filter ignore "route-ipv6"' >> "$f"
+            echo 'pull-filter ignore "ifconfig-ipv6"' >> "$f"
           }
 
           patch_all() {
@@ -136,22 +131,22 @@ jobs:
           }
 
           get_country() {
-            local c=""
-            c=$(curl -fsS -m 6 https://ifconfig.co/country-iso 2>/dev/null | tr -d '[:space:]' || true)
-            if [ "${#c}" -ne 2 ]; then
-              c=$(curl -fsS -m 6 https://ipapi.co/country/ 2>/dev/null | tr -d '[:space:]' || true)
+            local c
+            c=$(curl -s -m 5 https://ifconfig.co/country-iso 2>/dev/null | tr -d '[:space:]')
+            if [ -z "$c" ] || [ ${#c} -ne 2 ]; then
+              c=$(curl -s -m 5 https://ipapi.co/country/ 2>/dev/null | tr -d '[:space:]')
             fi
             echo "$c"
           }
 
           wait_vpn_ready() {
-            local log="$1" timeout=35
+            local log="$1" timeout=20
             for _ in $(seq 1 "$timeout"); do
               if grep -q 'Initialization Sequence Completed' "$log" 2>/dev/null; then
                 return 0
               fi
-              if grep -qE 'AUTH_FAILED|TLS Error|Cannot resolve|Connection refused|Network is unreachable' "$log" 2>/dev/null; then
-                echo "OpenVPN error: $(grep -E 'AUTH_FAILED|TLS Error|Cannot resolve|Connection refused|Network is unreachable' "$log" | tail -1)"
+              if grep -qE 'AUTH_FAILED|TLS Error|Cannot resolve|Connection refused' "$log" 2>/dev/null; then
+                echo "OpenVPN error: $(grep -E 'AUTH_FAILED|TLS Error|Cannot resolve|Connection refused' "$log" | tail -1)"
                 return 1
               fi
               sleep 1
@@ -165,8 +160,8 @@ jobs:
             echo ""
             echo "=== Mencoba $ovpn ==="
             sudo pkill -x openvpn 2>/dev/null || true
-            sleep 1
             sudo ip link delete tun0 2>/dev/null || true
+            sleep 1
 
             local log="/tmp/openvpn.log"
             : > "$log"
@@ -176,12 +171,13 @@ jobs:
               --log "$log" \
               --writepid /tmp/openvpn.pid \
               --connect-retry 1 2 \
-              --connect-timeout 8 \
-              --hand-window 15 \
-              --ping 5 \
-              --ping-restart 30 < /dev/null >/dev/null 2>&1 || true
+              --connect-timeout 5 \
+              --hand-window 10 \
+              --ping 2 \
+              --ping-restart 10 < /dev/null &> /dev/null || true
 
             if ! wait_vpn_ready "$log"; then
+              echo "--- Log OpenVPN (tail) ---"
               tail -n 15 "$log" || true
               return 1
             fi
@@ -235,8 +231,7 @@ jobs:
       - name: Verify JP connection
         if: steps.precheck.outputs.need_vpn == 'true'
         run: |
-          set -euo pipefail
-          code=$(curl -sS -m 10 -o /dev/null -w "%{http_code}" \
+          code=$(curl -s -m 10 -o /dev/null -w "%{http_code}" \
             "https://api.p-c3-e.abema-tv.com/v1/channels")
           echo "Abema API HTTP status: $code"
           if [ "$code" != "200" ]; then
@@ -251,7 +246,6 @@ jobs:
       - name: Run abema_key_grabber (VPN mode)
         if: steps.precheck.outputs.need_vpn == 'true'
         run: |
-          set -euo pipefail
           python abema_key_grabber.py \
             --redownload-schedule \
             --workers 10 \
@@ -264,7 +258,6 @@ jobs:
       - name: Run abema_key_grabber (no-VPN mode --skip-mpd)
         if: steps.precheck.outputs.need_vpn != 'true'
         run: |
-          set -euo pipefail
           echo ">>> Skipping VPN. Running with --skip-mpd."
           python abema_key_grabber.py \
             --redownload-schedule \
@@ -283,21 +276,18 @@ jobs:
         if: always() && steps.precheck.outputs.need_vpn == 'true'
         run: |
           echo "Menghentikan proses OpenVPN..."
-          if [ -f /tmp/openvpn.pid ]; then
-            sudo kill "$(cat /tmp/openvpn.pid)" 2>/dev/null || true
-          fi
-          sudo pkill -x openvpn 2>/dev/null || true
-          sudo pkill -f "openvpn --config" 2>/dev/null || true
+          sudo pkill -x openvpn || true
+          sudo pkill -f "openvpn --config" || true
 
       # =====================================================================
       # COMMIT
       # =====================================================================
       - name: Commit playlist + state + report
-        if: success()
+        if: always()
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: 'chore: update playlist + state [vpn=${{ steps.precheck.outputs.need_vpn }}]'
-          file_pattern: 'playlist.m3u queue_state.json vod_kid_key.json pending_report.md'
+          file_pattern: 'playlist.m3u queue_state.json vod_kid_key.json pending_report.md ovpn/*.ovpn'
           commit_user_name: 'github-actions[bot]'
           commit_user_email: 'github-actions[bot]@users.noreply.github.com'
           skip_dirty_check: false
