@@ -8,17 +8,26 @@ from typing import Any, Dict, List, Optional, Set, Tuple
 
 import requests
 
-from abema_channel import channel_display_name, is_preserved_news_channel, is_skipped_channel
+from abema_channel import (
+    channel_display_name,
+    is_preserved_news_channel,
+    is_skipped_channel,
+)
 from abema_config import (
     CHANNELS_URL,
     MAX_KEYS_PER_CHANNEL,
     PENDING_DELETE_TAG,
     VOD_END_GRACE_SEC,
+    VOD_MAX_ATTEMPTS,
     VOD_PER_CHANNEL_CAP,
 )
 from abema_media import (
-    ensure_media_auth, extract_kids_from_mpd_url, fetch_license_bulk_or_single,
-    get_mpd_kids, is_skip_mpd, sanitize_channel_keys,
+    ensure_media_auth,
+    extract_kids_from_mpd_url,
+    fetch_license_bulk_or_single,
+    get_mpd_kids,
+    is_skip_mpd,
+    sanitize_channel_keys,
 )
 from abema_queue import (
     _active_slot,
@@ -29,7 +38,14 @@ from abema_queue import (
     is_vod_program_urgent,
     score_vod_slot,
 )
-from abema_utils import dbg, fmt_jst, merge_keys, normalize_kids_list, now_ts, warn
+from abema_utils import (
+    dbg,
+    fmt_jst,
+    merge_keys,
+    normalize_kids_list,
+    now_ts,
+    warn,
+)
 
 
 # ---------------------------------------------------------------------------
@@ -39,7 +55,8 @@ from abema_utils import dbg, fmt_jst, merge_keys, normalize_kids_list, now_ts, w
 def _detect_abandoned_programs(
     queue_map: Dict[str, Dict[str, Any]], current_time: int
 ) -> Tuple[Dict[str, Dict[str, Any]], Dict[str, Dict[str, Any]]]:
-    """Return (per_qkey_info, per_channel_aggregate) untuk program dengan latest slot + grace lewat."""
+    """Return (per_qkey_info, per_channel_aggregate) untuk program yang
+    latest slot end + grace sudah lewat."""
     per_prog: Dict[str, Dict[str, Any]] = {}
     by_channel: Dict[str, Dict[str, Any]] = {}
 
@@ -187,9 +204,11 @@ def sync_channels_from_api(
             if ks:
                 channel_keys[cid] = merge_keys(channel_keys.get(cid, []), ks, MAX_KEYS_PER_CHANNEL)
             fallback.append({
-                "id": cid, "name": channel_display_name(cid),
+                "id": cid,
+                "name": channel_display_name(cid),
                 "logo_url": info.get("logo_url") or f"https://image.p-c2-x.abema-tv.com/image/channels/{cid}/logo.png",
-                "mpd_url": info.get("mpd_url") or "", "keys": channel_keys.get(cid, ks),
+                "mpd_url": info.get("mpd_url") or "",
+                "keys": channel_keys.get(cid, ks),
             })
         return fallback, cached_auth
 
@@ -237,9 +256,11 @@ def sync_channels_from_api(
 
         active_ids.add(cid)
         active_items.append({
-            "id": cid, "api_name": api_name,
+            "id": cid,
+            "api_name": api_name,
             "display_name": channel_display_name(cid, api_name),
-            "logo_url": logo_url, "mpd_url": mpd_url,
+            "logo_url": logo_url,
+            "mpd_url": mpd_url,
         })
 
     # MPD fetch (short-circuit jika --skip-mpd)
@@ -248,7 +269,10 @@ def sync_channels_from_api(
         dbg("ABEMA_SKIP_MPD: skip seluruh MPD live fetch (gunakan KID cached)")
     else:
         with ThreadPoolExecutor(max_workers=max(1, workers)) as ex:
-            futs = {ex.submit(extract_kids_from_mpd_url, session, it["mpd_url"]): it["id"] for it in active_items}
+            futs = {
+                ex.submit(extract_kids_from_mpd_url, session, it["mpd_url"]): it["id"]
+                for it in active_items
+            }
             for fut in as_completed(futs):
                 cid = futs[fut]
                 try:
@@ -298,8 +322,11 @@ def sync_channels_from_api(
                 need_license_jobs.append((cid, mpd_kids))
 
         entries_out.append({
-            "id": cid, "name": it["display_name"], "logo_url": it["logo_url"],
-            "mpd_url": it["mpd_url"], "keys": channel_keys.get(cid, []),
+            "id": cid,
+            "name": it["display_name"],
+            "logo_url": it["logo_url"],
+            "mpd_url": it["mpd_url"],
+            "keys": channel_keys.get(cid, []),
         })
 
     if need_license_jobs:
@@ -308,7 +335,9 @@ def sync_channels_from_api(
         lic_lock = threading.Lock()
 
         def _fetch(cid: str, target_kids: List[str]) -> Tuple[str, List[Dict[str, str]]]:
-            ks = fetch_license_bulk_or_single(session, media_token, cid, target_kids, member_id, label=f"live:{cid}")
+            ks = fetch_license_bulk_or_single(
+                session, media_token, cid, target_kids, member_id, label=f"live:{cid}"
+            )
             return cid, ks
 
         with ThreadPoolExecutor(max_workers=max(1, min(workers, len(need_license_jobs)))) as ex:
@@ -342,9 +371,11 @@ def sync_channels_from_api(
                 if ks:
                     channel_keys[old_cid] = ks
                 entries_out.append({
-                    "id": old_cid, "name": channel_display_name(old_cid),
+                    "id": old_cid,
+                    "name": channel_display_name(old_cid),
                     "logo_url": info.get("logo_url") or f"https://image.p-c2-x.abema-tv.com/image/channels/{old_cid}/logo.png",
-                    "mpd_url": info.get("mpd_url") or "", "keys": channel_keys.get(old_cid, []),
+                    "mpd_url": info.get("mpd_url") or "",
+                    "keys": channel_keys.get(old_cid, []),
                 })
 
     for ent in entries_out:
@@ -357,7 +388,7 @@ def sync_channels_from_api(
 
 
 # ---------------------------------------------------------------------------
-# Process queue (VOD) — multi-slot, ranking, throttle
+# Process queue (VOD) — multi-slot, ranking, throttle, stale-abandon fix
 # ---------------------------------------------------------------------------
 
 def _finalize_remaining_without_processing(
@@ -391,11 +422,11 @@ def process_queue(
 
     current_time = now_ts()
 
-    # 1. Abandon detection
+    # 1. Abandon detection (time-based: latest slot end + grace)
     abandoned_per_prog, abandoned_by_ch = _detect_abandoned_programs(queue_map, current_time)
     _log_abandoned_programs(abandoned_by_ch)
 
-    # Precompute slot counts
+    # Precompute slot counts (unique programs per slot, across airings)
     slot_counts_full: Counter = Counter()
     for v in queue_map.values():
         if not isinstance(v, dict):
@@ -410,7 +441,7 @@ def process_queue(
                 slot_counts_full[(cid_v, sid)] += 1
                 seen_sids.add(sid)
 
-    # 2. Filter eligible
+    # 2. Filter eligible (with stale-abandon validation)
     eligible: List[Dict[str, Any]] = []
     throttled_count = 0
     abandoned_flag_count = 0
@@ -425,14 +456,23 @@ def process_queue(
             continue
 
         saved_kids = normalize_kids_list(t.get("kids"))
-        abandoned = bool(t.get("mpd_abandoned"))
-        next_try = t.get("next_mpd_try_at")
+        slots_t = _get_slot_refs(t)
+        latest_end_t = _latest_slot_end(slots_t)
+        time_abandoned_t = bool(latest_end_t and current_time > latest_end_t + VOD_END_GRACE_SEC)
+        attempts_t = int(t.get("mpd_attempts") or 0)
 
-        if abandoned and not saved_kids and not refresh_kids:
+        # Hanya anggap abandoned jika benar-benar lewat grace atau sudah max attempts.
+        # Flag mpd_abandoned yang stale (mis. dari slot lama) tidak boleh memblokir rerun.
+        effective_abandoned = time_abandoned_t or (
+            bool(t.get("mpd_abandoned")) and attempts_t >= VOD_MAX_ATTEMPTS
+        )
+
+        if effective_abandoned and not saved_kids and not refresh_kids:
             abandoned_flag_count += 1
             continue
 
         if not refresh_kids and not saved_kids:
+            next_try = t.get("next_mpd_try_at")
             if next_try is not None and int(next_try) > current_time:
                 throttled_count += 1
                 continue
@@ -463,10 +503,13 @@ def process_queue(
 
     # Short-circuit for --skip-mpd
     if is_skip_mpd():
-        dbg(f"ABEMA_SKIP_MPD: skip {len(needs_mpd)} MPD VOD fetch; hanya proses {len(has_kids)} item dengan KID cached")
+        dbg(
+            f"ABEMA_SKIP_MPD: skip {len(needs_mpd)} MPD VOD fetch; "
+            f"hanya proses {len(has_kids)} item dengan KID cached"
+        )
         needs_mpd = []
 
-    # 4. Ranking + budget
+    # 4. Ranking + budget for needs_mpd
     selected_mpd: List[Dict[str, Any]] = []
     if needs_mpd:
         channel_pending = Counter(str(t.get("channel_id") or "") for t in needs_mpd)
@@ -599,6 +642,15 @@ def process_queue(
                     )
                 else:
                     dbg(f"VOD retry dijadwalkan [{k}]: attempts={attempts}, next_try={fmt_jst(next_try)}")
+        else:
+            # Sanitasi flag abandoned stale meski tidak dicoba di run ini
+            if not normalize_kids_list(item_copy.get("kids")):
+                slots_k = _get_slot_refs(item_copy)
+                latest_end_k = _latest_slot_end(slots_k)
+                time_ab_k = bool(latest_end_k and current_time > latest_end_k + VOD_END_GRACE_SEC)
+                attempts_k = int(item_copy.get("mpd_attempts") or 0)
+                if item_copy.get("mpd_abandoned") and not time_ab_k and attempts_k < VOD_MAX_ATTEMPTS:
+                    item_copy["mpd_abandoned"] = False
 
         remaining_queue[k] = item_copy
 
@@ -643,7 +695,9 @@ def process_queue(
         if not ch_kids:
             return
         try:
-            keys = fetch_license_bulk_or_single(session, media_token, cid, ch_kids, member_id, label=f"ch:{cid}")
+            keys = fetch_license_bulk_or_single(
+                session, media_token, cid, ch_kids, member_id, label=f"ch:{cid}"
+            )
             _record_keys(cid, keys)
         except Exception as e:
             warn(f"bulk ch={cid} error: {e}")
@@ -668,7 +722,9 @@ def process_queue(
     if rem_single:
         def _work_single(cid: str, pid: str, mkids: List[str]) -> None:
             try:
-                keys = fetch_license_bulk_or_single(session, media_token, cid, mkids, member_id, label=f"prog:{pid}")
+                keys = fetch_license_bulk_or_single(
+                    session, media_token, cid, mkids, member_id, label=f"prog:{pid}"
+                )
                 _record_keys(cid, keys)
             except Exception as e:
                 warn(f"individual prog={pid} ({cid}) error: {e}")
