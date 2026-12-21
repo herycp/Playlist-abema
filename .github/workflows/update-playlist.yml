@@ -261,7 +261,7 @@ jobs:
             --playlist-out playlist.m3u \
             --report-file pending_report.md
 
-      - name: Run abema_key_grabber (no-VPN mode: --skip-mpd)
+      - name: Run abema_key_grabber (no-VPN mode --skip-mpd)
         if: steps.precheck.outputs.need_vpn != 'true'
         run: |
           set -euo pipefail
