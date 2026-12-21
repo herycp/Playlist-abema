@@ -1,13 +1,16 @@
-name: Update Abema Playlist (JP VPN)
+name: Update Abema Playlist (JP VPN - Conditional)
 
 on:
+  schedule:
+    - cron: '*/30 * * * *'
   workflow_dispatch:
-  repository_dispatch:
-    types: [run-worker]
 
 permissions:
   contents: write
-  actions: write
+
+concurrency:
+  group: update-playlist
+  cancel-in-progress: false
 
 jobs:
   update:
@@ -30,7 +33,83 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y openvpn curl iproute2
 
-      - name: Connect to JP VPNGate server
+      # =====================================================================
+      # PRE-CHECK: Apakah run ini butuh VPN?
+      # =====================================================================
+      - name: Pre-check whether VPN is needed
+        id: precheck
+        shell: bash
+        run: |
+          set -u
+          python - <<'PY' > /tmp/precheck.out 2> /tmp/precheck.err
+          import datetime, json, os, time
+
+          JST = datetime.timezone(datetime.timedelta(hours=9))
+          today = datetime.datetime.now(JST).strftime("%Y%m%d")
+          now = int(time.time())
+
+          need_vpn = False
+          reasons = []
+
+          if not os.path.exists("queue_state.json"):
+              need_vpn = True
+              reasons.append("no_queue_file")
+          else:
+              try:
+                  q = json.load(open("queue_state.json", encoding="utf-8"))
+                  items = q.get("items", {}) or {}
+
+                  eligible = 0
+                  for k, v in items.items():
+                      if not isinstance(v, dict):
+                          continue
+                      if v.get("kids"):
+                          continue
+                      if v.get("mpd_abandoned"):
+                          continue
+                      nxt = v.get("next_mpd_try_at")
+                      if nxt is not None and int(nxt) > now:
+                          continue
+                      eligible += 1
+
+                  if eligible > 0:
+                      need_vpn = True
+                      reasons.append(f"vod_eligible={eligible}")
+
+                  meta = q.get("__meta__", {}) or {}
+                  queue_date = str(meta.get("date", ""))
+                  if queue_date != today:
+                      need_vpn = True
+                      reasons.append(f"schedule_stale({queue_date}->{today})")
+              except Exception as e:
+                  need_vpn = True
+                  reasons.append(f"queue_error:{type(e).__name__}:{e}")
+
+          if not os.path.exists("vod_kid_key.json"):
+              need_vpn = True
+              reasons.append("no_keys_file")
+
+          flag = "true" if need_vpn else "false"
+          reason_str = " ".join(reasons) if reasons else "none"
+          print(f"need_vpn={flag}")
+          print(f"reason={reason_str}")
+          PY
+          cat /tmp/precheck.out >> "$GITHUB_OUTPUT"
+          echo "[precheck] ===== OUTPUT ====="
+          cat /tmp/precheck.out
+          echo "[precheck] ===== STDERR ====="
+          cat /tmp/precheck.err || true
+
+      - name: Show pre-check result
+        run: |
+          echo "need_vpn = ${{ steps.precheck.outputs.need_vpn }}"
+          echo "reason   = ${{ steps.precheck.outputs.reason }}"
+
+      # =====================================================================
+      # VPN CONNECT (conditional)
+      # =====================================================================
+      - name: Connect to a JP VPNGate server
+        if: steps.precheck.outputs.need_vpn == 'true'
         shell: bash
         run: |
           set -u
@@ -80,7 +159,6 @@ jobs:
             local ovpn="$1"
             echo ""
             echo "=== Mencoba $ovpn ==="
-
             sudo pkill -x openvpn 2>/dev/null || true
             sudo ip link delete tun0 2>/dev/null || true
             sleep 1
@@ -99,6 +177,7 @@ jobs:
               --ping-restart 10 < /dev/null &> /dev/null || true
 
             if ! wait_vpn_ready "$log"; then
+              echo "--- Log OpenVPN (tail) ---"
               tail -n 15 "$log" || true
               return 1
             fi
@@ -121,73 +200,94 @@ jobs:
             return 1
           }
 
-          try_all_ovpn() {
-            local ovpn
-            shopt -s nullglob
-            for ovpn in ovpn/*.ovpn; do
-              if try_connect "$ovpn"; then
-                shopt -u nullglob
-                return 0
-              fi
-            done
-            shopt -u nullglob
-            return 1
-          }
-
+          connected=0
           patch_all
-          if ! try_all_ovpn; then
+
+          shopt -s nullglob
+          for ovpn in ovpn/*.ovpn; do
+            if try_connect "$ovpn"; then connected=1; break; fi
+          done
+          shopt -u nullglob
+
+          if [ "$connected" = "0" ]; then
             echo ""
             echo "Semua OVPN tersimpan gagal. Ambil fresh dari VPNGate..."
             python get_vpngate_ovpn.py || true
             patch_all
-            if ! try_all_ovpn; then
-              echo ""
-              echo "✗ Semua percobaan VPN gagal."
-              tail -n 30 /tmp/openvpn.log || true
-              exit 1
-            fi
+            shopt -s nullglob
+            for ovpn in ovpn/*.ovpn; do
+              if try_connect "$ovpn"; then connected=1; break; fi
+            done
+            shopt -u nullglob
           fi
 
-      - name: Verify JP connection via Abema API
+          if [ "$connected" = "0" ]; then
+            echo ""
+            echo "✗ Semua percobaan VPN gagal."
+            tail -n 30 /tmp/openvpn.log || true
+            exit 1
+          fi
+
+      - name: Verify JP connection
+        if: steps.precheck.outputs.need_vpn == 'true'
         run: |
           code=$(curl -s -m 10 -o /dev/null -w "%{http_code}" \
             "https://api.p-c3-e.abema-tv.com/v1/channels")
           echo "Abema API HTTP status: $code"
           if [ "$code" != "200" ]; then
-            echo "✗ Abema API tidak bisa diakses dari IP ini (HTTP $code)."
+            echo "✗ Abema API tidak bisa diakses (HTTP $code)."
             exit 1
           fi
-          echo "✓ Abema API reachable dari IP Jepang."
+          echo "✓ Abema API reachable."
 
-      - name: Run playlist generator
-        run: python generate_abema_m3u.py
-        env:
-          ABEMA_STATE_FILE: abema_state.json
-          ABEMA_PLAYLIST_FILE: playlist.m3u
-          ABEMA_MAX_KID_KEY: '48'
-          ABEMA_CONCURRENCY: '10'
-
-      - name: Stop OpenVPN daemon
-        if: always()
+      # =====================================================================
+      # RUN SCRIPT
+      # =====================================================================
+      - name: Run abema_key_grabber (VPN mode)
+        if: steps.precheck.outputs.need_vpn == 'true'
         run: |
+          python abema_key_grabber.py \
+            --redownload-schedule \
+            --workers 10 \
+            --keys-file vod_kid_key.json \
+            --queue-file queue_state.json \
+            --playlist-in playlist.m3u \
+            --playlist-out playlist.m3u \
+            --report-file pending_report.md
+
+      - name: Run abema_key_grabber (no-VPN mode: --skip-mpd)
+        if: steps.precheck.outputs.need_vpn != 'true'
+        run: |
+          echo ">>> Skipping VPN. Running with --skip-mpd."
+          python abema_key_grabber.py \
+            --redownload-schedule \
+            --skip-mpd \
+            --workers 10 \
+            --keys-file vod_kid_key.json \
+            --queue-file queue_state.json \
+            --playlist-in playlist.m3u \
+            --playlist-out playlist.m3u \
+            --report-file pending_report.md
+
+      # =====================================================================
+      # KILL VPN (conditional)
+      # =====================================================================
+      - name: Kill OpenVPN daemon
+        if: always() && steps.precheck.outputs.need_vpn == 'true'
+        run: |
+          echo "Menghentikan proses OpenVPN..."
           sudo pkill -x openvpn || true
           sudo pkill -f "openvpn --config" || true
 
-      - name: Commit playlist, state, and OVPN files
+      # =====================================================================
+      # COMMIT
+      # =====================================================================
+      - name: Commit playlist + state + report
         if: always()
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
-          commit_message: 'chore: update playlist + state'
-          file_pattern: 'playlist.m3u abema_state.json ovpn/*.ovpn'
+          commit_message: 'chore: update playlist + state [vpn=${{ steps.precheck.outputs.need_vpn }}]'
+          file_pattern: 'playlist.m3u queue_state.json vod_kid_key.json pending_report.md ovpn/*.ovpn'
           commit_user_name: 'github-actions[bot]'
           commit_user_email: 'github-actions[bot]@users.noreply.github.com'
           skip_dirty_check: false
-          pull_before_push: true
-
-      - name: Trigger next worker immediately
-        if: always()
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          gh api repos/${{ github.repository }}/dispatches \
-            -f event_type=run-worker
