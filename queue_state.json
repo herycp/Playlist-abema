@@ -1,13 +1,13 @@
 {
   "__meta__": {
     "date": "20261221",
-    "updated_at": "2026-12-21T13:21:14.836199+00:00",
-    "remaining": 87,
-    "items_with_saved_kids": 40,
+    "updated_at": "2026-12-21T13:31:41.804671+00:00",
+    "remaining": 83,
+    "items_with_saved_kids": 42,
     "marked_for_delete": 0,
     "mpd_abandoned": 0,
-    "currently_throttled": 30,
-    "total_mpd_attempts": 1127,
+    "currently_throttled": 24,
+    "total_mpd_attempts": 1029,
     "schedule_refreshed_at": null
   },
   "items": {
@@ -29,12 +29,14 @@
           "end_at": null
         }
       ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 17,
-      "next_mpd_try_at": 1797860151,
+      "reason": "key_400_atau_belum_tersedia",
+      "mpd_attempts": 18,
+      "next_mpd_try_at": null,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": 1797859251,
-      "mpd_last_err": "mpd_403"
+      "mpd_last_checked_at": 1797859874,
+      "kids": [
+        "VxDLf2VmT8W_VTLq_oyT8Q"
+      ]
     },
     "abema-anime:675-14_s1_p9": {
       "channel_id": "abema-anime",
@@ -55,10 +57,10 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 15,
-      "next_mpd_try_at": 1797859592,
+      "mpd_attempts": 16,
+      "next_mpd_try_at": 1797860774,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": 1797858692,
+      "mpd_last_checked_at": 1797859874,
       "mpd_last_err": "mpd_403"
     },
     "abema-anime-3:90-2075_s1_p4": {
@@ -79,37 +81,14 @@
           "end_at": null
         }
       ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 17,
-      "next_mpd_try_at": 1797859551,
+      "reason": "key_400_atau_belum_tersedia",
+      "mpd_attempts": 18,
+      "next_mpd_try_at": null,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": 1797859251,
-      "mpd_last_err": "mpd_403"
-    },
-    "abema-anime-3:25-254_s2_p11": {
-      "channel_id": "abema-anime-3",
-      "program_id": "25-254_s2_p11",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "9HhvCgc4Zk4saP",
-          "slot_title": "佐々木とピーちゃん Season2 #11【最新話】",
-          "start_at": 1797859800,
-          "end_at": 1797861600
-        },
-        {
-          "slot_id": "",
-          "slot_title": "",
-          "start_at": null,
-          "end_at": null
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 17,
-      "next_mpd_try_at": 1797859551,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": 1797859251,
-      "mpd_last_err": "mpd_403"
+      "mpd_last_checked_at": 1797859874,
+      "kids": [
+        "_eUOBBSmSQ6Kt_Xulzu3dA"
+      ]
     },
     "abema-anime-3:25-40xx2hk3u5ai_s30_p1": {
       "channel_id": "abema-anime-3",
@@ -427,35 +406,10 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 24,
-      "next_mpd_try_at": 1797859292,
+      "mpd_attempts": 25,
+      "next_mpd_try_at": 1797860474,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": 1797858692,
-      "mpd_last_err": "mpd_404"
-    },
-    "special-plus:90-1235_s6_p228": {
-      "channel_id": "special-plus",
-      "program_id": "90-1235_s6_p228",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "AFJf4LBR3j8kuu",
-          "slot_title": "ゼルつく#228/年内最後の生放送１時間SP！選手からクリスマスプレゼント！",
-          "start_at": 1797854400,
-          "end_at": 1797858000
-        },
-        {
-          "slot_id": "",
-          "slot_title": "",
-          "start_at": null,
-          "end_at": null
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 24,
-      "next_mpd_try_at": 1797859292,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": 1797858692,
+      "mpd_last_checked_at": 1797859874,
       "mpd_last_err": "mpd_404"
     },
     "special-plus:90-2070_s1_p3": {
@@ -828,10 +782,10 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 20,
-      "next_mpd_try_at": 1797859551,
+      "mpd_attempts": 21,
+      "next_mpd_try_at": 1797860174,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": 1797859251,
+      "mpd_last_checked_at": 1797859874,
       "mpd_last_err": "mpd_404"
     },
     "pokemon-1:2-25_s1_p90": {
@@ -1053,10 +1007,10 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 14,
-      "next_mpd_try_at": 1797858368,
+      "mpd_attempts": 15,
+      "next_mpd_try_at": 1797860174,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": 1797858068,
+      "mpd_last_checked_at": 1797859874,
       "mpd_last_err": "mpd_403"
     },
     "pokemon-1:2-25_s1_p99": {
@@ -1078,10 +1032,10 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 14,
-      "next_mpd_try_at": 1797858368,
+      "mpd_attempts": 15,
+      "next_mpd_try_at": 1797860174,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": 1797858068,
+      "mpd_last_checked_at": 1797859874,
       "mpd_last_err": "mpd_403"
     },
     "pokemon-1:2-25_s1_p100": {
@@ -1103,10 +1057,10 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 14,
-      "next_mpd_try_at": 1797858368,
+      "mpd_attempts": 15,
+      "next_mpd_try_at": 1797860174,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": 1797858068,
+      "mpd_last_checked_at": 1797859874,
       "mpd_last_err": "mpd_403"
     },
     "pokemon-1:2-25_s1_p101": {
@@ -1128,10 +1082,10 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 14,
-      "next_mpd_try_at": 1797858368,
+      "mpd_attempts": 15,
+      "next_mpd_try_at": 1797860174,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": 1797858068,
+      "mpd_last_checked_at": 1797859874,
       "mpd_last_err": "mpd_403"
     },
     "pokemon-2:2-26_s1_p35": {
@@ -1353,10 +1307,10 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 15,
-      "next_mpd_try_at": 1797857791,
+      "mpd_attempts": 16,
+      "next_mpd_try_at": 1797860174,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": 1797857491,
+      "mpd_last_checked_at": 1797859874,
       "mpd_last_err": "mpd_403"
     },
     "pokemon-2:2-26_s1_p44": {
@@ -1378,10 +1332,10 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 15,
-      "next_mpd_try_at": 1797857791,
+      "mpd_attempts": 16,
+      "next_mpd_try_at": 1797860174,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": 1797857491,
+      "mpd_last_checked_at": 1797859874,
       "mpd_last_err": "mpd_403"
     },
     "pokemon-2:2-26_s1_p45": {
@@ -1403,10 +1357,10 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 15,
-      "next_mpd_try_at": 1797857791,
+      "mpd_attempts": 16,
+      "next_mpd_try_at": 1797860174,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": 1797857491,
+      "mpd_last_checked_at": 1797859874,
       "mpd_last_err": "mpd_403"
     },
     "pokemon-2:2-26_s1_p46": {
@@ -1428,10 +1382,10 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 15,
-      "next_mpd_try_at": 1797858368,
+      "mpd_attempts": 16,
+      "next_mpd_try_at": 1797860174,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": 1797858068,
+      "mpd_last_checked_at": 1797859874,
       "mpd_last_err": "mpd_403"
     },
     "asia-drama:213-42_s1_p21": {
@@ -1648,10 +1602,10 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 25,
-      "next_mpd_try_at": 1797859592,
+      "mpd_attempts": 26,
+      "next_mpd_try_at": 1797860774,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": 1797858692,
+      "mpd_last_checked_at": 1797859874,
       "mpd_last_err": "mpd_404"
     },
     "asia-drama-4:472-154_s1_p8": {
@@ -1880,10 +1834,10 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 47,
-      "next_mpd_try_at": 1797859551,
+      "mpd_attempts": 48,
+      "next_mpd_try_at": 1797860174,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": 1797859251,
+      "mpd_last_checked_at": 1797859874,
       "mpd_last_err": "mpd_404"
     },
     "drama-3:182-1464_s3_p107": {
@@ -1923,10 +1877,10 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 47,
-      "next_mpd_try_at": 1797859551,
+      "mpd_attempts": 48,
+      "next_mpd_try_at": 1797860174,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": 1797859251,
+      "mpd_last_checked_at": 1797859874,
       "mpd_last_err": "mpd_404"
     },
     "drama-3:182-1464_s3_p108": {
@@ -1966,10 +1920,10 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 46,
-      "next_mpd_try_at": 1797859551,
+      "mpd_attempts": 47,
+      "next_mpd_try_at": 1797860174,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": 1797859251,
+      "mpd_last_checked_at": 1797859874,
       "mpd_last_err": "mpd_404"
     },
     "drama-3:182-1464_s3_p109": {
@@ -2009,10 +1963,10 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 32,
-      "next_mpd_try_at": 1797858992,
+      "mpd_attempts": 33,
+      "next_mpd_try_at": 1797860174,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": 1797858692,
+      "mpd_last_checked_at": 1797859874,
       "mpd_last_err": "mpd_404"
     },
     "drama-3:182-1464_s3_p110": {
@@ -2077,10 +2031,10 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 34,
-      "next_mpd_try_at": 1797859551,
+      "mpd_attempts": 35,
+      "next_mpd_try_at": 1797860174,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": 1797859251,
+      "mpd_last_checked_at": 1797859874,
       "mpd_last_err": "mpd_404"
     },
     "fighting-sports:154-150_s40_p6": {
@@ -2102,10 +2056,10 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 35,
-      "next_mpd_try_at": 1797859551,
+      "mpd_attempts": 36,
+      "next_mpd_try_at": 1797860174,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": 1797859251,
+      "mpd_last_checked_at": 1797859874,
       "mpd_last_err": "mpd_404"
     },
     "fighting-sports:154-8_s62_p62": {
@@ -2166,102 +2120,10 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 40,
-      "next_mpd_try_at": 1797859551,
+      "mpd_attempts": 41,
+      "next_mpd_try_at": 1797860174,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": 1797859251,
-      "mpd_last_err": "mpd_404"
-    },
-    "njpw:38-450_s10000_p2": {
-      "channel_id": "njpw",
-      "program_id": "38-450_s10000_p2",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "9HnMADjJoaduuy",
-          "slot_title": "新日本プロレス Road to TOKYO DOME",
-          "start_at": 1797845400,
-          "end_at": 1797858000
-        },
-        {
-          "slot_id": "",
-          "slot_title": "",
-          "start_at": null,
-          "end_at": null
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 38,
-      "next_mpd_try_at": 1797859292,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": 1797858692,
-      "mpd_last_err": "mpd_404"
-    },
-    "fishing:813-1_s1_p1": {
-      "channel_id": "fishing",
-      "program_id": "813-1_s1_p1",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "Ah7radZoXjPxXh",
-          "slot_title": "ソルトギャラリー 20 北関東ヒラメゲーム",
-          "start_at": 1797778800,
-          "end_at": 1797782400
-        },
-        {
-          "slot_id": "Ah7radSLdkq53D",
-          "slot_title": "Seabass Journey 10 島根県・宍道湖",
-          "start_at": 1797789600,
-          "end_at": 1797793200
-        },
-        {
-          "slot_id": "DjHS49spWndKAX",
-          "slot_title": "SALT Dreamer 73 玄界灘キャスティングゲーム",
-          "start_at": 1797800400,
-          "end_at": 1797804000
-        },
-        {
-          "slot_id": "DjHS1RVkxGaSdV",
-          "slot_title": "TryB 10 エリートアングラー“TAKU ITO”凱旋！冬の高滝湖にTry！",
-          "start_at": 1797811200,
-          "end_at": 1797814800
-        },
-        {
-          "slot_id": "DjHS2eoQjLq1Us",
-          "slot_title": "S‐FRONTIER 3 曲げて楽しむ！ジギングロッドの新たな提案 前編",
-          "start_at": 1797822000,
-          "end_at": 1797825600
-        },
-        {
-          "slot_id": "Ah7reacCPSrxTh",
-          "slot_title": "SOUL JERKER 8 実践編 宮崎県日南エリア×晩秋のエギング",
-          "start_at": 1797832800,
-          "end_at": 1797836400
-        },
-        {
-          "slot_id": "DjHS2x8pnQP4Fh",
-          "slot_title": "Dz SALT 111 高知県・宿毛湾のタイラバゲーム",
-          "start_at": 1797843600,
-          "end_at": 1797847200
-        },
-        {
-          "slot_id": "DjHS4Tvahcrpu5",
-          "slot_title": "Dz SALT 2ND NO.5 三重県鳥羽 青物ジギング",
-          "start_at": 1797854400,
-          "end_at": 1797858000
-        },
-        {
-          "slot_id": "",
-          "slot_title": "",
-          "start_at": null,
-          "end_at": null
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 44,
-      "next_mpd_try_at": 1797859292,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": 1797858692,
+      "mpd_last_checked_at": 1797859874,
       "mpd_last_err": "mpd_404"
     },
     "fishing:813-1_s1_p2": {
@@ -2325,10 +2187,10 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 43,
-      "next_mpd_try_at": 1797859551,
+      "mpd_attempts": 44,
+      "next_mpd_try_at": 1797860174,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": 1797859251,
+      "mpd_last_checked_at": 1797859874,
       "mpd_last_err": "mpd_404"
     },
     "fishing:fv_880_s1_p11650": {
@@ -2450,10 +2312,10 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 17,
-      "next_mpd_try_at": 1797859592,
+      "mpd_attempts": 18,
+      "next_mpd_try_at": 1797860174,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": 1797858692,
+      "mpd_last_checked_at": 1797859874,
       "mpd_last_err": "mpd_404"
     },
     "boatrace:221-344_s2_p5": {
@@ -2481,10 +2343,10 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 17,
-      "next_mpd_try_at": 1797859592,
+      "mpd_attempts": 18,
+      "next_mpd_try_at": 1797860174,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": 1797858692,
+      "mpd_last_checked_at": 1797859874,
       "mpd_last_err": "mpd_404"
     },
     "keirin-auto:477-4_s1_p2821": {
@@ -2506,10 +2368,10 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 28,
-      "next_mpd_try_at": 1797859551,
+      "mpd_attempts": 29,
+      "next_mpd_try_at": 1797860174,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": 1797859251,
+      "mpd_last_checked_at": 1797859874,
       "mpd_last_err": "mpd_404"
     }
   }
