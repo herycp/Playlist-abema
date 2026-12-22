@@ -1,7 +1,7 @@
 {
   "__meta__": {
     "date": "20261223",
-    "updated_at": "2026-12-22T16:01:27.696120+00:00",
+    "updated_at": "2026-12-22T16:11:28.746184+00:00",
     "max_keys_per_channel": 60
   },
   "channels": {
@@ -1610,6 +1610,11 @@
       }
     ],
     "abema-special": [
+      {
+        "kid": "q5_lUAuWSsCODfgxKzYJeg",
+        "k": "0zB8oqHhQt-4bIau-eOjaA",
+        "kty": "oct"
+      },
       {
         "kid": "1EY4H1LtTiGNu74CXqHBQA",
         "k": "irtFUPG2TyK7OPCQxpKM6A",
@@ -9543,6 +9548,11 @@
     ],
     "njpw": [
       {
+        "kid": "L7Vr8zfJRkuR9gugPWtjrw",
+        "k": "FEJMGwWpTE-yvhRKq1beJg",
+        "kty": "oct"
+      },
+      {
         "kid": "Cxmo1iOnTnewWIfpvSXk4w",
         "k": "yWST6RiZQiWhx4oM_W9j4Q",
         "kty": "oct"
@@ -9835,11 +9845,6 @@
       {
         "kid": "rdgsfOVsSrWNxJY9LzdlyA",
         "k": "TmgzRbiOTy6n823tOWQ9Fg",
-        "kty": "oct"
-      },
-      {
-        "kid": "v_4jc-xcSLK4u9D10nHadw",
-        "k": "Htn-w7EhRdq6LKwRmSHqPQ",
         "kty": "oct"
       }
     ],
