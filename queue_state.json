@@ -1,13 +1,13 @@
 {
   "__meta__": {
     "date": "20261223",
-    "updated_at": "2026-12-22T16:51:27.253189+00:00",
-    "remaining": 1388,
-    "items_with_saved_kids": 279,
+    "updated_at": "2026-12-22T17:01:51.361434+00:00",
+    "remaining": 1376,
+    "items_with_saved_kids": 312,
     "marked_for_delete": 0,
     "mpd_abandoned": 0,
-    "currently_throttled": 25,
-    "total_mpd_attempts": 863,
+    "currently_throttled": 26,
+    "total_mpd_attempts": 911,
     "schedule_refreshed_at": 1797950528
   },
   "items": {
@@ -62,10 +62,10 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 71,
-      "next_mpd_try_at": 1797958261,
+      "mpd_attempts": 72,
+      "next_mpd_try_at": 1797960661,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": 1797956461,
+      "mpd_last_checked_at": 1797958861,
       "mpd_last_err": "mpd_404"
     },
     "abema-anime:13-220_s1_p11": {
@@ -119,10 +119,10 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 95,
-      "next_mpd_try_at": 1797958261,
+      "mpd_attempts": 96,
+      "next_mpd_try_at": 1797960661,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": 1797956461,
+      "mpd_last_checked_at": 1797958861,
       "mpd_last_err": "mpd_404"
     },
     "fighting-sports:154-150_s50_p6": {
@@ -157,10 +157,10 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 38,
-      "next_mpd_try_at": 1797958261,
+      "mpd_attempts": 39,
+      "next_mpd_try_at": 1797960661,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": 1797956461,
+      "mpd_last_checked_at": 1797958861,
       "mpd_last_err": "mpd_404"
     },
     "abema-anime:11-76_s2_p13": {
@@ -523,11 +523,14 @@
           "end_at": null
         }
       ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1797957728,
+      "reason": "key_400_atau_belum_tersedia",
+      "mpd_attempts": 1,
+      "next_mpd_try_at": null,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1797958861,
+      "kids": [
+        "PXtsBNJeRwO3z3UaLxmj3w"
+      ]
     },
     "abema-anime:593-18_s1_p3": {
       "channel_id": "abema-anime",
@@ -547,11 +550,14 @@
           "end_at": null
         }
       ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1797957728,
+      "reason": "key_400_atau_belum_tersedia",
+      "mpd_attempts": 1,
+      "next_mpd_try_at": null,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1797958861,
+      "kids": [
+        "1eonhVoIT5qXZWRAuB_z1A"
+      ]
     },
     "abema-anime:593-18_s1_p4": {
       "channel_id": "abema-anime",
@@ -2900,60 +2906,6 @@
       "mpd_abandoned": false,
       "mpd_last_checked_at": null
     },
-    "special-plus:90-2071_s1_p3": {
-      "channel_id": "special-plus",
-      "program_id": "90-2071_s1_p3",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "9QBhE6ga16tetw",
-          "slot_title": "さらばの合法オークション #3~6",
-          "start_at": 1797958860,
-          "end_at": 1797972120
-        },
-        {
-          "slot_id": "",
-          "slot_title": "",
-          "start_at": null,
-          "end_at": null
-        }
-      ],
-      "reason": "key_400_atau_belum_tersedia",
-      "mpd_attempts": 1,
-      "next_mpd_try_at": null,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": 1797952850,
-      "kids": [
-        "xZEhMuFtSeuGP6qCA416UA"
-      ]
-    },
-    "special-plus:90-2071_s1_p4": {
-      "channel_id": "special-plus",
-      "program_id": "90-2071_s1_p4",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "9QBhE6ga16tetw",
-          "slot_title": "さらばの合法オークション #3~6",
-          "start_at": 1797958860,
-          "end_at": 1797972120
-        },
-        {
-          "slot_id": "",
-          "slot_title": "",
-          "start_at": null,
-          "end_at": null
-        }
-      ],
-      "reason": "key_400_atau_belum_tersedia",
-      "mpd_attempts": 1,
-      "next_mpd_try_at": null,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": 1797952850,
-      "kids": [
-        "sIBYaNpYR22Cw6qMHenRjg"
-      ]
-    },
     "abema-special:175-4_s0_p86": {
       "channel_id": "abema-special",
       "program_id": "175-4_s0_p86",
@@ -3023,11 +2975,14 @@
           "end_at": null
         }
       ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1797957728,
+      "reason": "key_400_atau_belum_tersedia",
+      "mpd_attempts": 1,
+      "next_mpd_try_at": null,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1797958861,
+      "kids": [
+        "mAbbaFOsQ0KjFWj_tYpwdw"
+      ]
     },
     "abema-anime-3:203-8_s3_p3": {
       "channel_id": "abema-anime-3",
@@ -3047,11 +3002,14 @@
           "end_at": null
         }
       ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1797957728,
+      "reason": "key_400_atau_belum_tersedia",
+      "mpd_attempts": 1,
+      "next_mpd_try_at": null,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1797958861,
+      "kids": [
+        "kuouJBzITX-CgBteGreEZw"
+      ]
     },
     "abema-anime-3:203-8_s3_p4": {
       "channel_id": "abema-anime-3",
@@ -3414,11 +3372,14 @@
           "end_at": null
         }
       ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1797957728,
+      "reason": "key_400_atau_belum_tersedia",
+      "mpd_attempts": 1,
+      "next_mpd_try_at": null,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1797958861,
+      "kids": [
+        "BRJhL2ynTbCQqirGWjmV9g"
+      ]
     },
     "abema-anime-3:25-337_s1_p3": {
       "channel_id": "abema-anime-3",
@@ -3438,11 +3399,14 @@
           "end_at": null
         }
       ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1797957728,
+      "reason": "key_400_atau_belum_tersedia",
+      "mpd_attempts": 1,
+      "next_mpd_try_at": null,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1797958861,
+      "kids": [
+        "lYalWnJ5RNeAA6BswT_rSg"
+      ]
     },
     "abema-anime-3:25-337_s1_p4": {
       "channel_id": "abema-anime-3",
@@ -4224,11 +4188,14 @@
           "end_at": null
         }
       ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1797957728,
+      "reason": "key_400_atau_belum_tersedia",
+      "mpd_attempts": 1,
+      "next_mpd_try_at": null,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1797958861,
+      "kids": [
+        "q9WWjsfaQym83TDRg715Pw"
+      ]
     },
     "anime-special-2:709-10_s1_p3": {
       "channel_id": "anime-special-2",
@@ -4248,11 +4215,14 @@
           "end_at": null
         }
       ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1797957728,
+      "reason": "key_400_atau_belum_tersedia",
+      "mpd_attempts": 1,
+      "next_mpd_try_at": null,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1797958861,
+      "kids": [
+        "dkUfhJEiSJGk4Yix2gk8JA"
+      ]
     },
     "anime-special-2:709-10_s1_p4": {
       "channel_id": "anime-special-2",
@@ -4758,72 +4728,6 @@
       "mpd_abandoned": false,
       "mpd_last_checked_at": null
     },
-    "special-plus:90-2071_s1_p5": {
-      "channel_id": "special-plus",
-      "program_id": "90-2071_s1_p5",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "9QBhE6ga16tetw",
-          "slot_title": "さらばの合法オークション #3~6",
-          "start_at": 1797958860,
-          "end_at": 1797972120
-        },
-        {
-          "slot_id": "9QBhHitt5yKiPq",
-          "slot_title": "さらばの合法オークション #5~6",
-          "start_at": 1797994800,
-          "end_at": 1798002000
-        },
-        {
-          "slot_id": "",
-          "slot_title": "",
-          "start_at": null,
-          "end_at": null
-        }
-      ],
-      "reason": "key_400_atau_belum_tersedia",
-      "mpd_attempts": 1,
-      "next_mpd_try_at": null,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": 1797952850,
-      "kids": [
-        "HMymMBoNSrSv_lR4z9mQUw"
-      ]
-    },
-    "special-plus:90-2071_s1_p6": {
-      "channel_id": "special-plus",
-      "program_id": "90-2071_s1_p6",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "9QBhE6ga16tetw",
-          "slot_title": "さらばの合法オークション #3~6",
-          "start_at": 1797958860,
-          "end_at": 1797972120
-        },
-        {
-          "slot_id": "9QBhHitt5yKiPq",
-          "slot_title": "さらばの合法オークション #5~6",
-          "start_at": 1797994800,
-          "end_at": 1798002000
-        },
-        {
-          "slot_id": "",
-          "slot_title": "",
-          "start_at": null,
-          "end_at": null
-        }
-      ],
-      "reason": "key_400_atau_belum_tersedia",
-      "mpd_attempts": 1,
-      "next_mpd_try_at": null,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": 1797951677,
-      "kids": [
-        "q5_lUAuWSsCODfgxKzYJeg"
-      ]
-    },
     "special-plus:319-61_s1_p1": {
       "channel_id": "special-plus",
       "program_id": "319-61_s1_p1",
@@ -4902,11 +4806,14 @@
           "end_at": null
         }
       ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1797957728,
+      "reason": "key_400_atau_belum_tersedia",
+      "mpd_attempts": 1,
+      "next_mpd_try_at": null,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1797958861,
+      "kids": [
+        "snWzDV5fS7SUMJ-FYiNanw"
+      ]
     },
     "isekai-anime:25-253_s1_p3": {
       "channel_id": "isekai-anime",
@@ -4926,11 +4833,14 @@
           "end_at": null
         }
       ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1797957728,
+      "reason": "key_400_atau_belum_tersedia",
+      "mpd_attempts": 1,
+      "next_mpd_try_at": null,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1797958861,
+      "kids": [
+        "c1hPN2unTi6dQx5FCYZapw"
+      ]
     },
     "isekai-anime:25-253_s1_p4": {
       "channel_id": "isekai-anime",
@@ -6330,11 +6240,14 @@
           "end_at": null
         }
       ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1797954128,
+      "reason": "key_400_atau_belum_tersedia",
+      "mpd_attempts": 1,
+      "next_mpd_try_at": null,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1797958861,
+      "kids": [
+        "YkO7GmwuTpyxzkPbh6q2sw"
+      ]
     },
     "isekai-anime-2:25-2xrwzkrsieb_s0_p14": {
       "channel_id": "isekai-anime-2",
@@ -6852,11 +6765,14 @@
           "end_at": null
         }
       ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1797957728,
+      "reason": "key_400_atau_belum_tersedia",
+      "mpd_attempts": 1,
+      "next_mpd_try_at": null,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1797958861,
+      "kids": [
+        "y4irq7ByRsGZNCN_a1YRIA"
+      ]
     },
     "isekai-anime-3:19-279_s1_p6": {
       "channel_id": "isekai-anime-3",
@@ -7152,11 +7068,14 @@
           "end_at": null
         }
       ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1797957728,
+      "reason": "key_400_atau_belum_tersedia",
+      "mpd_attempts": 1,
+      "next_mpd_try_at": null,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1797958861,
+      "kids": [
+        "i_hJj_f0RZ6CmN4Vd08ulQ"
+      ]
     },
     "isekai-anime-4:174-18_s1_p6": {
       "channel_id": "isekai-anime-4",
@@ -8058,11 +7977,14 @@
           "end_at": null
         }
       ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1797957728,
+      "reason": "key_400_atau_belum_tersedia",
+      "mpd_attempts": 1,
+      "next_mpd_try_at": null,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1797958861,
+      "kids": [
+        "WmVljSYeTduvcS9z5Qxg2w"
+      ]
     },
     "dailylife-anime:25-108_s1_p5": {
       "channel_id": "dailylife-anime",
@@ -8082,11 +8004,14 @@
           "end_at": null
         }
       ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1797957728,
+      "reason": "key_400_atau_belum_tersedia",
+      "mpd_attempts": 1,
+      "next_mpd_try_at": null,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1797958861,
+      "kids": [
+        "XYlnLal2S6-xW-KCfR_GoQ"
+      ]
     },
     "dailylife-anime:25-108_s1_p6": {
       "channel_id": "dailylife-anime",
@@ -8850,11 +8775,14 @@
           "end_at": null
         }
       ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1797957728,
+      "reason": "key_400_atau_belum_tersedia",
+      "mpd_attempts": 1,
+      "next_mpd_try_at": null,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1797958861,
+      "kids": [
+        "gO1DoRVFT-ySj_VXgCSZsA"
+      ]
     },
     "late-night-anime:189-72_s1_p2": {
       "channel_id": "late-night-anime",
@@ -8874,11 +8802,14 @@
           "end_at": null
         }
       ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1797957728,
+      "reason": "key_400_atau_belum_tersedia",
+      "mpd_attempts": 1,
+      "next_mpd_try_at": null,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1797958861,
+      "kids": [
+        "Fm6qVSxVS8qWqfvzDhVaCQ"
+      ]
     },
     "late-night-anime:189-72_s1_p3": {
       "channel_id": "late-night-anime",
@@ -8898,11 +8829,14 @@
           "end_at": null
         }
       ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1797957728,
+      "reason": "key_400_atau_belum_tersedia",
+      "mpd_attempts": 1,
+      "next_mpd_try_at": null,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1797958861,
+      "kids": [
+        "gd5WwcYyRnuif_cmGjMaQw"
+      ]
     },
     "late-night-anime:189-72_s1_p4": {
       "channel_id": "late-night-anime",
@@ -9243,11 +9177,14 @@
           "end_at": null
         }
       ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1797957728,
+      "reason": "key_400_atau_belum_tersedia",
+      "mpd_attempts": 1,
+      "next_mpd_try_at": null,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1797958861,
+      "kids": [
+        "cDLxRMQPS_yI2Pd1iyFljg"
+      ]
     },
     "lovecomedy-anime:19-78_s2_p5": {
       "channel_id": "lovecomedy-anime",
@@ -9273,11 +9210,14 @@
           "end_at": null
         }
       ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1797957728,
+      "reason": "key_400_atau_belum_tersedia",
+      "mpd_attempts": 1,
+      "next_mpd_try_at": null,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1797958861,
+      "kids": [
+        "NP2kGknBT8G_lKJQatViBg"
+      ]
     },
     "lovecomedy-anime:19-78_s2_p6": {
       "channel_id": "lovecomedy-anime",
@@ -9564,11 +9504,14 @@
           "end_at": null
         }
       ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1797957728,
+      "reason": "key_400_atau_belum_tersedia",
+      "mpd_attempts": 1,
+      "next_mpd_try_at": null,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1797958861,
+      "kids": [
+        "pmLp-fkSSPyb34JAJy5F7w"
+      ]
     },
     "anime-live:115-125_s1_p3": {
       "channel_id": "anime-live",
@@ -9588,11 +9531,14 @@
           "end_at": null
         }
       ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1797957728,
+      "reason": "key_400_atau_belum_tersedia",
+      "mpd_attempts": 1,
+      "next_mpd_try_at": null,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1797958861,
+      "kids": [
+        "uQhtU4AOQO-vIZ3GyS5cyA"
+      ]
     },
     "anime-live:115-125_s1_p4": {
       "channel_id": "anime-live",
@@ -10350,11 +10296,14 @@
           "end_at": null
         }
       ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1797954128,
+      "reason": "key_400_atau_belum_tersedia",
+      "mpd_attempts": 1,
+      "next_mpd_try_at": null,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1797958861,
+      "kids": [
+        "NOrfr_zoTmyCT2pFqKKzEQ"
+      ]
     },
     "late-night-anime:25-273_s1_p7": {
       "channel_id": "late-night-anime",
@@ -10680,11 +10629,14 @@
           "end_at": null
         }
       ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1797957728,
+      "reason": "key_400_atau_belum_tersedia",
+      "mpd_attempts": 1,
+      "next_mpd_try_at": null,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1797958861,
+      "kids": [
+        "pmLp-fkSSPyb34JAJy5F7w"
+      ]
     },
     "anime-live2:115-125_s1_p3": {
       "channel_id": "anime-live2",
@@ -10704,11 +10656,14 @@
           "end_at": null
         }
       ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1797957728,
+      "reason": "key_400_atau_belum_tersedia",
+      "mpd_attempts": 1,
+      "next_mpd_try_at": null,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1797958861,
+      "kids": [
+        "uQhtU4AOQO-vIZ3GyS5cyA"
+      ]
     },
     "anime-live2:115-125_s1_p4": {
       "channel_id": "anime-live2",
@@ -25664,10 +25619,10 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 6,
-      "next_mpd_try_at": 1797955010,
+      "mpd_attempts": 7,
+      "next_mpd_try_at": 1797959161,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": 1797954710,
+      "mpd_last_checked_at": 1797958861,
       "mpd_last_err": "no_kid"
     },
     "sponge-bob:615-20_s1_p3": {
@@ -25775,10 +25730,10 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 8,
-      "next_mpd_try_at": 1797958549,
+      "mpd_attempts": 9,
+      "next_mpd_try_at": 1797959161,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": 1797958249,
+      "mpd_last_checked_at": 1797958861,
       "mpd_last_err": "no_kid"
     },
     "sponge-bob:615-20_s1_p6": {
@@ -25812,10 +25767,10 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 5,
-      "next_mpd_try_at": 1797958549,
+      "mpd_attempts": 6,
+      "next_mpd_try_at": 1797959161,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": 1797958249,
+      "mpd_last_checked_at": 1797958861,
       "mpd_last_err": "no_kid"
     },
     "sponge-bob:615-20_s1_p7": {
@@ -25849,10 +25804,10 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 2,
-      "next_mpd_try_at": 1797957978,
+      "mpd_attempts": 3,
+      "next_mpd_try_at": 1797959161,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": 1797957678,
+      "mpd_last_checked_at": 1797958861,
       "mpd_last_err": "no_kid"
     },
     "sponge-bob:615-20_s1_p8": {
@@ -28007,33 +27962,6 @@
       "mpd_abandoned": false,
       "mpd_last_checked_at": null
     },
-    "asia-drama:158-213_s1_p1": {
-      "channel_id": "asia-drama",
-      "program_id": "158-213_s1_p1",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "9LvhWJv9RNerj1",
-          "slot_title": "魔法のようなロマンス【韓流ミッドナイトシアター】",
-          "start_at": 1797959100,
-          "end_at": 1797965100
-        },
-        {
-          "slot_id": "",
-          "slot_title": "",
-          "start_at": null,
-          "end_at": null
-        }
-      ],
-      "reason": "key_400_atau_belum_tersedia",
-      "mpd_attempts": 1,
-      "next_mpd_try_at": null,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": 1797952850,
-      "kids": [
-        "yOAQIAmXRhm63vd4H07LZQ"
-      ]
-    },
     "asia-drama:193-178_s1_p1": {
       "channel_id": "asia-drama",
       "program_id": "193-178_s1_p1",
@@ -28435,11 +28363,14 @@
           "end_at": null
         }
       ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1797957728,
+      "reason": "key_400_atau_belum_tersedia",
+      "mpd_attempts": 1,
+      "next_mpd_try_at": null,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1797958861,
+      "kids": [
+        "8F5QLHVhSmKhBdLtUrECsA"
+      ]
     },
     "asia-drama:472-134_s1_p7": {
       "channel_id": "asia-drama",
@@ -28690,30 +28621,6 @@
       "mpd_abandoned": false,
       "mpd_last_checked_at": null
     },
-    "asia-drama-2:308-141_s1_p13": {
-      "channel_id": "asia-drama-2",
-      "program_id": "308-141_s1_p13",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "9LvhW1jvuCL7SP",
-          "slot_title": "海神 第13話",
-          "start_at": 1797951900,
-          "end_at": 1797956700
-        },
-        {
-          "slot_id": "",
-          "slot_title": "",
-          "start_at": null,
-          "end_at": null
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1797950828,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
     "asia-drama-2:472-162_s1_p20": {
       "channel_id": "asia-drama-2",
       "program_id": "472-162_s1_p20",
@@ -28783,11 +28690,14 @@
           "end_at": null
         }
       ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1797957728,
+      "reason": "key_400_atau_belum_tersedia",
+      "mpd_attempts": 1,
+      "next_mpd_try_at": null,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1797958861,
+      "kids": [
+        "NdQv-S2RQ_CgU4IXvUHLDA"
+      ]
     },
     "asia-drama-2:472-12_s1_p24": {
       "channel_id": "asia-drama-2",
@@ -29002,11 +28912,14 @@
           "end_at": null
         }
       ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1797957728,
+      "reason": "key_400_atau_belum_tersedia",
+      "mpd_attempts": 1,
+      "next_mpd_try_at": null,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1797958861,
+      "kids": [
+        "-VRgxkKyRwi-Szq1iSk9_w"
+      ]
     },
     "asia-drama-2:472-135_s1_p4": {
       "channel_id": "asia-drama-2",
@@ -29751,10 +29664,11 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1797957728,
+      "mpd_attempts": 1,
+      "next_mpd_try_at": 1797966061,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1797958861,
+      "mpd_last_err": "mpd_404"
     },
     "k-world:774-3_s1_p20070": {
       "channel_id": "k-world",
@@ -30842,11 +30756,14 @@
           "end_at": null
         }
       ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1797957728,
+      "reason": "key_400_atau_belum_tersedia",
+      "mpd_attempts": 1,
+      "next_mpd_try_at": null,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1797958861,
+      "kids": [
+        "qcNSn2c-SqKilhhsGfg0HQ"
+      ]
     },
     "asia-love-comedy:472-88_s1_p2": {
       "channel_id": "asia-love-comedy",
@@ -30866,11 +30783,14 @@
           "end_at": null
         }
       ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1797957728,
+      "reason": "key_400_atau_belum_tersedia",
+      "mpd_attempts": 1,
+      "next_mpd_try_at": null,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1797958861,
+      "kids": [
+        "Wt6PR3pkQHS160VQVzELOw"
+      ]
     },
     "asia-love-comedy:472-88_s1_p3": {
       "channel_id": "asia-love-comedy",
@@ -30890,11 +30810,14 @@
           "end_at": null
         }
       ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1797957728,
+      "reason": "key_400_atau_belum_tersedia",
+      "mpd_attempts": 1,
+      "next_mpd_try_at": null,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1797958861,
+      "kids": [
+        "FchvEJ4jR9iJ6NRIiFv4IQ"
+      ]
     },
     "asia-love-comedy:472-88_s1_p4": {
       "channel_id": "asia-love-comedy",
@@ -31811,11 +31734,14 @@
           "end_at": null
         }
       ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1797957728,
+      "reason": "key_400_atau_belum_tersedia",
+      "mpd_attempts": 1,
+      "next_mpd_try_at": null,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1797958861,
+      "kids": [
+        "dVkz5hvkRaqaWxSLD9Lckg"
+      ]
     },
     "asia-historical:472-10_s1_p2": {
       "channel_id": "asia-historical",
@@ -32126,11 +32052,14 @@
           "end_at": null
         }
       ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1797957728,
+      "reason": "key_400_atau_belum_tersedia",
+      "mpd_attempts": 1,
+      "next_mpd_try_at": null,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1797958861,
+      "kids": [
+        "llFIRhAqS82x_zDk86bytg"
+      ]
     },
     "asia-historical:213-39_s1_p6": {
       "channel_id": "asia-historical",
@@ -33077,126 +33006,6 @@
         "Xe-7scnsTD2Dm6OLMjBSnQ"
       ]
     },
-    "drama-3:182-1464_s3_p111": {
-      "channel_id": "drama-3",
-      "program_id": "182-1464_s3_p111",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "8j5kKJVvYnQYoq",
-          "slot_title": "X-ファイル Season 3 第11〜15話",
-          "start_at": 1797939000,
-          "end_at": 1797956940
-        },
-        {
-          "slot_id": "",
-          "slot_title": "",
-          "start_at": null,
-          "end_at": null
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1797950828,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
-    "drama-3:182-1464_s3_p112": {
-      "channel_id": "drama-3",
-      "program_id": "182-1464_s3_p112",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "8j5kKJVvYnQYoq",
-          "slot_title": "X-ファイル Season 3 第11〜15話",
-          "start_at": 1797939000,
-          "end_at": 1797956940
-        },
-        {
-          "slot_id": "",
-          "slot_title": "",
-          "start_at": null,
-          "end_at": null
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1797950828,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
-    "drama-3:182-1464_s3_p113": {
-      "channel_id": "drama-3",
-      "program_id": "182-1464_s3_p113",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "8j5kKJVvYnQYoq",
-          "slot_title": "X-ファイル Season 3 第11〜15話",
-          "start_at": 1797939000,
-          "end_at": 1797956940
-        },
-        {
-          "slot_id": "",
-          "slot_title": "",
-          "start_at": null,
-          "end_at": null
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1797950828,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
-    "drama-3:182-1464_s3_p114": {
-      "channel_id": "drama-3",
-      "program_id": "182-1464_s3_p114",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "8j5kKJVvYnQYoq",
-          "slot_title": "X-ファイル Season 3 第11〜15話",
-          "start_at": 1797939000,
-          "end_at": 1797956940
-        },
-        {
-          "slot_id": "",
-          "slot_title": "",
-          "start_at": null,
-          "end_at": null
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1797950828,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
-    "drama-3:182-1464_s3_p115": {
-      "channel_id": "drama-3",
-      "program_id": "182-1464_s3_p115",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "8j5kKJVvYnQYoq",
-          "slot_title": "X-ファイル Season 3 第11〜15話",
-          "start_at": 1797939000,
-          "end_at": 1797956940
-        },
-        {
-          "slot_id": "",
-          "slot_title": "",
-          "start_at": null,
-          "end_at": null
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1797950828,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
     "drama:134-12ekd-fyrijy_s5_p5": {
       "channel_id": "drama",
       "program_id": "134-12ekd-fyrijy_s5_p5",
@@ -34032,10 +33841,10 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 12,
-      "next_mpd_try_at": 1797958549,
+      "mpd_attempts": 13,
+      "next_mpd_try_at": 1797959161,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": 1797958249,
+      "mpd_last_checked_at": 1797958861,
       "mpd_last_err": "no_kid"
     },
     "drama-5:615-19_s1_p2": {
@@ -34069,10 +33878,10 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 12,
-      "next_mpd_try_at": 1797958549,
+      "mpd_attempts": 13,
+      "next_mpd_try_at": 1797959161,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": 1797958249,
+      "mpd_last_checked_at": 1797958861,
       "mpd_last_err": "no_kid"
     },
     "drama-5:615-19_s1_p3": {
@@ -34106,10 +33915,10 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 12,
-      "next_mpd_try_at": 1797958549,
+      "mpd_attempts": 13,
+      "next_mpd_try_at": 1797959161,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": 1797958249,
+      "mpd_last_checked_at": 1797958861,
       "mpd_last_err": "no_kid"
     },
     "drama-5:615-19_s1_p4": {
@@ -34143,10 +33952,10 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 11,
-      "next_mpd_try_at": 1797958549,
+      "mpd_attempts": 12,
+      "next_mpd_try_at": 1797959161,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": 1797958249,
+      "mpd_last_checked_at": 1797958861,
       "mpd_last_err": "no_kid"
     },
     "shogi:268-2_s84_p41": {
@@ -34383,11 +34192,14 @@
           "end_at": null
         }
       ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1797957728,
+      "reason": "key_400_atau_belum_tersedia",
+      "mpd_attempts": 1,
+      "next_mpd_try_at": null,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1797958861,
+      "kids": [
+        "QxEhb8O9T5KReR4-nsra3w"
+      ]
     },
     "world-sports:16-101_s80_p1": {
       "channel_id": "world-sports",
@@ -34435,10 +34247,11 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1797957728,
+      "mpd_attempts": 1,
+      "next_mpd_try_at": 1797966061,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1797958861,
+      "mpd_last_err": "mpd_404"
     },
     "world-sports:139-152_s10_p101": {
       "channel_id": "world-sports",
@@ -34458,11 +34271,14 @@
           "end_at": null
         }
       ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1797957728,
+      "reason": "key_400_atau_belum_tersedia",
+      "mpd_attempts": 1,
+      "next_mpd_try_at": null,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1797958861,
+      "kids": [
+        "Ra_O-rIlQN6efu2KmfKeZA"
+      ]
     },
     "mahjong:84-719_s12_p6": {
       "channel_id": "mahjong",
@@ -34605,11 +34421,14 @@
           "end_at": null
         }
       ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1797957728,
+      "reason": "key_400_atau_belum_tersedia",
+      "mpd_attempts": 1,
+      "next_mpd_try_at": null,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1797958861,
+      "kids": [
+        "B9EVkdYtSYGzSNkcOlSDXg"
+      ]
     },
     "fighting-sports:139-180_s1_p11": {
       "channel_id": "fighting-sports",
@@ -34629,35 +34448,14 @@
           "end_at": null
         }
       ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1797957728,
+      "reason": "key_400_atau_belum_tersedia",
+      "mpd_attempts": 1,
+      "next_mpd_try_at": null,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
-    "fighting-sports:154-9_s63_p63": {
-      "channel_id": "fighting-sports",
-      "program_id": "154-9_s63_p63",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "AFJf3jDe7SMer3",
-          "slot_title": "Krush.63",
-          "start_at": 1798012800,
-          "end_at": 1798020000
-        },
-        {
-          "slot_id": "",
-          "slot_title": "",
-          "start_at": null,
-          "end_at": null
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1797957728,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1797958861,
+      "kids": [
+        "fnFDKVgCT7GdE1FIu9Z8jQ"
+      ]
     },
     "fighting-sports:154-50_s0_p3": {
       "channel_id": "fighting-sports",
@@ -36685,11 +36483,14 @@
           "end_at": null
         }
       ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1797957728,
+      "reason": "key_400_atau_belum_tersedia",
+      "mpd_attempts": 1,
+      "next_mpd_try_at": null,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1797958861,
+      "kids": [
+        "HBPUf0_YRRy0-Cg7QHLX9Q"
+      ]
     },
     "hiphop:88-117_s1_p50": {
       "channel_id": "hiphop",
@@ -37853,10 +37654,10 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 9,
-      "next_mpd_try_at": 1797958578,
+      "mpd_attempts": 10,
+      "next_mpd_try_at": 1797959761,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": 1797957678,
+      "mpd_last_checked_at": 1797958861,
       "mpd_last_err": "mpd_404"
     },
     "fishing:fv_5620_s1_p10100": {
@@ -38218,10 +38019,10 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 6,
-      "next_mpd_try_at": 1797958549,
+      "mpd_attempts": 7,
+      "next_mpd_try_at": 1797959161,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": 1797958249,
+      "mpd_last_checked_at": 1797958861,
       "mpd_last_err": "mpd_404"
     },
     "keirin-auto:477-4_s1_p2823": {
