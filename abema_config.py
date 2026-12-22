@@ -43,7 +43,7 @@ CHANNEL_GROUP_RULES = [
         "bungosd", "bungou-stray-dogs", "bungo-stray-dogs",
         "chibimaruko", "atashinchi", "chiikawa", "pokemon-", "conan",
         "onepiece", "family-anime", "80s-anime", "90s-anime", "00s-anime",
-        "special-plus-7", "anime","doraemon","tenipuri","sponge-bob,
+        "special-plus-7", "anime","doraemon","tenipuri","sponge-bob",
     ]),
     ("Sports & Racing", [
         "boatrace", "motorsport", "motor-sport", "keirin-auto", "keirin",
@@ -79,7 +79,7 @@ CURATED_CHANNEL_TITLES = {
     "chinese-drama": "C-Drama Hub", "k-world": "K-World & K-Drama", "abema-special": "ABEMA Special",
     "special-plus": "Special Plus", "abema-news": "ABEMA News 24/7", "news-plus": "ABEMA News Plus",
     "mahjong": "M-League Mahjong", "shogi": "Shogi Championship", "hiphop": "Hip-Hop & Beats",
-    "fishing": "Angling & Fishing", "commercial": "ABEMA Promo & CM","tenipuri":"Tenis Prince",
+    "fishing": "Angling & Fishing", "commercial": "ABEMA Promo & CM","tenipuri":"Tenis Prince","sponge-bob":"Spongebob Squarepants",
 }
 
 # ===========================================================================
