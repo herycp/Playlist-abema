@@ -17,14 +17,14 @@ from abema_config import (
 )
 from abema_media import (
     ensure_media_auth, extract_kids_from_mpd_url, fetch_license_bulk_or_single,
-    get_mpd_kids, is_skip_mpd, sanitize_channel_keys,
+    get_mpd_kids, is_skip_mpd, make_auth_state, rl_wait_if_active, sanitize_channel_keys,
 )
 from abema_queue import (
     _active_slot, _get_slot_refs, _latest_slot_end,
     compute_vod_budget, compute_vod_next_try_at,
     is_vod_program_urgent, score_vod_slot,
 )
-from abema_utils import dbg, fmt_jst, merge_keys, normalize_kids_list, now_ts, warn
+from abema_utils import dbg, fmt_jst, merge_keys, normalize_kids_list, now_ts, union_kids, warn
 
 
 # ---------------------------------------------------------------------------
@@ -73,25 +73,11 @@ def _log_abandoned_programs(by_channel: Dict[str, Dict[str, Any]]) -> None:
 # Pending helpers
 # ---------------------------------------------------------------------------
 
-def _collect_pending_kids_map(queue_map: Dict[str, Dict[str, Any]]) -> Dict[str, Set[str]]:
-    pending: Dict[str, Set[str]] = {}
-    for item in (queue_map or {}).values():
-        if not isinstance(item, dict):
-            continue
-        cid = str(item.get("channel_id") or "").strip()
-        if not cid or is_skipped_channel(cid):
-            continue
-        kids = normalize_kids_list(item.get("kids"))
-        if kids:
-            pending.setdefault(cid, set()).update(kids)
-    return pending
-
-
 def _prune_marked_or_keyed_pending(
     queue_map: Dict[str, Dict[str, Any]],
     channel_keys: Dict[str, List[Dict[str, str]]],
 ) -> int:
-    """Hapus pending jika: (a) time-abandoned AND no saved_kids, atau (b) semua KID ada di channel_keys."""
+    """Hapus pending jika: (a) time-abandoned tanpa saved_kids, atau (b) semua KID ada di channel_keys."""
     if not queue_map:
         return 0
 
@@ -105,17 +91,12 @@ def _prune_marked_or_keyed_pending(
             continue
         cid = str(item.get("channel_id") or "").strip()
 
-        # Time-based abandon (drop jika tidak punya kids)
         if qkey in abandoned_per_prog:
             saved_kids = normalize_kids_list(item.get("kids"))
-            if saved_kids:
-                # Masih ada KID, tapi tidak full key: coba pruned hanya jika keyed
-                pass
-            else:
+            if not saved_kids:
                 to_remove.append(qkey)
                 continue
 
-        # Solved check: ALL item KIDs ada di channel_keys
         known_kids = {k["kid"] for k in (channel_keys.get(cid) or []) if k.get("kid")}
         item_kids = set(normalize_kids_list(item.get("kids")))
         if item_kids and item_kids.issubset(known_kids):
@@ -154,30 +135,37 @@ def sync_channels_from_api(
     reset_keys: bool = False,
     cached_auth: Optional[Tuple[str, Any]] = None,
     program_tracking: Optional[Dict[str, Dict[str, Any]]] = None,
+    live_kids: Optional[Dict[str, Dict[str, int]]] = None,
 ) -> Tuple[List[Dict[str, Any]], Optional[Tuple[str, Any]]]:
+    del program_tracking  # Tracking VOD dikelola oleh process_queue; live memakai live_kids
     raw_channels = fetch_live_channels(session)
+    current_time = now_ts()
 
     if not raw_channels:
         dbg("API channels kosong, pertahankan entri playlist")
         fallback: List[Dict[str, Any]] = []
         for cid, info in existing_pl_map.items():
             ks = [] if reset_keys and not is_preserved_news_channel(cid) else merge_keys(
-                [], info.get("keys") or [], MAX_KEYS_PER_CHANNEL
+                [], info.get("keys") or [], MAX_KEYS_PER_CHANNEL, prioritize_new=True
             )
             if ks:
-                channel_keys[cid] = merge_keys(channel_keys.get(cid, []), ks, MAX_KEYS_PER_CHANNEL)
+                # channel_keys (JSON/memory) selalu menang atas playlist
+                channel_keys[cid] = merge_keys(
+                    ks, channel_keys.get(cid, []), MAX_KEYS_PER_CHANNEL, prioritize_new=True
+                )
             fallback.append({
                 "id": cid,
                 "name": info.get("name") or channel_display_name(cid),
                 "logo_url": info.get("logo_url") or f"https://image.p-c2-x.abema-tv.com/image/channels/{cid}/logo.png",
                 "mpd_url": info.get("mpd_url") or "",
-                "keys": channel_keys.get(cid, ks),
+                "keys": channel_keys.get(cid, []),
             })
         return fallback, cached_auth
 
     active_items: List[Dict[str, Any]] = []
     active_ids: Set[str] = set()
     skipped_entries: List[Dict[str, Any]] = []
+    empty_mpd_entries: List[Dict[str, Any]] = []
 
     for ch in raw_channels:
         if not isinstance(ch, dict):
@@ -195,12 +183,20 @@ def sync_channels_from_api(
                 "https://ds-linear-abematv.akamaized.net/",
             )
 
+        # Tandai aktif sejak awal agar channel dengan mpd_url sementara kosong tidak ikut terhapus
+        active_ids.add(cid)
+
         if is_skipped_channel(cid):
             pl_info = existing_pl_map.get(cid) or {}
             if reset_keys and not is_preserved_news_channel(cid):
-                ks = merge_keys([], channel_keys.get(cid, []), MAX_KEYS_PER_CHANNEL)
+                ks = merge_keys([], channel_keys.get(cid, []), MAX_KEYS_PER_CHANNEL, prioritize_new=True)
             else:
-                ks = merge_keys(channel_keys.get(cid, []), pl_info.get("keys") or [], MAX_KEYS_PER_CHANNEL, prioritize_new=True)
+                ks = merge_keys(
+                    pl_info.get("keys") or [],
+                    channel_keys.get(cid, []),
+                    MAX_KEYS_PER_CHANNEL,
+                    prioritize_new=True,
+                )
             if ks:
                 channel_keys[cid] = ks
             skipped_entries.append({
@@ -208,15 +204,23 @@ def sync_channels_from_api(
                 "name": channel_display_name(cid, api_name),
                 "logo_url": logo_url,
                 "mpd_url": mpd_url or pl_info.get("mpd_url") or "",
-                "keys": channel_keys.get(cid, ks),
+                "keys": channel_keys.get(cid, []),
             })
-            active_ids.add(cid)
             continue
 
         if not mpd_url:
+            pl_info = existing_pl_map.get(cid)
+            if pl_info:
+                warn(f"channel [{cid}] mpd_url kosong dari API, pertahankan metadata playlist existing")
+                empty_mpd_entries.append({
+                    "id": cid,
+                    "name": pl_info.get("name") or channel_display_name(cid, api_name),
+                    "logo_url": pl_info.get("logo_url") or logo_url,
+                    "mpd_url": pl_info.get("mpd_url") or "",
+                    "keys": channel_keys.get(cid, []),
+                })
             continue
 
-        active_ids.add(cid)
         active_items.append({
             "id": cid, "api_name": api_name,
             "display_name": channel_display_name(cid, api_name),
@@ -239,8 +243,6 @@ def sync_channels_from_api(
 
     entries_out: List[Dict[str, Any]] = []
     need_license_jobs: List[Tuple[str, List[str]]] = []
-    # Catat KID target untuk tracking setelah license sukses
-    job_kids: Dict[str, List[str]] = {}
 
     for it in active_items:
         cid = it["id"]
@@ -248,31 +250,35 @@ def sync_channels_from_api(
         pl_keys = pl_info.get("keys") or []
 
         if not reset_keys or is_preserved_news_channel(cid):
-            existing_keys = merge_keys(channel_keys.get(cid, []), pl_keys, MAX_KEYS_PER_CHANNEL, prioritize_new=True)
+            # channel_keys (JSON/VOD baru) selalu menang atas pl_keys lama
+            existing_keys = merge_keys(
+                pl_keys,
+                channel_keys.get(cid, []),
+                MAX_KEYS_PER_CHANNEL,
+                prioritize_new=True,
+            )
         else:
-            existing_keys = merge_keys([], channel_keys.get(cid, []), MAX_KEYS_PER_CHANNEL)
+            existing_keys = merge_keys([], channel_keys.get(cid, []), MAX_KEYS_PER_CHANNEL, prioritize_new=True)
 
         if existing_keys:
             channel_keys[cid] = existing_keys
 
-        # PERBAIKAN: known_key_kids hanya dari existing_keys (channel_keys).
-        # Tidak campur pl_kid_set karena pl_kid_set bisa berisi KID yang sudah terpotong.
         known_key_kids: Set[str] = {k["kid"] for k in existing_keys if k.get("kid")}
-
         err, mpd_kids = mpd_map.get(cid, ("no_kid", []))
 
         if err or not mpd_kids:
             dbg(f"channel [{cid}] MPD info ({err or 'no_kid'}): skip")
         else:
+            if live_kids is not None:
+                ch_live = live_kids.setdefault(cid, {})
+                for mk in mpd_kids:
+                    ch_live[mk] = current_time
+
             missing = [k for k in mpd_kids if k not in known_key_kids]
-            if not missing and existing_keys:
+            if not missing:
                 dbg(f"channel [{cid}] semua {len(mpd_kids)} KID sudah punya key")
-            elif missing:
+            else:
                 need_license_jobs.append((cid, missing))
-                job_kids[cid] = list(missing)
-            elif not existing_keys:
-                need_license_jobs.append((cid, mpd_kids))
-                job_kids[cid] = list(mpd_kids)
 
         entries_out.append({
             "id": cid, "name": it["display_name"], "logo_url": it["logo_url"],
@@ -281,11 +287,14 @@ def sync_channels_from_api(
 
     if need_license_jobs:
         media_token, member_id = ensure_media_auth(session, cached_auth)
-        cached_auth = (media_token, member_id)
-        lic_lock = threading.Lock()
+        auth_state = make_auth_state(media_token, member_id)
 
         def _fetch(cid: str, target_kids: List[str]) -> Tuple[str, List[Dict[str, str]]]:
-            ks = fetch_license_bulk_or_single(session, media_token, cid, target_kids, member_id, label=f"live:{cid}")
+            ks = fetch_license_bulk_or_single(
+                session, auth_state["token"], cid, target_kids, member_id,
+                label=f"live:{cid}",
+                auth_state=auth_state,
+            )
             return cid, ks
 
         with ThreadPoolExecutor(max_workers=max(1, min(workers, len(need_license_jobs)))) as ex:
@@ -294,16 +303,19 @@ def sync_channels_from_api(
                 try:
                     cid, new_ks = fut.result()
                     if new_ks:
-                        with lic_lock:
-                            channel_keys[cid] = merge_keys(
-                                channel_keys.get(cid, []), new_ks, MAX_KEYS_PER_CHANNEL, prioritize_new=True
-                            )
+                        channel_keys[cid] = merge_keys(
+                            channel_keys.get(cid, []),
+                            new_ks,
+                            MAX_KEYS_PER_CHANNEL,
+                            prioritize_new=True,
+                        )
                 except Exception as e:
                     warn(f"gagal ambil lisensi channel live: {e}")
 
-        # PERBAIKAN: sanitize SEBELUM prune, agar konflik dihapus dari channel_keys
-        # sebelum item pending dianggap "solved"
-        sanitize_channel_keys(channel_keys)
+        cached_auth = (auth_state["token"], member_id)
+
+    # Sanitasi selalu dijalankan sebelum pruning pending (walau tidak ada job lisensi baru)
+    sanitize_channel_keys(channel_keys)
 
     if queue_map is not None:
         removed = _prune_marked_or_keyed_pending(queue_map, channel_keys)
@@ -314,11 +326,16 @@ def sync_channels_from_api(
         for old_cid in list(channel_keys.keys()):
             if old_cid not in active_ids and not is_preserved_news_channel(old_cid):
                 del channel_keys[old_cid]
+                if live_kids is not None:
+                    live_kids.pop(old_cid, None)
     else:
         for old_cid, info in existing_pl_map.items():
             if old_cid not in active_ids:
                 ks = [] if reset_keys and not is_preserved_news_channel(old_cid) else merge_keys(
-                    channel_keys.get(old_cid, []), info.get("keys") or [], MAX_KEYS_PER_CHANNEL, prioritize_new=True
+                    info.get("keys") or [],
+                    channel_keys.get(old_cid, []),
+                    MAX_KEYS_PER_CHANNEL,
+                    prioritize_new=True,
                 )
                 if ks:
                     channel_keys[old_cid] = ks
@@ -328,10 +345,11 @@ def sync_channels_from_api(
                     "mpd_url": info.get("mpd_url") or "", "keys": channel_keys.get(old_cid, []),
                 })
 
+    entries_out.extend(empty_mpd_entries)
+    entries_out.extend(skipped_entries)
+
     for ent in entries_out:
         ent["keys"] = channel_keys.get(ent["id"], [])
-
-    entries_out.extend(skipped_entries)
 
     dbg(f"sync channels selesai: {len(entries_out)} channel (prune={prune_removed})")
     return entries_out, cached_auth
@@ -344,6 +362,7 @@ def sync_channels_from_api(
 def _finalize_remaining_without_processing(
     queue_map: Dict[str, Dict[str, Any]],
     abandoned_per_prog: Dict[str, Dict[str, Any]],
+    restored_kids_map: Optional[Dict[str, List[str]]] = None,
 ) -> Dict[str, Dict[str, Any]]:
     out: Dict[str, Dict[str, Any]] = {}
     for k, v in queue_map.items():
@@ -357,10 +376,32 @@ def _finalize_remaining_without_processing(
             if saved_kids and not v.get("grace_last_chance_tried"):
                 item_copy = dict(v)
                 item_copy["grace_last_chance_tried"] = True
+                if restored_kids_map and k in restored_kids_map:
+                    item_copy["kids"] = union_kids(item_copy.get("kids") or [], restored_kids_map[k])
                 out[k] = item_copy
+            else:
+                dbg(f"drop time-abandoned [{k}]: last-chance sudah dicoba atau tanpa KID")
             continue
-        out[k] = dict(v)
+        item_copy = dict(v)
+        if restored_kids_map and k in restored_kids_map:
+            item_copy["kids"] = union_kids(item_copy.get("kids") or [], restored_kids_map[k])
+        out[k] = item_copy
     return out
+
+
+def _record_restored_programs(
+    restored_entries: List[Tuple[str, str, List[Dict[str, str]], Optional[int]]],
+    channel_keys: Dict[str, List[Dict[str, str]]],
+    program_tracking: Optional[Dict[str, Dict[str, Any]]],
+    current_time: int,
+) -> None:
+    if program_tracking is None or not restored_entries:
+        return
+    for cid, pid, archived, lse in restored_entries:
+        arch_kid_set = {k["kid"] for k in archived if k.get("kid")}
+        full_keys = [k for k in (channel_keys.get(cid) or []) if k.get("kid") in arch_kid_set]
+        if full_keys:
+            record_program_kids(program_tracking, cid, pid, full_keys, lse, current_time)
 
 
 def process_queue(
@@ -396,7 +437,6 @@ def process_queue(
                 slot_counts_full[(cid_v, sid)] += 1
                 seen_sids.add(sid)
 
-    # Filter eligible
     eligible: List[Dict[str, Any]] = []
     throttled_count = 0
     abandoned_flag_count = 0
@@ -412,8 +452,6 @@ def process_queue(
         is_abandoned = qkey in abandoned_per_prog
 
         if is_abandoned:
-            # Time-abandoned. Kalau punya saved_kids dan belum pernah last-chance,
-            # izinkan satu percobaan license terakhir.
             if not saved_kids:
                 abandoned_flag_count += 1
                 continue
@@ -442,33 +480,40 @@ def process_queue(
         dbg("tidak ada item eligible untuk diproses")
         return _finalize_remaining_without_processing(queue_map, abandoned_per_prog), cached_auth
 
-    # Separate needs_mpd vs has_kids + archive restore
+    # Pisahkan needs_mpd vs has_kids + archive restore (skip archive jika refresh_kids=True)
     needs_mpd: List[Dict[str, Any]] = []
     has_kids: List[Dict[str, Any]] = []
+    restored_kids_map: Dict[str, List[str]] = {}
+    restored_entries: List[Tuple[str, str, List[Dict[str, str]], Optional[int]]] = []
 
     for t in eligible:
         saved_kids = normalize_kids_list(t.get("kids"))
         if refresh_kids or not saved_kids:
-            # Check archive first
-            if archive_dir:
-                archived = lookup_archived(archive_dir, t["channel_id"], t["program_id"])
+            if not refresh_kids and archive_dir:
+                cid = t["channel_id"]
+                pid = t["program_id"]
+                archived = lookup_archived(archive_dir, cid, pid)
                 if archived:
-                    cid = t["channel_id"]
+                    # Key baru di memori menang atas key arsip lama
                     channel_keys[cid] = merge_keys(
-                        channel_keys.get(cid, []), archived, MAX_KEYS_PER_CHANNEL, prioritize_new=True
+                        archived,
+                        channel_keys.get(cid, []),
+                        MAX_KEYS_PER_CHANNEL,
+                        prioritize_new=True,
                     )
-                    dbg(f"restore archive: {cid}:{t['program_id']} ({len(archived)} key)")
-                    if program_tracking is not None:
-                        slots_t = _get_slot_refs(t)
-                        ends = [s.get("end_at") for s in slots_t if s.get("end_at")]
-                        lse = max(int(e) for e in ends) if ends else None
-                        record_program_kids(program_tracking, cid, t["program_id"], archived, lse, current_time)
-                    continue  # skip, already solved via archive
+                    qkey = f"{cid}:{pid}"
+                    arch_kids = [k["kid"] for k in archived if k.get("kid")]
+                    restored_kids_map[qkey] = arch_kids
+                    slots_t = _get_slot_refs(t)
+                    ends = [s.get("end_at") for s in slots_t if s.get("end_at")]
+                    lse = max(int(e) for e in ends) if ends else None
+                    restored_entries.append((cid, pid, archived, lse))
+                    dbg(f"restore archive: {qkey} ({len(archived)} key)")
+                    continue
             needs_mpd.append(t)
         else:
             has_kids.append(t)
 
-    # --skip-mpd short-circuit
     if is_skip_mpd():
         dbg(
             f"ABEMA_SKIP_MPD: skip {len(needs_mpd)} MPD VOD fetch; "
@@ -476,7 +521,6 @@ def process_queue(
         )
         needs_mpd = []
 
-    # Ranking + budget
     selected_mpd: List[Dict[str, Any]] = []
     if needs_mpd:
         channel_pending = Counter(str(t.get("channel_id") or "") for t in needs_mpd)
@@ -531,15 +575,23 @@ def process_queue(
 
     tasks = selected_mpd + has_kids
     if not tasks:
+        if restored_kids_map:
+            dbg(f"hanya restore arsip ({len(restored_kids_map)} item), sanitasi & prune pending")
+            remaining_queue = _finalize_remaining_without_processing(
+                queue_map, abandoned_per_prog, restored_kids_map=restored_kids_map
+            )
+            sanitize_channel_keys(channel_keys)
+            _record_restored_programs(restored_entries, channel_keys, program_tracking, current_time)
+            _prune_marked_or_keyed_pending(remaining_queue, channel_keys)
+            return remaining_queue, cached_auth
         dbg("tidak ada item yang diproses run ini")
         return _finalize_remaining_without_processing(queue_map, abandoned_per_prog), cached_auth
 
     media_token, member_id = ensure_media_auth(session, cached_auth)
-    cached_auth = (media_token, member_id)
+    auth_state = make_auth_state(media_token, member_id)
 
     dbg(f"proses {len(tasks)} item: MPD={len(selected_mpd)}, reuse_kids={len(has_kids)}")
 
-    # Fetch MPD — PERBAIKAN: key pakai qkey (cid:pid)
     mpd_results: Dict[str, Tuple[Optional[str], List[str]]] = {}
     if selected_mpd:
         with ThreadPoolExecutor(max_workers=max(1, workers)) as ex:
@@ -560,7 +612,6 @@ def process_queue(
         if qkey not in mpd_results:
             mpd_results[qkey] = (None, saved_kids)
 
-    # Build remaining_queue
     state_lock = threading.Lock()
     got_kid_map: Dict[str, Dict[str, str]] = {}
     remaining_queue: Dict[str, Dict[str, Any]] = {}
@@ -578,7 +629,11 @@ def process_queue(
             if saved_kids and not v.get("grace_last_chance_tried"):
                 item_copy = dict(v)
                 item_copy["grace_last_chance_tried"] = True
+                if k in restored_kids_map:
+                    item_copy["kids"] = union_kids(item_copy.get("kids") or [], restored_kids_map[k])
                 remaining_queue[k] = item_copy
+            else:
+                dbg(f"drop time-abandoned [{k}]: last-chance sudah dicoba atau tanpa KID")
             continue
 
         item_copy = dict(v)
@@ -586,11 +641,15 @@ def process_queue(
         qkey = f"{cid}:{pid}"
         err_, kids = mpd_results.get(qkey, (None, []))
 
-        if refresh_kids:
-            item_copy.pop("kids", None)
+        if qkey in restored_kids_map:
+            item_copy["kids"] = union_kids(item_copy.get("kids") or [], restored_kids_map[qkey])
 
         was_mpd_tried = qkey in selected_qkeys
         if was_mpd_tried:
+            # Hanya hapus kids lama saat refresh_kids untuk item yang benar-benar di-fetch MPD-nya
+            if refresh_kids:
+                item_copy.pop("kids", None)
+
             prev_attempts = int(item_copy.get("mpd_attempts") or 0)
             item_copy["mpd_attempts"] = prev_attempts + 1
             item_copy["mpd_last_checked_at"] = current_time
@@ -617,7 +676,6 @@ def process_queue(
 
         remaining_queue[k] = item_copy
 
-    # Bulk license per channel — key pakai qkey
     ch_groups: Dict[str, List[Tuple[str, str, List[str]]]] = {}
     prog_kids_list: List[Tuple[str, str, List[str]]] = []
     for t in tasks:
@@ -659,7 +717,11 @@ def process_queue(
         if not ch_kids:
             return
         try:
-            keys = fetch_license_bulk_or_single(session, media_token, cid, ch_kids, member_id, label=f"ch:{cid}")
+            keys = fetch_license_bulk_or_single(
+                session, auth_state["token"], cid, ch_kids, member_id,
+                label=f"ch:{cid}",
+                auth_state=auth_state,
+            )
             _record_keys(cid, keys)
         except Exception as e:
             warn(f"bulk ch={cid} error: {e}")
@@ -672,7 +734,6 @@ def process_queue(
             except Exception:
                 pass
 
-    # Individual retry — hanya untuk KID yang belum masuk channel_keys setelah bulk
     rem_single: List[Tuple[str, str, List[str]]] = []
     with state_lock:
         for cid, pid, pks in prog_kids_list:
@@ -683,9 +744,16 @@ def process_queue(
                 rem_single.append((cid, pid, missing))
 
     if rem_single:
+        # Tunggu sisa cooldown global 429 sebelum retry individual agar tidak langsung di-skip
+        rl_wait_if_active(max_wait=15.0)
+
         def _work_single(cid: str, pid: str, mkids: List[str]) -> None:
             try:
-                keys = fetch_license_bulk_or_single(session, media_token, cid, mkids, member_id, label=f"prog:{pid}")
+                keys = fetch_license_bulk_or_single(
+                    session, auth_state["token"], cid, mkids, member_id,
+                    label=f"prog:{pid}",
+                    auth_state=auth_state,
+                )
                 _record_keys(cid, keys)
             except Exception as e:
                 warn(f"individual prog={pid} ({cid}) error: {e}")
@@ -698,7 +766,14 @@ def process_queue(
                 except Exception:
                     pass
 
-    # Record tracking untuk program yang kids-nya lengkap di channel_keys
+    cached_auth = (auth_state["token"], member_id)
+
+    # Sanitasi DULU sebelum mencatat ke program_tracking & menghapus pending
+    sanitize_channel_keys(channel_keys)
+
+    _record_restored_programs(restored_entries, channel_keys, program_tracking, current_time)
+
+    # Catat seluruh full_keys valid (termasuk parsial) agar tidak berubah menjadi orphan
     if program_tracking is not None:
         for cid, pid, pks in prog_kids_list:
             ch_keys = channel_keys.get(cid) or []
@@ -714,34 +789,15 @@ def process_queue(
                         lse = max(int(e) for e in ends)
                 record_program_kids(program_tracking, cid, pid, full_keys, lse, current_time)
 
-        for t in has_kids:
-            cid = t["channel_id"]
-            pid = t["program_id"]
-            kid_strings = normalize_kids_list(t.get("kids"))
-            if not kid_strings:
-                continue
-            ch_keys = channel_keys.get(cid) or []
-            kid_set = set(kid_strings)
-            full_keys = [k for k in ch_keys if k.get("kid") in kid_set]
-            if full_keys:
-                slots_t = _get_slot_refs(t)
-                ends = [s.get("end_at") for s in slots_t if s.get("end_at")]
-                lse = max(int(e) for e in ends) if ends else None
-                record_program_kids(program_tracking, cid, pid, full_keys, lse, current_time)
-
-    # PERBAIKAN: sanitize sebelum prune, pakai `all` (issubset) bukan `any`
-    sanitize_channel_keys(channel_keys)
-
-    with state_lock:
-        for cid, pid, pks in prog_kids_list:
-            known = {k["kid"] for k in channel_keys.get(cid, []) if k.get("kid")}
-            pks_set = set(pks)
-            # all(): semua KID program harus ada di channel_keys
-            if pks_set and pks_set.issubset(known):
-                qkey = f"{cid}:{pid}"
-                if qkey in remaining_queue:
-                    remaining_queue.pop(qkey, None)
-                    dbg(f"dapat key (semua KID) -> hapus dari antrean: {qkey}")
+    # Hapus dari remaining_queue hanya jika SELURUH KID program ada di channel_keys (post-sanitasi)
+    for cid, pid, pks in prog_kids_list:
+        known = {k["kid"] for k in channel_keys.get(cid, []) if k.get("kid")}
+        pks_set = set(pks)
+        if pks_set and pks_set.issubset(known):
+            qkey = f"{cid}:{pid}"
+            if qkey in remaining_queue:
+                remaining_queue.pop(qkey, None)
+                dbg(f"dapat key (semua KID) -> hapus dari antrean: {qkey}")
 
     _prune_marked_or_keyed_pending(remaining_queue, channel_keys)
     return remaining_queue, cached_auth

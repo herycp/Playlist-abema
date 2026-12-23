@@ -4,6 +4,8 @@
 import datetime
 import os
 
+# Catatan: disarankan mengatur ABEMA_AKS_SECRET melalui environment variable
+# jika repositori ini bersifat publik.
 _DEFAULT_AKS_SECRET = (
     b"v+Gjs=25Aw5erR!J8ZuvRrCx*rGswhB&qdHd_SYerEWdU&a?3DzN9BRbp5KwY4hEmcj5#fykMjJ="
     b"AuWz5GSMY-d@H7DMEh3M@9n2G552Us$$k9cD=3TxwWe86!x#Zyhe"
@@ -23,7 +25,9 @@ KEY_PARAMS = {
     "osTimezone": "Asia/Tokyo", "appVersion": "v25.1009.2",
 }
 
-MAX_KEYS_PER_CHANNEL = 60
+# 0 = nonaktif (mengandalkan archive + LIVE_KEY_TTL_SEC untuk pembersihan).
+# Bisa diisi nilai besar (mis. 500) jika ingin safety cap darurat di playlist.m3u.
+MAX_KEYS_PER_CHANNEL = 0
 NEWS_CHANNELS = {"abema-news", "news-plus", "abema-news-2"}
 SKIP_CHANNELS = {"abema-news", "news-plus", "abema-news-2", "commercial"}
 PENDING_DELETE_TAG = "listnug_akan_dihapus"
@@ -43,12 +47,13 @@ CHANNEL_GROUP_RULES = [
         "bungosd", "bungou-stray-dogs", "bungo-stray-dogs",
         "chibimaruko", "atashinchi", "chiikawa", "pokemon-", "conan",
         "onepiece", "family-anime", "80s-anime", "90s-anime", "00s-anime",
-        "special-plus-7", "anime","doraemon","tenipuri","sponge-bob",
+        "retro-80s", "retro-90s", "retro-00s",
+        "special-plus-7", "anime", "doraemon", "tenipuri", "sponge-bob",
     ]),
     ("Sports & Racing", [
         "boatrace", "motorsport", "motor-sport", "keirin-auto", "keirin",
         "autorace", "auto-race", "fighting-sports", "world-sports", "njpw",
-        "baseball", "soccer", "golf", "tennis", "sports","rizin",
+        "baseball", "soccer", "golf", "tennis", "sports", "rizin",
     ]),
     ("Asian & K-Drama", [
         "asia-drama", "asia-love-comedy", "asia-loveromance", "asia-historical",
@@ -79,7 +84,7 @@ CURATED_CHANNEL_TITLES = {
     "chinese-drama": "C-Drama Hub", "k-world": "K-World & K-Drama", "abema-special": "ABEMA Special",
     "special-plus": "Special Plus", "abema-news": "ABEMA News 24/7", "news-plus": "ABEMA News Plus",
     "mahjong": "M-League Mahjong", "shogi": "Shogi Championship", "hiphop": "Hip-Hop & Beats",
-    "fishing": "Angling & Fishing", "commercial": "ABEMA Promo & CM","tenipuri":"Tenis Prince","sponge-bob":"Spongebob Squarepants",
+    "fishing": "Angling & Fishing", "commercial": "ABEMA Promo & CM", "tenipuri": "Tenis Prince", "sponge-bob": "Spongebob Squarepants",
 }
 
 # ===========================================================================
@@ -137,3 +142,4 @@ VOD_URGENT_WINDOW_SEC     = 1800
 # ===========================================================================
 ARCHIVE_DIR = "archive"
 ARCHIVE_GRACE_SEC = VOD_END_GRACE_SEC
+LIVE_KEY_TTL_SEC = 48 * 3600  # 48 jam tidak terlihat di MPD live / tracking -> arsip & hapus

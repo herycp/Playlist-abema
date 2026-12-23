@@ -7,12 +7,12 @@ import re
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional, Set
 
+from abema_channel import channel_display_name, get_channel_group, is_preserved_news_channel
 from abema_config import EPG_URL, GROUP_ORDER, MAX_KEYS_PER_CHANNEL
-from abema_channel import (
-    channel_display_name, get_channel_group, is_preserved_news_channel,
-)
 from abema_media import resolve_conflicting_pairs
-from abema_utils import dbg, load_json, merge_keys, save_json
+from abema_utils import dbg, load_json, merge_keys, save_json, warn
+
+_EXTINF_NAME_RE = re.compile(r'^#EXTINF:(?:[^,"]|"[^"]*")*,\s*(.+)$')
 
 
 def parse_pl_keys(line: str) -> List[Dict[str, str]]:
@@ -23,9 +23,9 @@ def parse_pl_keys(line: str) -> List[Dict[str, str]]:
     try:
         obj = json.loads(s[len(prefix):].strip())
         if isinstance(obj, dict) and isinstance(obj.get("keys"), list):
-            return merge_keys([], obj["keys"], MAX_KEYS_PER_CHANNEL)
-    except Exception:
-        pass
+            return merge_keys([], obj["keys"], MAX_KEYS_PER_CHANNEL, prioritize_new=True)
+    except Exception as e:
+        warn(f"parse_pl_keys gagal parse JSON KODIPROP: {e}")
     return []
 
 
@@ -44,7 +44,7 @@ def load_existing_playlist_channels(pl_path: str) -> Dict[str, Dict[str, Any]]:
             extinf = lines[i]
             m_id = re.search(r'tvg-id=["\']([^"\']*)["\']', extinf)
             m_logo = re.search(r'tvg-logo=["\']([^"\']*)["\']', extinf)
-            m_name = re.search(r",\s*(.+)$", extinf)
+            m_name = _EXTINF_NAME_RE.match(extinf.strip())
             tvg_id = (m_id.group(1) if m_id else "").strip()
             logo_url = (m_logo.group(1) if m_logo else "").strip()
             disp_name = (m_name.group(1) if m_name else "").strip()
@@ -57,7 +57,9 @@ def load_existing_playlist_channels(pl_path: str) -> Dict[str, Dict[str, Any]]:
                 cs = cur.strip()
                 if cs == "":
                     i += 1
-                    break
+                    if mpd_url:
+                        break
+                    continue
                 if cs.startswith("#EXTINF:"):
                     break
                 if cs.startswith("#KODIPROP:inputstream.adaptive.license_key="):
@@ -87,12 +89,16 @@ def save_keys_store(
     date_str: str,
     channel_keys: Dict[str, List[Dict[str, str]]],
     program_tracking: Optional[Dict[str, Dict[str, Any]]] = None,
+    live_kids: Optional[Dict[str, Dict[str, int]]] = None,
 ) -> None:
-    """Simpan key store. Jika program_tracking None, pertahankan programs dari existing."""
+    """Simpan key store. Jika program_tracking/live_kids None, pertahankan isi existing."""
     existing = load_json(path, {})
     if program_tracking is None:
         existing_programs = existing.get("programs") if isinstance(existing, dict) else None
         program_tracking = existing_programs if isinstance(existing_programs, dict) else {}
+    if live_kids is None:
+        existing_live = existing.get("live_kids") if isinstance(existing, dict) else None
+        live_kids = existing_live if isinstance(existing_live, dict) else {}
 
     payload = {
         "__meta__": {
@@ -101,11 +107,12 @@ def save_keys_store(
             "max_keys_per_channel": MAX_KEYS_PER_CHANNEL,
         },
         "channels": {
-            cid: merge_keys([], ks, MAX_KEYS_PER_CHANNEL)
+            cid: merge_keys([], ks, MAX_KEYS_PER_CHANNEL, prioritize_new=True)
             for cid, ks in sorted(channel_keys.items())
             if cid and ks
         },
         "programs": program_tracking or {},
+        "live_kids": live_kids or {},
     }
     save_json(path, payload)
 
@@ -117,7 +124,7 @@ def load_keys_store(path: str) -> Dict[str, List[Dict[str, str]]]:
     if isinstance(ch_raw, dict):
         for cid, ks in ch_raw.items():
             if cid and isinstance(ks, list):
-                out[cid] = merge_keys([], ks, MAX_KEYS_PER_CHANNEL)
+                out[cid] = merge_keys([], ks, MAX_KEYS_PER_CHANNEL, prioritize_new=True)
     return out
 
 
@@ -132,6 +139,29 @@ def load_program_tracking(path: str) -> Dict[str, Dict[str, Any]]:
     for k, v in progs.items():
         if isinstance(v, dict) and v.get("program_id") and v.get("channel_id"):
             out[k] = v
+    return out
+
+
+def load_live_kids(path: str) -> Dict[str, Dict[str, int]]:
+    data = load_json(path, {})
+    if not isinstance(data, dict):
+        return {}
+    raw = data.get("live_kids")
+    if not isinstance(raw, dict):
+        return {}
+    out: Dict[str, Dict[str, int]] = {}
+    for cid, kmap in raw.items():
+        if not cid or not isinstance(kmap, dict):
+            continue
+        cleaned_map: Dict[str, int] = {}
+        for kid, ts in kmap.items():
+            if isinstance(kid, str) and kid:
+                try:
+                    cleaned_map[kid] = int(ts)
+                except (TypeError, ValueError):
+                    continue
+        if cleaned_map:
+            out[cid] = cleaned_map
     return out
 
 
@@ -152,7 +182,9 @@ def render_and_write_playlist(
     api_entries: Optional[List[Dict[str, Any]]] = None,
     purge_old_playlist_keys: bool = False,
     existing_map: Optional[Dict[str, Dict[str, Any]]] = None,
+    allow_playlist_key_fallback: bool = False,
 ) -> None:
+    """Render playlist.m3u. channel_keys adalah sumber kebenaran tunggal untuk keys."""
     if existing_map is None:
         existing_map = load_existing_playlist_channels(pl_in)
 
@@ -194,31 +226,25 @@ def render_and_write_playlist(
 
         old_pl_keys = (existing_map.get(cid) or {}).get("keys") or []
 
-        # Sumber key utama: channel_keys (in-memory, JSON-derived). Fallback ke playlist
-        # hanya jika channel belum di channel_keys DAN tidak sedang purge.
         if cid in channel_keys:
-            store_new_keys = channel_keys[cid]
-        elif is_preserved_news_channel(cid):
-            store_new_keys = item.get("keys") or []
-        elif purge_old_playlist_keys:
-            store_new_keys = []
+            # Jangan gabung ulang old_pl_keys mentah agar key yang sudah diarsipkan/dihapus tidak bangkit kembali
+            final_keys = merge_keys([], channel_keys[cid], MAX_KEYS_PER_CHANNEL, prioritize_new=True)
+        elif allow_playlist_key_fallback and (is_preserved_news_channel(cid) or not purge_old_playlist_keys):
+            fallback_src = item.get("keys") or old_pl_keys
+            final_keys = merge_keys(old_pl_keys, fallback_src, MAX_KEYS_PER_CHANNEL, prioritize_new=True)
         else:
-            store_new_keys = item.get("keys") or []
+            final_keys = []
 
-        # PERBAIKAN: prioritize_new=True agar store_new_keys (JSON/memory) selalu menang
-        if is_preserved_news_channel(cid):
-            final_keys = merge_keys(old_pl_keys, store_new_keys, MAX_KEYS_PER_CHANNEL, prioritize_new=True)
-        elif purge_old_playlist_keys:
-            final_keys = merge_keys([], store_new_keys, MAX_KEYS_PER_CHANNEL, prioritize_new=True)
-        else:
-            final_keys = merge_keys(old_pl_keys, store_new_keys, MAX_KEYS_PER_CHANNEL, prioritize_new=True)
-
-        # Sanitasi final sebelum menulis (cegah konflik masuk playlist)
         if final_keys:
-            final_keys, _ = resolve_conflicting_pairs(final_keys, label=f"render:{cid}")
+            final_keys, _ = resolve_conflicting_pairs(
+                final_keys, label=f"render:{cid}", flag_shared_k=False
+            )
 
+        # Sinkron penuh channel_keys dengan hasil final yang ditulis ke playlist
         if final_keys:
             channel_keys[cid] = final_keys
+        else:
+            channel_keys.pop(cid, None)
 
         dbg(f"playlist [{cid}] group='{group}' keys={len(final_keys)}")
         lines.append("")
@@ -234,7 +260,15 @@ def render_and_write_playlist(
     if parent:
         os.makedirs(parent, exist_ok=True)
     tmp = f"{pl_out}.tmp"
-    with open(tmp, "w", encoding="utf-8") as f:
-        f.write("\n".join(lines).lstrip("\n") + "\n")
-    os.replace(tmp, pl_out)
+    try:
+        with open(tmp, "w", encoding="utf-8") as f:
+            f.write("\n".join(lines).lstrip("\n") + "\n")
+        os.replace(tmp, pl_out)
+    except Exception:
+        if os.path.exists(tmp):
+            try:
+                os.remove(tmp)
+            except OSError:
+                pass
+        raise
     dbg(f"playlist ditanam ulang -> {pl_out} ({len(sorted_entries)} channel)")

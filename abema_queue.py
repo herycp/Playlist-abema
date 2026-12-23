@@ -5,7 +5,7 @@ import datetime
 import os
 import re
 from collections import Counter
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Set, Tuple
 
 from abema_channel import is_skipped_channel
 from abema_config import (
@@ -149,7 +149,6 @@ def _parse_program_order(program_id: str) -> int:
             return int(m.group(1))
         except ValueError:
             pass
-    # Fallback: angka di ujung
     m2 = re.search(r"(\d+)$", pid)
     if m2:
         try:
@@ -157,6 +156,13 @@ def _parse_program_order(program_id: str) -> int:
         except ValueError:
             pass
     return 999999
+
+
+def _clamped_order(program_id: str, slot_total: int) -> int:
+    order = _parse_program_order(program_id)
+    if order <= 0 or order == 999999 or (slot_total > 0 and order > slot_total):
+        return 1
+    return order
 
 
 def _estimate_prog_window_in_slot(
@@ -173,10 +179,7 @@ def _estimate_prog_window_in_slot(
     if slot_dur <= 0 or slot_total <= 0:
         return int(slot_start), int(slot_end)
     prog_dur = slot_dur / slot_total
-    order = _parse_program_order(str(item.get("program_id") or ""))
-    # PERBAIKAN: clamp order ke slot_total (order > slot_total berarti data tidak konsisten)
-    if order <= 0 or order == 999999 or order > slot_total:
-        order = 1
+    order = _clamped_order(str(item.get("program_id") or ""), slot_total)
     est_air = int(slot_start) + int((order - 1) * prog_dur)
     est_end = est_air + int(prog_dur)
     return est_air, est_end
@@ -196,9 +199,8 @@ def _is_program_gated_by_order(
     if slot_dur <= 0:
         return False
     avg_dur = slot_dur / slot_total
-    order = _parse_program_order(str(item.get("program_id") or ""))
-    # PERBAIKAN: order > slot_total → jangan gate (program sendirian di slot)
-    if order <= 1 or order == 999999 or order > slot_total:
+    order = _clamped_order(str(item.get("program_id") or ""), slot_total)
+    if order <= 1:
         return False
     threshold = int((order - 1) * avg_dur * 0.8)
     return elapsed < threshold
@@ -314,7 +316,7 @@ def score_vod_slot(
     else:
         starve_score = 0
 
-    order = _parse_program_order(str(item.get("program_id") or ""))
+    order = _clamped_order(str(item.get("program_id") or ""), slot_total)
     if order <= 1:
         order_score = VOD_RANK_ORDER_FIRST
     elif order <= 3:
@@ -470,14 +472,19 @@ def _is_time_abandoned(slots: List[Dict[str, Any]], now: int) -> bool:
 
 
 def _classify_program_status(
-    item: Dict[str, Any], now: int, slots: Optional[List[Dict[str, Any]]] = None,
+    item: Dict[str, Any],
+    now: int,
+    slots: Optional[List[Dict[str, Any]]] = None,
     slot_total: int = 0,
+    known_kids: Optional[Set[str]] = None,
 ) -> Tuple[str, str]:
     if slots is None:
         slots = _get_slot_refs(item)
     kids = normalize_kids_list(item.get("kids"))
     if kids:
-        return ("✅", "Has KIDs")
+        if known_kids is not None and set(kids).issubset(known_kids):
+            return ("✅", "Key Ready")
+        return ("🔑", "KID Only")
     time_ab = _is_time_abandoned(slots, now)
     if time_ab:
         return ("⛔", "Grace passed")
@@ -513,10 +520,8 @@ def curate_queue(source_batches: List[List[Dict[str, Any]]]) -> Dict[str, Dict[s
             kids = union_kids(t.get("kids") or [], prev.get("kids") or [])
             reason = str(t.get("reason") or prev.get("reason") or "belum dapat key").strip()
 
-            # PERBAIKAN: baca slot refs dari `_get_slot_refs(t)` — mendukung format baru & lama
             t_slot_refs = _get_slot_refs(t)
             if not t_slot_refs:
-                # Fallback jika tidak ada slot info sama sekali
                 t_slot_refs = [{
                     "slot_id": str(t.get("slot_id") or "").strip(),
                     "slot_title": str(t.get("slot_title") or "").strip(),
@@ -554,7 +559,14 @@ def curate_queue(source_batches: List[List[Dict[str, Any]]]) -> Dict[str, Dict[s
             last_err = t.get("mpd_last_err") or prev.get("mpd_last_err")
             del_status = str(t.get("delete_status") or prev.get("delete_status") or "").strip()
 
-            # PERBAIKAN: rerun / new slot → reset throttle & abandoned & del_status
+            prev_glct = prev.get("grace_last_chance_tried")
+            new_glct = t.get("grace_last_chance_tried")
+            glct = bool(new_glct) if new_glct is not None else bool(prev_glct or False)
+
+            prev_ts = prev.get("timeshift_available")
+            new_ts = t.get("timeshift_available")
+            ts_avail = new_ts if new_ts is not None else prev_ts
+
             if new_slot_added and not kids:
                 attempts = 0
                 abandoned = False
@@ -562,15 +574,14 @@ def curate_queue(source_batches: List[List[Dict[str, Any]]]) -> Dict[str, Dict[s
                 last_checked = None
                 last_err = None
                 del_status = ""
+                glct = False
 
-            # Re-validasi terhadap merged slots
             if not kids:
                 time_ab = _is_time_abandoned(slots, now)
                 if time_ab:
                     abandoned = True
                     next_try = None
                 elif abandoned:
-                    # stale abandoned flag
                     abandoned = False
                     next_try = None
 
@@ -597,6 +608,10 @@ def curate_queue(source_batches: List[List[Dict[str, Any]]]) -> Dict[str, Dict[s
                 item["delete_status"] = del_status
             if last_err:
                 item["mpd_last_err"] = last_err
+            if glct:
+                item["grace_last_chance_tried"] = True
+            if ts_avail is not None:
+                item["timeshift_available"] = bool(ts_avail)
 
             if key in by_key:
                 prev_kids_len = len(normalize_kids_list(prev.get("kids")))
@@ -684,13 +699,15 @@ def save_queue_state(
     )
     abandoned_count = sum(
         1 for v in queue_map.values()
-        if isinstance(v, dict) and v.get("mpd_abandoned")
+        if isinstance(v, dict)
+        and not v.get("kids")
+        and _is_time_abandoned(_get_slot_refs(v), now)
     )
     throttled_count = sum(
         1 for v in queue_map.values()
         if isinstance(v, dict)
         and not v.get("kids")
-        and not v.get("mpd_abandoned")
+        and not _is_time_abandoned(_get_slot_refs(v), now)
         and (v.get("next_mpd_try_at") or 0) > now
     )
     total_attempts = sum(
@@ -718,8 +735,19 @@ def save_queue_state(
 # Report
 # ---------------------------------------------------------------------------
 
-def write_pending_report(md_path: str, queue_map: Dict[str, Dict[str, Any]], date_str: str) -> None:
+def write_pending_report(
+    md_path: str,
+    queue_map: Dict[str, Dict[str, Any]],
+    date_str: str,
+    channel_keys: Optional[Dict[str, List[Dict[str, str]]]] = None,
+) -> None:
     now = now_ts()
+    known_by_ch: Optional[Dict[str, Set[str]]] = None
+    if channel_keys is not None:
+        known_by_ch = {
+            cid: {k["kid"] for k in ks if isinstance(k, dict) and k.get("kid")}
+            for cid, ks in channel_keys.items()
+        }
 
     slot_counts: Counter = Counter()
     for qkey, item in queue_map.items():
@@ -735,7 +763,8 @@ def write_pending_report(md_path: str, queue_map: Dict[str, Dict[str, Any]], dat
                 slot_counts[(cid, sid)] += 1
                 seen_sids.add(sid)
 
-    has_kids_count = 0
+    key_ready_count = 0
+    kid_only_count = 0
     abandoned_count = 0
     urgent_count = 0
     ready_count = 0
@@ -753,9 +782,14 @@ def write_pending_report(md_path: str, queue_map: Dict[str, Dict[str, Any]], dat
         all_items.append((qkey, item))
         total_attempts += int(item.get("mpd_attempts") or 0)
 
+        cid = str(item.get("channel_id") or "").strip()
         kids = normalize_kids_list(item.get("kids"))
         if kids:
-            has_kids_count += 1
+            ch_known = known_by_ch.get(cid, set()) if known_by_ch is not None else None
+            if ch_known is not None and set(kids).issubset(ch_known):
+                key_ready_count += 1
+            else:
+                kid_only_count += 1
             continue
 
         slots = _get_slot_refs(item)
@@ -768,7 +802,6 @@ def write_pending_report(md_path: str, queue_map: Dict[str, Dict[str, Any]], dat
             throttled_count += 1
             continue
 
-        cid = str(item.get("channel_id") or "").strip()
         eligible_by_channel[cid] += 1
         eligible_count += 1
 
@@ -812,13 +845,15 @@ def write_pending_report(md_path: str, queue_map: Dict[str, Dict[str, Any]], dat
         f"- **Update Terakhir:** `{fmt_jst(now)}`",
         f"- **Total Channel:** {len(grouped)}",
         f"- **Total Program di Queue:** {len(all_items)}",
-        f"- **Total KID Tersimpan:** {has_kids_count}",
+        f"- **Total Punya KID (menunggu key):** {kid_only_count}",
+        f"- **Total Key Ready di Store:** {key_ready_count}",
         "",
         "## Ringkasan Status",
         "",
         "| Kategori | Jumlah | Keterangan |",
         "|---|---:|---|",
-        f"| ✅ Punya KID | {has_kids_count} | Selesai |",
+        f"| ✅ Key Ready | {key_ready_count} | Semua KID ada di channel_keys |",
+        f"| 🔑 KID Only | {kid_only_count} | Punya KID, key `k` belum lengkap |",
         f"| ⛔ Abandoned | {abandoned_count} | Grace lewat |",
         f"| 🔥 Urgent (eligible) | {urgent_count} | Est. on-air / ≤30m |",
         f"| ⚡ Ready (eligible) | {ready_count} | Siap dicek MPD |",
@@ -841,6 +876,7 @@ def write_pending_report(md_path: str, queue_map: Dict[str, Dict[str, Any]], dat
     else:
         for cid in sorted(grouped.keys()):
             programs = grouped[cid]
+            ch_known = known_by_ch.get(cid, set()) if known_by_ch is not None else None
             lines.extend([
                 "---",
                 "",
@@ -867,7 +903,7 @@ def write_pending_report(md_path: str, queue_map: Dict[str, Dict[str, Any]], dat
                 sid_a = (active.get("slot_id") or "") if active else ""
                 slot_total = slot_counts.get((cid, sid_a), 0)
 
-                icon, label = _classify_program_status(prog, now, slots, slot_total)
+                icon, label = _classify_program_status(prog, now, slots, slot_total, known_kids=ch_known)
 
                 is_ab = _is_time_abandoned(slots, now)
 

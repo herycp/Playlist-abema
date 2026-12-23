@@ -6,6 +6,7 @@ import datetime
 import json
 import os
 import re
+import shutil
 import sys
 import threading
 import time
@@ -15,6 +16,10 @@ from abema_config import JST, MAX_KEYS_PER_CHANNEL
 
 _debug_state = {"enabled": True}
 _print_lock = threading.Lock()
+_UUID_RE = re.compile(
+    r"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+)
+_HEX32_RE = re.compile(r"^[0-9a-fA-F]{32}$")
 
 
 def set_debug(enabled: bool) -> None:
@@ -47,28 +52,13 @@ def fmt_jst(ts: Optional[int]) -> str:
     return datetime.datetime.fromtimestamp(int(ts), tz=JST).strftime("%Y-%m-%d %H:%M JST")
 
 
-def _fmt_time_only_jst(ts: Optional[int]) -> str:
-    if not ts:
-        return "-"
-    return datetime.datetime.fromtimestamp(int(ts), tz=JST).strftime("%H:%M")
-
-
-def _fmt_slot_schedule(start_at: Optional[int], end_at: Optional[int]) -> str:
-    if not start_at and not end_at:
-        return "-"
-    s_date = datetime.datetime.fromtimestamp(int(start_at), tz=JST).strftime("%Y-%m-%d") if start_at else ""
-    s_time = _fmt_time_only_jst(start_at)
-    e_time = _fmt_time_only_jst(end_at)
-    if s_date and start_at and end_at:
-        return f"{s_date} {s_time}–{e_time} JST"
-    if start_at:
-        return fmt_jst(start_at)
-    return f"s/d {fmt_jst(end_at)}"
-
-
 def target_date_str(schedule_date: Optional[str], next_day: bool) -> str:
     if schedule_date:
-        return schedule_date.strip()
+        s = schedule_date.strip()
+        if not re.fullmatch(r"\d{8}", s):
+            raise ValueError(f"Format tanggal tidak valid (harus YYYYMMDD): {schedule_date!r}")
+        datetime.datetime.strptime(s, "%Y%m%d")
+        return s
     dt = datetime.datetime.now(JST) + (datetime.timedelta(days=1) if next_day else datetime.timedelta(0))
     return dt.strftime("%Y%m%d")
 
@@ -78,8 +68,8 @@ def b64url_norm(val: str) -> str:
     s = str(val or "").strip()
     if not s:
         return ""
-    hx = s.replace("-", "")
-    if re.fullmatch(r"[0-9a-fA-F]{32}", hx):
+    if _UUID_RE.fullmatch(s) or _HEX32_RE.fullmatch(s):
+        hx = s.replace("-", "")
         try:
             return base64.urlsafe_b64encode(bytes.fromhex(hx)).decode("ascii").rstrip("=")
         except Exception:
@@ -122,15 +112,22 @@ def union_kids(*lists: List[str]) -> List[str]:
 
 
 def clean_key(obj: Any) -> Optional[Dict[str, str]]:
-    """Validasi key. KID dan k harus decode ke 16 bytes (22 char base64url tanpa padding)."""
+    """Validasi key ClearKey. KID dan k wajib 16 bytes (22 char base64url tanpa padding)."""
     if not isinstance(obj, dict):
         return None
     kid = b64url_norm(obj.get("kid", ""))
     k = b64url_norm(obj.get("k", ""))
-    # 16-byte key = 22 char base64url (tanpa padding), atau 24 dengan padding
     if not kid or not k:
         return None
-    if len(kid) < 16 or len(k) < 16:
+    if len(kid) != 22 or len(k) != 22:
+        dbg(f"clean_key: skip panjang tidak valid (kid_len={len(kid)}, k_len={len(k)})")
+        return None
+    try:
+        raw_kid = base64.urlsafe_b64decode(kid + "==")
+        raw_k = base64.urlsafe_b64decode(k + "==")
+    except Exception:
+        return None
+    if len(raw_kid) != 16 or len(raw_k) != 16:
         return None
     return {"kid": kid, "k": k, "kty": str(obj.get("kty") or "oct")}
 
@@ -141,15 +138,19 @@ def merge_keys(
     limit: int = MAX_KEYS_PER_CHANNEL,
     prioritize_new: bool = False,
 ) -> List[Dict[str, str]]:
+    """Gabungkan old_list dan new_list berdasarkan kid.
+
+    - prioritize_new=True : new_list di posisi depan dan menang untuk kid yang sama.
+    - prioritize_new=False: old_list di posisi depan dan menang untuk kid yang sama.
+    - limit <= 0          : tanpa pemotongan.
+    """
     by_kid: Dict[str, Dict[str, str]] = {}
     order: List[str] = []
 
     if prioritize_new:
         first, second = new_list or [], old_list or []
-        overwrite_first = True
     else:
         first, second = old_list or [], new_list or []
-        overwrite_first = False
 
     for raw in first:
         item = clean_key(raw)
@@ -168,13 +169,13 @@ def merge_keys(
         if kid not in by_kid:
             order.append(kid)
             by_kid[kid] = item
-        elif overwrite_first:
-            pass
-        else:
-            by_kid[kid] = item
 
     merged = [by_kid[k] for k in order]
-    return merged[:limit] if limit > 0 else merged
+    if limit and limit > 0 and len(merged) > limit:
+        dropped = len(merged) - limit
+        warn(f"merge_keys: terpotong {len(merged)} -> {limit} key (membuang {dropped} key di ekor)")
+        return merged[:limit]
+    return merged
 
 
 def load_json(path: str, default: Any) -> Any:
@@ -186,7 +187,6 @@ def load_json(path: str, default: Any) -> Any:
     except Exception as e:
         warn(f"gagal baca {path}: {e}")
         try:
-            import shutil
             backup = f"{path}.bak.{int(time.time())}"
             shutil.copy2(path, backup)
             warn(f"backup file korup -> {backup}")
@@ -200,7 +200,15 @@ def save_json(path: str, data: Any) -> None:
     if parent:
         os.makedirs(parent, exist_ok=True)
     tmp = f"{path}.tmp"
-    with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
-        f.write("\n")
-    os.replace(tmp, path)
+    try:
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=2)
+            f.write("\n")
+        os.replace(tmp, path)
+    except Exception:
+        if os.path.exists(tmp):
+            try:
+                os.remove(tmp)
+            except OSError:
+                pass
+        raise
