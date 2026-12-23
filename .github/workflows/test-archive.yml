@@ -1,6 +1,16 @@
 name: Test Archive Cleanup
 
-on: workflow_dispatch: inputs: dry_run: description: "Simulasi saja (jangan commit & push hasil perubahan)" required: false type: boolean default: true skip_mpd: description: "Gunakan --skip-mpd (uji tanpa VPN & tanpa fetch MPD)" required: false type: boolean default: true
+on: workflow_dispatch: 
+    inputs: dry_run:
+               descrmiption: "Simulasi saja (jangan commit & push hasil perubahan)" 
+               required: false 
+               type: boolean 
+               default: true 
+            skip_mpd: 
+               description: "Gunakan --skip-mpd (uji tanpa VPN & tanpa fetch MPD)" 
+               required: false 
+               type: boolean 
+               default: true
 
 permissions: contents: write
 
