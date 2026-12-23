@@ -1,7 +1,7 @@
 {
   "__meta__": {
     "date": "20261223",
-    "updated_at": "2026-12-23T09:01:25.917553+00:00",
+    "updated_at": "2026-12-23T09:11:22.212616+00:00",
     "max_keys_per_channel": 60
   },
   "channels": {
@@ -2944,6 +2944,11 @@
     ],
     "anime-special-2": [
       {
+        "kid": "mC4UqnqeTpqZkUMMJmzkJQ",
+        "k": "HozPyI2eThWMSojUQAk45g",
+        "kty": "oct"
+      },
+      {
         "kid": "0HqFVtZpT4Ow1BahFjlY1g",
         "k": "tG-3bvFYRxSi44BhZdFGkQ",
         "kty": "oct"
@@ -3236,11 +3241,6 @@
       {
         "kid": "9YGi-21CR4WSWNOR7uIAQQ",
         "k": "lnU0nkIdQTSk4RlEqivXCQ",
-        "kty": "oct"
-      },
-      {
-        "kid": "aFFtMLvyQIWfD7K-L9QFeA",
-        "k": "eUceU41aQ1CvEC0bBGDxvw",
         "kty": "oct"
       }
     ],
@@ -8416,6 +8416,11 @@
     ],
     "isekai-anime": [
       {
+        "kid": "sKQXXHUyRs6TwuaRPZfidg",
+        "k": "_bgV7l4tRdO_OHw59997mQ",
+        "kty": "oct"
+      },
+      {
         "kid": "ZnaG1vIRSDKlFDSn7r9dUg",
         "k": "RKJ9UoyWTu-VHGB3wO1wOA",
         "kty": "oct"
@@ -8708,11 +8713,6 @@
       {
         "kid": "uDzAHPMWQZWlPAQRIMLD-w",
         "k": "OEWhm8VPRm6L1DEIe2sr-A",
-        "kty": "oct"
-      },
-      {
-        "kid": "Oug2oHYNQ_mUv4Gf1YKsvQ",
-        "k": "JzuIEWnZS4-Eap9OOeRBvQ",
         "kty": "oct"
       }
     ],
@@ -10040,6 +10040,11 @@
     ],
     "lovecomedy-anime": [
       {
+        "kid": "eSJAFHxFTTGGAhtgZwW9jA",
+        "k": "LDtyZVcLR-OT1rrt0aJqhA",
+        "kty": "oct"
+      },
+      {
         "kid": "lr0gx63bR8-J4JdWnR1Raw",
         "k": "MYmDdW8_T6CTRkIBMF8WqQ",
         "kty": "oct"
@@ -10332,11 +10337,6 @@
       {
         "kid": "M08VBtmrRUufarL3weyJFg",
         "k": "stJDMxd1Q1mntcTPUnVcOg",
-        "kty": "oct"
-      },
-      {
-        "kid": "5h_rSuYjRrKiWugsVsdoMQ",
-        "k": "47O_cSo1QyupM7szal2jVw",
         "kty": "oct"
       }
     ],
@@ -15843,6 +15843,34 @@
       "last_slot_end": 1798020000,
       "first_seen": 1798015853,
       "last_seen": 1798015853
+    },
+    "chinese-drama:462-77_s1_p13": {
+      "channel_id": "chinese-drama",
+      "program_id": "462-77_s1_p13",
+      "kids": [
+        {
+          "kid": "z8gpW71FTIKByBmxHiHNTw",
+          "k": "IlZDAqHLR-C2UAdnkQGkwg",
+          "kty": "oct"
+        }
+      ],
+      "last_slot_end": 1798024200,
+      "first_seen": 1798017060,
+      "last_seen": 1798017060
+    },
+    "chinese-drama:462-77_s1_p14": {
+      "channel_id": "chinese-drama",
+      "program_id": "462-77_s1_p14",
+      "kids": [
+        {
+          "kid": "KWW6kWWvQjSiHwQB8IjsDg",
+          "k": "rh43_ownS9uO83XM04qrZA",
+          "kty": "oct"
+        }
+      ],
+      "last_slot_end": 1798024200,
+      "first_seen": 1798017060,
+      "last_seen": 1798017060
     }
   }
 }
