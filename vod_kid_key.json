@@ -1,7 +1,7 @@
 {
   "__meta__": {
     "date": "20261223",
-    "updated_at": "2026-12-23T03:11:00.922598+00:00",
+    "updated_at": "2026-12-23T03:21:26.439680+00:00",
     "max_keys_per_channel": 60
   },
   "channels": {
@@ -9562,6 +9562,11 @@
         "kid": "yrd66AYrSPisobPMmnR61Q",
         "k": "KvaNqAxFQNKYwwoGDAKvaA",
         "kty": "oct"
+      },
+      {
+        "kid": "lgy85vNoShCor7NihxjVfA",
+        "k": "yOX4twvSSFG4A5NUneJJwQ",
+        "kty": "oct"
       }
     ],
     "keirin-auto": [
@@ -12514,8 +12519,154 @@
         "kid": "XyLytuX7Tt-VTiA0rtUXgw",
         "k": "YaO2yRQNT6Wza7dyyTL09g",
         "kty": "oct"
+      },
+      {
+        "kid": "205XZsK6SNu28bUU4lXB8Q",
+        "k": "IK_tLesKSFCaRRrXjvJPHw",
+        "kty": "oct"
       }
     ]
   },
-  "programs": {}
+  "programs": {
+    "k-world:504-95_s1_p8": {
+      "channel_id": "k-world",
+      "program_id": "504-95_s1_p8",
+      "kids": [
+        {
+          "kid": "lgy85vNoShCor7NihxjVfA",
+          "k": "yOX4twvSSFG4A5NUneJJwQ",
+          "kty": "oct"
+        }
+      ],
+      "last_slot_end": 1798000800,
+      "first_seen": 1797996044,
+      "last_seen": 1797996044
+    },
+    "world-sports:38-438_s20_p1": {
+      "channel_id": "world-sports",
+      "program_id": "38-438_s20_p1",
+      "kids": [
+        {
+          "kid": "205XZsK6SNu28bUU4lXB8Q",
+          "k": "IK_tLesKSFCaRRrXjvJPHw",
+          "kty": "oct"
+        }
+      ],
+      "last_slot_end": 1798006200,
+      "first_seen": 1797996044,
+      "last_seen": 1797996044
+    },
+    "njpw:nj_1831088291488580994": {
+      "channel_id": "njpw",
+      "program_id": "nj_1831088291488580994",
+      "kids": [
+        {
+          "kid": "TPzAMVn1Q6WZCm2NqoUmwg",
+          "k": "ZeuaUefYRJeQCq9GVBxxgQ",
+          "kty": "oct"
+        }
+      ],
+      "last_slot_end": 1798011000,
+      "first_seen": 1797996044,
+      "last_seen": 1797996044
+    },
+    "njpw:nj_1831090883696392725": {
+      "channel_id": "njpw",
+      "program_id": "nj_1831090883696392725",
+      "kids": [
+        {
+          "kid": "Uzg9t4YnR4WjWMrvL1Y47g",
+          "k": "fTvcswn0Q5iOryr1X8wjlQ",
+          "kty": "oct"
+        }
+      ],
+      "last_slot_end": 1798011000,
+      "first_seen": 1797996044,
+      "last_seen": 1797996044
+    },
+    "njpw:nj_1831092923750270339": {
+      "channel_id": "njpw",
+      "program_id": "nj_1831092923750270339",
+      "kids": [
+        {
+          "kid": "lfWbxh3QS5y-gLZWzFPoQw",
+          "k": "zP4E8Re3TY2lhsTt6QH6yQ",
+          "kty": "oct"
+        }
+      ],
+      "last_slot_end": 1798011000,
+      "first_seen": 1797996044,
+      "last_seen": 1797996044
+    },
+    "njpw:nj_1831093517834643859": {
+      "channel_id": "njpw",
+      "program_id": "nj_1831093517834643859",
+      "kids": [
+        {
+          "kid": "mjYuH1r9RPu9JCy6Vc70lg",
+          "k": "QuTWGFUgRtyK89lstYr1fg",
+          "kty": "oct"
+        }
+      ],
+      "last_slot_end": 1798011000,
+      "first_seen": 1797996044,
+      "last_seen": 1797996044
+    },
+    "njpw:nj_1831095263787150194": {
+      "channel_id": "njpw",
+      "program_id": "nj_1831095263787150194",
+      "kids": [
+        {
+          "kid": "EhKeYrOhRk-9IBRbJOqHBQ",
+          "k": "LbTUg4o1QA-v4NSB13I8PA",
+          "kty": "oct"
+        }
+      ],
+      "last_slot_end": 1798011000,
+      "first_seen": 1797996044,
+      "last_seen": 1797996044
+    },
+    "njpw:nj_1831096464975985175": {
+      "channel_id": "njpw",
+      "program_id": "nj_1831096464975985175",
+      "kids": [
+        {
+          "kid": "6Hb90tHkTd-d3w3svFcznQ",
+          "k": "-HuE6kXGQimiTkpzKIQ_3w",
+          "kty": "oct"
+        }
+      ],
+      "last_slot_end": 1798011000,
+      "first_seen": 1797996044,
+      "last_seen": 1797996044
+    },
+    "njpw:nj_1831097899784450533": {
+      "channel_id": "njpw",
+      "program_id": "nj_1831097899784450533",
+      "kids": [
+        {
+          "kid": "sxUtwfprTDWP2Gzw5ybyYA",
+          "k": "J9uNgYl1RiWw15Ry3odSPA",
+          "kty": "oct"
+        }
+      ],
+      "last_slot_end": 1798011000,
+      "first_seen": 1797996044,
+      "last_seen": 1797996044
+    },
+    "njpw:nj_1831102308363921815": {
+      "channel_id": "njpw",
+      "program_id": "nj_1831102308363921815",
+      "kids": [
+        {
+          "kid": "Tb-penAaTHailZOgFx--yg",
+          "k": "pkEIFyLeSLupt6HBR_p6SQ",
+          "kty": "oct"
+        }
+      ],
+      "last_slot_end": 1798011000,
+      "first_seen": 1797996044,
+      "last_seen": 1797996044
+    }
+  }
 }
