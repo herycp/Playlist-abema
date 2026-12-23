@@ -189,6 +189,9 @@ def render_and_write_playlist(
             continue
         group = get_channel_group(cid)
         disp_name = str(item.get("name") or channel_display_name(cid)).strip()
+          # Sanitasi: koma di group-title dan nama channel merusak parser M3U sederhana
+        group = group.replace(",", ";")
+        disp_name = disp_name.replace(",", " ")
         logo_url = str(item.get("logo_url") or f"https://image.p-c2-x.abema-tv.com/image/channels/{cid}/logo.png").strip()
         mpd_url = str(item.get("mpd_url") or "").strip()
 

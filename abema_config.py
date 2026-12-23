@@ -31,7 +31,7 @@ JST = datetime.timezone(datetime.timedelta(hours=9))
 
 GROUP_ORDER = [
     "Anime World", "Sports & Racing", "Asian & K-Drama", "Variety & Specials",
-    "Mindset, Music & Hobby", "News & Live", "Commercial / Promo", "Abema Channels",
+    "Mindset Music & Hobby", "News & Live", "Commercial / Promo", "Abema Channels",
 ]
 
 CHANNEL_GROUP_RULES = [
