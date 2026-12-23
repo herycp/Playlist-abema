@@ -85,8 +85,8 @@ CURATED_CHANNEL_TITLES = {
 # ===========================================================================
 # VOD MPD throttling
 # ===========================================================================
-VOD_MAX_ATTEMPTS = 1250
-VOD_END_GRACE_SEC = 1800
+VOD_END_GRACE_SEC = 1800   # 30 menit grace setelah end_at
+# Tidak ada VOD_MAX_ATTEMPTS — penghentian hanya berbasis waktu/jadwal
 
 # ===========================================================================
 # VOD MPD ranking
@@ -131,3 +131,9 @@ VOD_BUDGET_TIER_HUGE      = 50
 
 VOD_PER_CHANNEL_CAP       = 4
 VOD_URGENT_WINDOW_SEC     = 1800
+
+# ===========================================================================
+# Archive
+# ===========================================================================
+ARCHIVE_DIR = "archive"
+ARCHIVE_GRACE_SEC = VOD_END_GRACE_SEC

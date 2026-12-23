@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""MPD parsing, lisensi, dekripsi, dan resolusi konflik key."""
+"""MPD parsing, lisensi, dekripsi, konflik, rate limit, skip flag."""
 
 import random
 import sys
+import threading
 import time
 import xml.etree.ElementTree as ET
 from typing import Any, Dict, List, Optional, Set, Tuple
@@ -20,7 +21,7 @@ except ImportError as e:
 
 
 # ---------------------------------------------------------------------------
-# Skip MPD flag (untuk mode tanpa VPN)
+# Skip MPD flag
 # ---------------------------------------------------------------------------
 
 _SKIP_MPD = False
@@ -33,6 +34,25 @@ def set_skip_mpd(skip: bool) -> None:
 
 def is_skip_mpd() -> bool:
     return _SKIP_MPD
+
+
+# ---------------------------------------------------------------------------
+# Global rate limit (anti-thundering herd pada 429)
+# ---------------------------------------------------------------------------
+
+_RL_LOCK = threading.Lock()
+_RL_UNTIL = 0.0
+
+
+def _rl_is_active() -> bool:
+    with _RL_LOCK:
+        return time.time() < _RL_UNTIL
+
+
+def _rl_activate(seconds: float = 10.0) -> None:
+    global _RL_UNTIL
+    with _RL_LOCK:
+        _RL_UNTIL = max(_RL_UNTIL, time.time() + seconds)
 
 
 # ---------------------------------------------------------------------------
@@ -101,13 +121,13 @@ def resolve_conflicting_pairs(
         if len(ks) > 1:
             conflicted_kids.add(kid)
             conflicted_ks.update(ks)
-            dbg(f"konflik{tag}: kid='{kid}' punya >1 k")
+            dbg(f"konflik{tag}: kid='{kid}' punya >1 k ({len(ks)})")
 
     for k_val, kids in k_to_kids.items():
         if len(kids) > 1:
             conflicted_ks.add(k_val)
             conflicted_kids.update(kids)
-            dbg(f"konflik{tag}: k='{k_val}' dipakai >1 kid")
+            dbg(f"konflik{tag}: k='{k_val}' dipakai >1 kid ({sorted(kids)})")
 
     changed = True
     while changed:
@@ -163,6 +183,12 @@ def fetch_license_bulk_or_single(
     if not kids:
         return []
     tag = f" [{label}]" if label else ""
+
+    # Rate limit global: hanya cek pada attempt pertama (retry internal tetap jalan)
+    if attempt == 1 and _rl_is_active():
+        dbg(f"lisensi{tag}: global rate limit aktif, skip {len(kids)} KID")
+        return []
+
     dbg(f"lisensi{tag} cid={cid} kids={len(kids)} retry_left={conflict_retry_left} attempt={attempt}")
 
     try:
@@ -177,6 +203,23 @@ def fetch_license_bulk_or_single(
         warn(f"lisensi{tag} request error: {e}")
         return []
 
+    # 401/403: coba refresh token sekali
+    if r.status_code in (401, 403):
+        warn(f"lisensi{tag} {r.status_code} auth error cid={cid}, coba refresh token")
+        try:
+            new_tok_resp = session.get(P3_TOKEN_URL, params=KEY_PARAMS, timeout=15)
+            new_tok_resp.raise_for_status()
+            data_tok = new_tok_resp.json() or {}
+            new_token = data_tok.get("token") or data_tok.get("mediaToken")
+            if new_token and new_token != token:
+                dbg(f"lisensi{tag}: token refreshed, retry")
+                return fetch_license_bulk_or_single(
+                    session, new_token, cid, kids, member_id, label, conflict_retry_left, attempt
+                )
+        except Exception as e:
+            warn(f"lisensi{tag} refresh token gagal: {e}")
+        return []
+
     if r.status_code == 400 and len(kids) > 1:
         mid = len(kids) // 2
         dbg(f"lisensi{tag} 400 -> pecah {len(kids)} menjadi [{mid}] + [{len(kids) - mid}]")
@@ -189,11 +232,9 @@ def fetch_license_bulk_or_single(
     if r.status_code == 400:
         dbg(f"lisensi{tag} 400 individual kid={kids[0]} body={r.text[:200]}")
         return []
-    if r.status_code in (401, 403):
-        warn(f"lisensi{tag} {r.status_code} auth error cid={cid}")
-        return []
 
     if r.status_code == 429:
+        _rl_activate(10.0)
         if attempt <= 3:
             delay = min(15.0, (1.5 * (2 ** (attempt - 1)))) + random.uniform(0.1, 0.7)
             warn(f"lisensi{tag} 429 rate-limited, backoff {delay:.2f}s (attempt {attempt})")
@@ -201,9 +242,8 @@ def fetch_license_bulk_or_single(
             return fetch_license_bulk_or_single(
                 session, token, cid, kids, member_id, label, conflict_retry_left, attempt + 1
             )
-        else:
-            warn(f"lisensi{tag} 429 rate-limited, menyerah setelah {attempt} percobaan.")
-            return []
+        warn(f"lisensi{tag} 429 rate-limited, menyerah setelah {attempt} percobaan.")
+        return []
 
     try:
         r.raise_for_status()
@@ -227,6 +267,8 @@ def fetch_license_bulk_or_single(
         k_v = str(it["k"]).strip()
         kty_v = str(it.get("kty") or "oct")
         norm_kid = b64url_norm(kid_v)
+        if not norm_kid:
+            continue
 
         if k_v.count(".") >= 2:
             parts = k_v.split(".")
@@ -237,11 +279,13 @@ def fetch_license_bulk_or_single(
                 dbg(f"decrypt error kid={norm_kid}: {e}")
                 continue
             dec_list = dec.get("keys") if isinstance(dec, dict) and isinstance(dec.get("keys"), list) else []
+            # Strict matching: harus ada kid yang cocok. Tidak ada fallback ke dec_list[0].
             matched = next(
                 (c for c in dec_list if isinstance(c, dict) and b64url_norm(str(c.get("kid", ""))) == norm_kid),
-                dec_list[0] if len(dec_list) == 1 and isinstance(dec_list[0], dict) else None,
+                None,
             )
             if not matched:
+                dbg(f"decrypt mismatch kid={norm_kid}: tidak ada match di dec_list ({len(dec_list)} item)")
                 continue
             norm_k = b64url_norm(str(matched.get("k", "")))
             norm_kty = str(matched.get("kty", kty_v))

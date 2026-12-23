@@ -70,22 +70,22 @@ class AbemaClient:
         self.token: Optional[str] = None
 
     def get_token(self, force: bool = False) -> str:
+        # Perbaikan race condition: hold lock selama HTTP POST
         with self.lock:
             if self.token and not force:
                 return self.token
-        dev_id = str(uuid.uuid4())
-        dbg(f"login api.abema.io (device_id={dev_id})")
-        r = self.session.post(
-            f"{ABEMA_IO_BASE}/v1/users",
-            json={"deviceId": dev_id, "applicationKeySecret": gen_aks(dev_id)},
-            headers={"Content-Type": "application/json"},
-            timeout=15,
-        )
-        r.raise_for_status()
-        tok = r.json()["token"]
-        with self.lock:
+            dev_id = str(uuid.uuid4())
+            dbg(f"login api.abema.io (device_id={dev_id})")
+            r = self.session.post(
+                f"{ABEMA_IO_BASE}/v1/users",
+                json={"deviceId": dev_id, "applicationKeySecret": gen_aks(dev_id)},
+                headers={"Content-Type": "application/json"},
+                timeout=15,
+            )
+            r.raise_for_status()
+            tok = r.json()["token"]
             self.token = tok
-        return tok
+            return tok
 
     def get_io(self, path: str, params: Optional[dict] = None) -> dict:
         tok = self.get_token()

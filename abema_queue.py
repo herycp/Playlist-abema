@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Antrean sisa belum dapat key + laporan (multi-slot per program)."""
+"""Antrean sisa belum dapat key + laporan (multi-slot)."""
 
 import datetime
 import os
@@ -16,7 +16,6 @@ from abema_config import (
     VOD_BUDGET_TIER_MED,
     VOD_BUDGET_TIER_SMALL,
     VOD_END_GRACE_SEC,
-    VOD_MAX_ATTEMPTS,
     VOD_RANK_CH_HIGH,
     VOD_RANK_CH_LOW,
     VOD_RANK_CH_MED,
@@ -48,13 +47,7 @@ from abema_config import (
     VOD_URGENT_WINDOW_SEC,
 )
 from abema_utils import (
-    dbg,
-    fmt_jst,
-    load_json,
-    normalize_kids_list,
-    now_ts,
-    save_json,
-    union_kids,
+    dbg, fmt_jst, load_json, normalize_kids_list, now_ts, save_json, union_kids,
 )
 
 
@@ -110,7 +103,6 @@ def _merge_slot_refs(
     new_refs: List[Dict[str, Any]],
     now: int,
 ) -> List[Dict[str, Any]]:
-    """Merge slot refs, dedup by slot_id (atau start_at+end_at), prune >24h setelah grace."""
     result: List[Dict[str, Any]] = []
     seen: set = set()
 
@@ -149,10 +141,19 @@ def _merge_slot_refs(
 # ---------------------------------------------------------------------------
 
 def _parse_program_order(program_id: str) -> int:
-    m = re.search(r"(\d+)$", program_id or "")
+    """Ekstrak urutan program. Prioritas pola `_pN` di akhir ID."""
+    pid = str(program_id or "")
+    m = re.search(r"_p(\d+)$", pid)
     if m:
         try:
             return int(m.group(1))
+        except ValueError:
+            pass
+    # Fallback: angka di ujung
+    m2 = re.search(r"(\d+)$", pid)
+    if m2:
+        try:
+            return int(m2.group(1))
         except ValueError:
             pass
     return 999999
@@ -173,7 +174,8 @@ def _estimate_prog_window_in_slot(
         return int(slot_start), int(slot_end)
     prog_dur = slot_dur / slot_total
     order = _parse_program_order(str(item.get("program_id") or ""))
-    if order <= 0 or order == 999999:
+    # PERBAIKAN: clamp order ke slot_total (order > slot_total berarti data tidak konsisten)
+    if order <= 0 or order == 999999 or order > slot_total:
         order = 1
     est_air = int(slot_start) + int((order - 1) * prog_dur)
     est_end = est_air + int(prog_dur)
@@ -195,21 +197,21 @@ def _is_program_gated_by_order(
         return False
     avg_dur = slot_dur / slot_total
     order = _parse_program_order(str(item.get("program_id") or ""))
-    if order <= 1 or order == 999999:
+    # PERBAIKAN: order > slot_total → jangan gate (program sendirian di slot)
+    if order <= 1 or order == 999999 or order > slot_total:
         return False
     threshold = int((order - 1) * avg_dur * 0.8)
     return elapsed < threshold
 
 
 # ---------------------------------------------------------------------------
-# VOD throttle (slot-based tiered)
+# VOD throttle (slot-based, tanpa max attempts)
 # ---------------------------------------------------------------------------
 
 def compute_vod_next_try_at(
-    now: int, slots: List[Dict[str, Any]], attempts: int
+    now: int, slots: List[Dict[str, Any]], attempts: int = 0
 ) -> Tuple[Optional[int], bool]:
-    if attempts >= VOD_MAX_ATTEMPTS:
-        return None, True
+    """Throttle berbasis slot. Tanpa batas percobaan (attempts diabaikan)."""
     latest_end = _latest_slot_end(slots)
     if latest_end and now > latest_end + VOD_END_GRACE_SEC:
         return None, True
@@ -468,7 +470,8 @@ def _is_time_abandoned(slots: List[Dict[str, Any]], now: int) -> bool:
 
 
 def _classify_program_status(
-    item: Dict[str, Any], now: int, slots: Optional[List[Dict[str, Any]]] = None
+    item: Dict[str, Any], now: int, slots: Optional[List[Dict[str, Any]]] = None,
+    slot_total: int = 0,
 ) -> Tuple[str, str]:
     if slots is None:
         slots = _get_slot_refs(item)
@@ -478,9 +481,7 @@ def _classify_program_status(
     time_ab = _is_time_abandoned(slots, now)
     if time_ab:
         return ("⛔", "Grace passed")
-    if item.get("mpd_abandoned") and int(item.get("mpd_attempts") or 0) >= VOD_MAX_ATTEMPTS:
-        return ("⛔", "Max attempts")
-    if is_vod_program_urgent(item, now):
+    if is_vod_program_urgent(item, now, slot_total):
         return ("🔥", "Urgent")
     nxt = item.get("next_mpd_try_at")
     if nxt is not None and int(nxt) > now:
@@ -512,19 +513,27 @@ def curate_queue(source_batches: List[List[Dict[str, Any]]]) -> Dict[str, Dict[s
             kids = union_kids(t.get("kids") or [], prev.get("kids") or [])
             reason = str(t.get("reason") or prev.get("reason") or "belum dapat key").strip()
 
-            t_slot = {
-                "slot_id": str(t.get("slot_id") or "").strip(),
-                "slot_title": str(t.get("slot_title") or "").strip(),
-                "start_at": int(t["start_at"]) if t.get("start_at") else None,
-                "end_at": int(t["end_at"]) if t.get("end_at") else None,
-            }
+            # PERBAIKAN: baca slot refs dari `_get_slot_refs(t)` — mendukung format baru & lama
+            t_slot_refs = _get_slot_refs(t)
+            if not t_slot_refs:
+                # Fallback jika tidak ada slot info sama sekali
+                t_slot_refs = [{
+                    "slot_id": str(t.get("slot_id") or "").strip(),
+                    "slot_title": str(t.get("slot_title") or "").strip(),
+                    "start_at": int(t["start_at"]) if t.get("start_at") else None,
+                    "end_at": int(t["end_at"]) if t.get("end_at") else None,
+                }]
 
             prev_slots = _get_slot_refs(prev)
             prev_slot_ids = {str(s.get("slot_id") or "") for s in prev_slots if s.get("slot_id")}
-            new_sid = str(t_slot.get("slot_id") or "")
-            new_slot_added = bool(new_sid and new_sid not in prev_slot_ids)
+            new_slot_added = False
+            for sr in t_slot_refs:
+                sid = str(sr.get("slot_id") or "")
+                if sid and sid not in prev_slot_ids:
+                    new_slot_added = True
+                    break
 
-            slots = _merge_slot_refs(prev_slots, [t_slot], now)
+            slots = _merge_slot_refs(prev_slots, t_slot_refs, now)
 
             prev_attempts = prev.get("mpd_attempts")
             new_attempts = t.get("mpd_attempts")
@@ -543,23 +552,25 @@ def curate_queue(source_batches: List[List[Dict[str, Any]]]) -> Dict[str, Dict[s
             last_checked = new_last if new_last is not None else prev_last
 
             last_err = t.get("mpd_last_err") or prev.get("mpd_last_err")
+            del_status = str(t.get("delete_status") or prev.get("delete_status") or "").strip()
 
-            # Rerun / new slot added: reset throttle & abandoned state so program can be tried again
+            # PERBAIKAN: rerun / new slot → reset throttle & abandoned & del_status
             if new_slot_added and not kids:
                 attempts = 0
                 abandoned = False
                 next_try = None
                 last_checked = None
                 last_err = None
+                del_status = ""
 
-            # Re-validate against merged slots
+            # Re-validasi terhadap merged slots
             if not kids:
                 time_ab = _is_time_abandoned(slots, now)
                 if time_ab:
                     abandoned = True
                     next_try = None
-                elif abandoned and attempts < VOD_MAX_ATTEMPTS:
-                    # Stale abandoned flag (e.g. old slot expired, new future slot exists)
+                elif abandoned:
+                    # stale abandoned flag
                     abandoned = False
                     next_try = None
 
@@ -568,8 +579,6 @@ def curate_queue(source_batches: List[List[Dict[str, Any]]]) -> Dict[str, Dict[s
                     next_try = nt
                     if nt is None:
                         abandoned = True
-
-            del_status = str(t.get("delete_status") or prev.get("delete_status") or "").strip()
 
             item: Dict[str, Any] = {
                 "channel_id": cid,
@@ -603,7 +612,6 @@ def curate_queue(source_batches: List[List[Dict[str, Any]]]) -> Dict[str, Dict[s
 
 
 def load_queue_state(path: str) -> Dict[str, Dict[str, Any]]:
-    """Load cepat + migrasi format lama + validasi ulang flag abandoned."""
     data = load_json(path, {})
     now = now_ts()
 
@@ -635,17 +643,15 @@ def load_queue_state(path: str) -> Dict[str, Dict[str, Any]]:
             if "next_mpd_try_at" not in v:
                 v["next_mpd_try_at"] = None
 
-            # Validasi ulang: jika flag abandoned tapi slot masih aktif/future, reset
             kids = normalize_kids_list(v.get("kids"))
             slots = v.get("slots") or []
             if not kids:
                 time_ab = _is_time_abandoned(slots, now)
-                attempts = int(v.get("mpd_attempts") or 0)
                 if time_ab:
                     v["mpd_abandoned"] = True
                     v["next_mpd_try_at"] = None
                 else:
-                    if v.get("mpd_abandoned") and attempts < VOD_MAX_ATTEMPTS:
+                    if v.get("mpd_abandoned"):
                         v["mpd_abandoned"] = False
                         v["next_mpd_try_at"] = None
                     if v.get("next_mpd_try_at") is None and not v["mpd_abandoned"] and slots:
@@ -753,9 +759,7 @@ def write_pending_report(md_path: str, queue_map: Dict[str, Dict[str, Any]], dat
             continue
 
         slots = _get_slot_refs(item)
-        time_ab = _is_time_abandoned(slots, now)
-        attempts = int(item.get("mpd_attempts") or 0)
-        if time_ab or (item.get("mpd_abandoned") and attempts >= VOD_MAX_ATTEMPTS):
+        if _is_time_abandoned(slots, now):
             abandoned_count += 1
             continue
 
@@ -776,9 +780,7 @@ def write_pending_report(md_path: str, queue_map: Dict[str, Dict[str, Any]], dat
         if kids:
             continue
         slots = _get_slot_refs(item)
-        time_ab = _is_time_abandoned(slots, now)
-        attempts = int(item.get("mpd_attempts") or 0)
-        if time_ab or (item.get("mpd_abandoned") and attempts >= VOD_MAX_ATTEMPTS):
+        if _is_time_abandoned(slots, now):
             continue
         nxt = item.get("next_mpd_try_at")
         if nxt is not None and int(nxt) > now:
@@ -801,6 +803,8 @@ def write_pending_report(md_path: str, queue_map: Dict[str, Dict[str, Any]], dat
         cid = str(item.get("channel_id") or "-").strip()
         grouped.setdefault(cid, []).append((qkey, item))
 
+    grace_min = int(VOD_END_GRACE_SEC // 60)
+
     lines: List[str] = [
         "# Laporan Sisa Antrean (Pending Report)",
         "",
@@ -815,7 +819,7 @@ def write_pending_report(md_path: str, queue_map: Dict[str, Dict[str, Any]], dat
         "| Kategori | Jumlah | Keterangan |",
         "|---|---:|---|",
         f"| ✅ Punya KID | {has_kids_count} | Selesai |",
-        f"| ⛔ Abandoned | {abandoned_count} | Grace lewat / max attempts |",
+        f"| ⛔ Abandoned | {abandoned_count} | Grace lewat |",
         f"| 🔥 Urgent (eligible) | {urgent_count} | Est. on-air / ≤30m |",
         f"| ⚡ Ready (eligible) | {ready_count} | Siap dicek MPD |",
         f"| ⏳ Throttled | {throttled_count} | Menunggu next_try |",
@@ -825,9 +829,8 @@ def write_pending_report(md_path: str, queue_map: Dict[str, Dict[str, Any]], dat
         f"- **Budget adaptive:** {budget}",
         f"- **Estimasi diproses run berikutnya:** {estimated_processed}",
         "",
-        "> **Catatan:** Satu program bisa memiliki beberapa *slot* (rerun). "
-        "Urgency berdasarkan estimasi window program di slot aktif. "
-        "Abandon berdasarkan latest slot end + 1 jam grace, atau cap attempts. "
+        f"> **Catatan:** Grace period = **{grace_min} menit** setelah `end_at` slot terakhir. "
+        "Urgency berdasarkan estimasi window program di slot aktif (order × avg durasi). "
         "KID solved berlaku untuk semua slot. "
         "Tanggal ditampilkan (`MM/DD`) jika slot bukan hari ini (JST).",
         "",
@@ -859,17 +862,18 @@ def write_pending_report(md_path: str, queue_map: Dict[str, Dict[str, Any]], dat
                 attempts_p = int(prog.get("mpd_attempts") or 0)
                 slots = _get_slot_refs(prog)
                 slots_str = _format_slot_refs(slots, now)
-                icon, label = _classify_program_status(prog, now, slots)
 
-                is_ab = (_is_time_abandoned(slots, now) or
-                         (prog.get("mpd_abandoned") and attempts_p >= VOD_MAX_ATTEMPTS))
+                active = _active_slot(slots, now)
+                sid_a = (active.get("slot_id") or "") if active else ""
+                slot_total = slot_counts.get((cid, sid_a), 0)
+
+                icon, label = _classify_program_status(prog, now, slots, slot_total)
+
+                is_ab = _is_time_abandoned(slots, now)
 
                 if kids_cnt > 0 or is_ab:
                     score_str = "—"
                 else:
-                    active = _active_slot(slots, now)
-                    sid_a = (active.get("slot_id") or "") if active else ""
-                    slot_total = slot_counts.get((cid, sid_a), 0)
                     sc = score_vod_slot(prog, eligible_by_channel.get(cid, 0), global_pending, now, slot_total)
                     score_str = f"{sc:.1f}"
 

@@ -9,7 +9,7 @@ import re
 import sys
 import threading
 import time
-from typing import Any, Dict, List, Optional, Set, Tuple
+from typing import Any, Dict, List, Optional, Set
 
 from abema_config import JST, MAX_KEYS_PER_CHANNEL
 
@@ -74,16 +74,25 @@ def target_date_str(schedule_date: Optional[str], next_day: bool) -> str:
 
 
 def b64url_norm(val: str) -> str:
+    """Normalisasi KID/key base64url. Return '' jika tidak valid."""
     s = str(val or "").strip()
+    if not s:
+        return ""
     hx = s.replace("-", "")
     if re.fullmatch(r"[0-9a-fA-F]{32}", hx):
-        return base64.urlsafe_b64encode(bytes.fromhex(hx)).decode("ascii").rstrip("=")
+        try:
+            return base64.urlsafe_b64encode(bytes.fromhex(hx)).decode("ascii").rstrip("=")
+        except Exception:
+            return ""
     padded = s.replace("-", "+").replace("_", "/")
     padded += "=" * ((4 - len(padded) % 4) % 4)
     try:
-        return base64.urlsafe_b64encode(base64.b64decode(padded)).decode("ascii").rstrip("=")
+        raw = base64.b64decode(padded, validate=True)
+        if not raw:
+            return ""
+        return base64.urlsafe_b64encode(raw).decode("ascii").rstrip("=")
     except Exception:
-        return s.rstrip("=")
+        return ""
 
 
 def normalize_kids_list(raw_kids: Any) -> List[str]:
@@ -113,11 +122,15 @@ def union_kids(*lists: List[str]) -> List[str]:
 
 
 def clean_key(obj: Any) -> Optional[Dict[str, str]]:
+    """Validasi key. KID dan k harus decode ke 16 bytes (22 char base64url tanpa padding)."""
     if not isinstance(obj, dict):
         return None
     kid = b64url_norm(obj.get("kid", ""))
     k = b64url_norm(obj.get("k", ""))
+    # 16-byte key = 22 char base64url (tanpa padding), atau 24 dengan padding
     if not kid or not k:
+        return None
+    if len(kid) < 16 or len(k) < 16:
         return None
     return {"kid": kid, "k": k, "kty": str(obj.get("kty") or "oct")}
 
