@@ -1,7 +1,7 @@
 {
   "__meta__": {
     "date": "20261223",
-    "updated_at": "2026-12-23T09:11:22.212616+00:00",
+    "updated_at": "2026-12-23T09:21:12.502125+00:00",
     "max_keys_per_channel": 60
   },
   "channels": {
@@ -4385,9 +4385,24 @@
         "kid": "GV9yAFSATx2p6d-3AGruqg",
         "k": "H8QckiYDQYqlC2m_hpPuFw",
         "kty": "oct"
+      },
+      {
+        "kid": "kKOLDho4TwyPOc9RVfDwKg",
+        "k": "dtEJB9pDR-69paPcmdkECQ",
+        "kty": "oct"
+      },
+      {
+        "kid": "FHQqgYQyQHe0D7g1wFmBLg",
+        "k": "xPUU4drbR-SKh5EWJzFSOg",
+        "kty": "oct"
       }
     ],
     "asia-love-comedy": [
+      {
+        "kid": "kyXY9ZENS4ukT4i-gTyARg",
+        "k": "GkDUEGr9Q2Wkr7aq0nH2fA",
+        "kty": "oct"
+      },
       {
         "kid": "FchvEJ4jR9iJ6NRIiFv4IQ",
         "k": "ja3D6bCqT7Cp_3xvSp09yQ",
@@ -4681,11 +4696,6 @@
       {
         "kid": "_4W_reduQ_2-i11WsnHMTQ",
         "k": "k13Tlm-2T_eRuHfHQBLJKw",
-        "kty": "oct"
-      },
-      {
-        "kid": "ZeTKEKSwTkiQGKop65_lAQ",
-        "k": "v77XtnKXRBKpKGUSVr6vAQ",
         "kty": "oct"
       }
     ],
@@ -5577,6 +5587,11 @@
     ],
     "chinese-drama": [
       {
+        "kid": "z8gpW71FTIKByBmxHiHNTw",
+        "k": "IlZDAqHLR-C2UAdnkQGkwg",
+        "kty": "oct"
+      },
+      {
         "kid": "n8wkcTEdSBeFsG8-3tDc7w",
         "k": "SPhesxEJQsaIenBEtp6dag",
         "kty": "oct"
@@ -5869,11 +5884,6 @@
       {
         "kid": "iJ3VDr4KTWKSaiJT_JvqVQ",
         "k": "H5wY1wj5SMSa2yiDUXTDOQ",
-        "kty": "oct"
-      },
-      {
-        "kid": "xnM44a4ZRou9GLER2BqUgQ",
-        "k": "DLY498lnT2KWlUXeUwpq5w",
         "kty": "oct"
       }
     ],
@@ -10528,6 +10538,11 @@
     ],
     "njpw": [
       {
+        "kid": "VmLu5NBiSwWKZoD4BjUiyA",
+        "k": "xJhRRH5RSKikfqs4kGppEA",
+        "kty": "oct"
+      },
+      {
         "kid": "o9NsHZL1R7avxKRyy7LNHQ",
         "k": "ullgLCq8RVymSWz6EZF9ug",
         "kty": "oct"
@@ -10820,11 +10835,6 @@
       {
         "kid": "npiiNZwESTSKF-M2KP1WFQ",
         "k": "4aCTtGboSLugyStBfwB2Ug",
-        "kty": "oct"
-      },
-      {
-        "kid": "3ARRGNXxSIuwo58E0EhUtw",
-        "k": "Gozsx6psSmeCai1UZjZFLg",
         "kty": "oct"
       }
     ],
@@ -15871,6 +15881,48 @@
       "last_slot_end": 1798024200,
       "first_seen": 1798017060,
       "last_seen": 1798017060
+    },
+    "asia-drama-2:504-62_s1_p8": {
+      "channel_id": "asia-drama-2",
+      "program_id": "504-62_s1_p8",
+      "kids": [
+        {
+          "kid": "BSwL3hTITsqSVsX_I_it_w",
+          "k": "CuOnHAHlSFu5-Smpd1tRxg",
+          "kty": "oct"
+        }
+      ],
+      "last_slot_end": 1798023600,
+      "first_seen": 1798017648,
+      "last_seen": 1798017648
+    },
+    "asia-historical:193-22_s0_p8": {
+      "channel_id": "asia-historical",
+      "program_id": "193-22_s0_p8",
+      "kids": [
+        {
+          "kid": "kKOLDho4TwyPOc9RVfDwKg",
+          "k": "dtEJB9pDR-69paPcmdkECQ",
+          "kty": "oct"
+        }
+      ],
+      "last_slot_end": 1798027800,
+      "first_seen": 1798017648,
+      "last_seen": 1798017648
+    },
+    "asia-historical:193-22_s0_p9": {
+      "channel_id": "asia-historical",
+      "program_id": "193-22_s0_p9",
+      "kids": [
+        {
+          "kid": "FHQqgYQyQHe0D7g1wFmBLg",
+          "k": "xPUU4drbR-SKh5EWJzFSOg",
+          "kty": "oct"
+        }
+      ],
+      "last_slot_end": 1798027800,
+      "first_seen": 1798017648,
+      "last_seen": 1798017648
     }
   }
 }
