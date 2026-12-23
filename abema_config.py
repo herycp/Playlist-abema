@@ -15,7 +15,7 @@ AKS_SECRET = _env_aks.encode("utf-8") if _env_aks else _DEFAULT_AKS_SECRET
 
 ABEMA_IO_BASE = "https://api.abema.io"
 CHANNELS_URL = "https://api.p-c3-e.abema-tv.com/v1/channels"
-EPG_URL = "https://raw.githubusercontent.com/dbghelp/Abema-TV-EPG/refs/heads/main/abema.xml"
+EPG_URL = "https://raw.githubusercontent.com/herycp/epg-Abema/main/dist/epg/abema-en.xml"
 P3_TOKEN_URL = "https://api.p-c3-e.abema-tv.com/v1/media/token"
 P3_LICENSE_URL = "https://license.p-c3-e.abema-tv.com/abematv-dash"
 VOD_MPD_FMT = "https://vod-abematv.akamaized.net/program/{program_id}/manifest.mpd"
