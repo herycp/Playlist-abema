@@ -1,7 +1,7 @@
 {
   "__meta__": {
     "date": "20261223",
-    "updated_at": "2026-12-23T08:31:41.029120+00:00",
+    "updated_at": "2026-12-23T08:41:43.376125+00:00",
     "max_keys_per_channel": 60
   },
   "channels": {
@@ -2944,6 +2944,11 @@
     ],
     "anime-special-2": [
       {
+        "kid": "0HqFVtZpT4Ow1BahFjlY1g",
+        "k": "tG-3bvFYRxSi44BhZdFGkQ",
+        "kty": "oct"
+      },
+      {
         "kid": "dkUfhJEiSJGk4Yix2gk8JA",
         "k": "O4Sf2QF4T5eDr856x6f1Jg",
         "kty": "oct"
@@ -3236,11 +3241,6 @@
       {
         "kid": "aFFtMLvyQIWfD7K-L9QFeA",
         "k": "eUceU41aQ1CvEC0bBGDxvw",
-        "kty": "oct"
-      },
-      {
-        "kid": "9HYxq2qwTQ66hWYG2iJpdg",
-        "k": "jCdSX6s8QWabUliILwg6qg",
         "kty": "oct"
       }
     ],
@@ -10025,6 +10025,11 @@
     ],
     "lovecomedy-anime": [
       {
+        "kid": "lr0gx63bR8-J4JdWnR1Raw",
+        "k": "MYmDdW8_T6CTRkIBMF8WqQ",
+        "kty": "oct"
+      },
+      {
         "kid": "NP2kGknBT8G_lKJQatViBg",
         "k": "3G1Z3bl9SgyeIURd7EGoCg",
         "kty": "oct"
@@ -10318,11 +10323,6 @@
         "kid": "5h_rSuYjRrKiWugsVsdoMQ",
         "k": "47O_cSo1QyupM7szal2jVw",
         "kty": "oct"
-      },
-      {
-        "kid": "qyZGg6dYQ1Kw7W2f9TYEew",
-        "k": "jk6vTBaiTHmfikCk2Z95nw",
-        "kty": "oct"
       }
     ],
     "mahjong": [
@@ -10512,6 +10512,11 @@
       }
     ],
     "njpw": [
+      {
+        "kid": "2JYqhssPT86yoNsUmD8N2g",
+        "k": "J-cf_dTuR3SzKoiJbdcuog",
+        "kty": "oct"
+      },
       {
         "kid": "onYh5wBeSp2hWaoZcGKSZw",
         "k": "iJnXwwCwSEydJEdSfemn4g",
@@ -10805,11 +10810,6 @@
       {
         "kid": "BpZu6fm9Rwig1XuI6sJy1A",
         "k": "x36rxIZVQ-CAwhV1q839Pg",
-        "kty": "oct"
-      },
-      {
-        "kid": "MQn6LWnMQI2NSh4ZCS9wpA",
-        "k": "HWu_75oQSye3uSU95-zRIw",
         "kty": "oct"
       }
     ],
@@ -11590,6 +11590,11 @@
       }
     ],
     "rizin": [
+      {
+        "kid": "T1JzKobGTNWKGEeQDCq3ng",
+        "k": "9xpvN3uHRJ26MnkZfDGjsg",
+        "kty": "oct"
+      },
       {
         "kid": "7okGeqW0RQSIyUJhuwZ-AA",
         "k": "jBSJrQRXT7GJXYvwMx-7dg",
@@ -15643,6 +15648,48 @@
       "last_slot_end": 1798020900,
       "first_seen": 1798014683,
       "last_seen": 1798014683
+    },
+    "asia-drama:472-225_s1_p24": {
+      "channel_id": "asia-drama",
+      "program_id": "472-225_s1_p24",
+      "kids": [
+        {
+          "kid": "2BNDoNwZS4iO_JabcYpm-g",
+          "k": "zQYoQFbOTsCTjmVtVnj3Bw",
+          "kty": "oct"
+        }
+      ],
+      "last_slot_end": 1798022400,
+      "first_seen": 1798015283,
+      "last_seen": 1798015283
+    },
+    "asia-drama:472-225_s1_p25": {
+      "channel_id": "asia-drama",
+      "program_id": "472-225_s1_p25",
+      "kids": [
+        {
+          "kid": "TkA5qNCfQHee2nfeJT7qGw",
+          "k": "PsbnXe9ET8OHWu8cnkjceA",
+          "kty": "oct"
+        }
+      ],
+      "last_slot_end": 1798022400,
+      "first_seen": 1798015283,
+      "last_seen": 1798015283
+    },
+    "asia-drama:472-225_s1_p26": {
+      "channel_id": "asia-drama",
+      "program_id": "472-225_s1_p26",
+      "kids": [
+        {
+          "kid": "NC1hYqIDSyW7TypdQ2WPoQ",
+          "k": "fo4myXqsRQ6OEjxg5r8IIQ",
+          "kty": "oct"
+        }
+      ],
+      "last_slot_end": 1798022400,
+      "first_seen": 1798015283,
+      "last_seen": 1798015283
     }
   }
 }
