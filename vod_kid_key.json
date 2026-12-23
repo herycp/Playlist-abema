@@ -1,7 +1,7 @@
 {
   "__meta__": {
     "date": "20261223",
-    "updated_at": "2026-12-23T03:28:26.422702+00:00",
+    "updated_at": "2026-12-23T03:31:53.416380+00:00",
     "max_keys_per_channel": 60
   },
   "channels": {
@@ -7823,6 +7823,11 @@
         "kid": "2fxiNTh0TEmmxSZtGIwt-Q",
         "k": "ralooqxKRs-621skmRMh0g",
         "kty": "oct"
+      },
+      {
+        "kid": "Ny3ZuZw5QgyKd2gbjwNrRg",
+        "k": "DRgfpG7gTKWUz99YXosZ3g",
+        "kty": "oct"
       }
     ],
     "fishing": [
@@ -10390,6 +10395,11 @@
         "kid": "jHQ3Mh9YTv-6GiVrJV8xrQ",
         "k": "oaU9zp2DQpuKVhVuhj-KdA",
         "kty": "oct"
+      },
+      {
+        "kid": "pdkg17NWRDKb6vuMo1sOOw",
+        "k": "Ts4v7sISQZur3_7FbRSw_Q",
+        "kty": "oct"
       }
     ],
     "mahjong-2": [
@@ -10407,6 +10417,11 @@
       }
     ],
     "njpw": [
+      {
+        "kid": "TPzAMVn1Q6WZCm2NqoUmwg",
+        "k": "ZeuaUefYRJeQCq9GVBxxgQ",
+        "kty": "oct"
+      },
       {
         "kid": "LSycVfqlSoa4UdwRPAmGgw",
         "k": "KjNhYLPfT1ORF7ihA_0_aw",
@@ -10700,11 +10715,6 @@
       {
         "kid": "2iC-KTKcQB-WuFwRgYcOpg",
         "k": "S-ZdcNhLQzOGO7F9KAF4OA",
-        "kty": "oct"
-      },
-      {
-        "kid": "BFtT10vNSb6Gjay6oB8keg",
-        "k": "anQNIS1oSGu92iUeagWXTQ",
         "kty": "oct"
       }
     ],
@@ -12672,6 +12682,34 @@
       "last_slot_end": 1798011000,
       "first_seen": 1797996044,
       "last_seen": 1797996044
+    },
+    "mahjong:68-34_s1_p42": {
+      "channel_id": "mahjong",
+      "program_id": "68-34_s1_p42",
+      "kids": [
+        {
+          "kid": "pdkg17NWRDKb6vuMo1sOOw",
+          "k": "Ts4v7sISQZur3_7FbRSw_Q",
+          "kty": "oct"
+        }
+      ],
+      "last_slot_end": 1798002000,
+      "first_seen": 1797996669,
+      "last_seen": 1797996669
+    },
+    "fighting-sports:139-124_s10_p50": {
+      "channel_id": "fighting-sports",
+      "program_id": "139-124_s10_p50",
+      "kids": [
+        {
+          "kid": "Ny3ZuZw5QgyKd2gbjwNrRg",
+          "k": "DRgfpG7gTKWUz99YXosZ3g",
+          "kty": "oct"
+        }
+      ],
+      "last_slot_end": 1797998400,
+      "first_seen": 1797996669,
+      "last_seen": 1797996669
     }
   }
 }
