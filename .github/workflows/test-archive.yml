@@ -1,7 +1,7 @@
 name: Test Archive Cleanup
 
 on: 
-  workflow_dispatch: 
+    workflow_dispatch: 
     inputs: 
            dry_run:
                descrmiption: "Simulasi saja (jangan commit & push hasil perubahan)" 
