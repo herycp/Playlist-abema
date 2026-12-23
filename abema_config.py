@@ -53,7 +53,7 @@ CHANNEL_GROUP_RULES = [
     ("Sports & Racing", [
         "boatrace", "motorsport", "motor-sport", "keirin-auto", "keirin",
         "autorace", "auto-race", "fighting-sports", "world-sports", "njpw",
-        "baseball", "soccer", "golf", "tennis", "sports", "rizin",
+        "baseball", "soccer", "golf", "tennis", "sports", "rizin","noah",
     ]),
     ("Asian & K-Drama", [
         "asia-drama", "asia-love-comedy", "asia-loveromance", "asia-historical",
@@ -84,7 +84,7 @@ CURATED_CHANNEL_TITLES = {
     "chinese-drama": "C-Drama Hub", "k-world": "K-World & K-Drama", "abema-special": "ABEMA Special",
     "special-plus": "Special Plus", "abema-news": "ABEMA News 24/7", "news-plus": "ABEMA News Plus",
     "mahjong": "M-League Mahjong", "shogi": "Shogi Championship", "hiphop": "Hip-Hop & Beats",
-    "fishing": "Angling & Fishing", "commercial": "ABEMA Promo & CM", "tenipuri": "Tenis Prince", "sponge-bob": "Spongebob Squarepants",
+    "fishing": "Angling & Fishing", "commercial": "ABEMA Promo & CM", "tenipuri": "Tenis Prince", "sponge-bob": "Spongebob Squarepants","noah":"PRO WRESTLING NOAH",
 }
 
 # ===========================================================================
