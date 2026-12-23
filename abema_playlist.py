@@ -188,7 +188,7 @@ def render_and_write_playlist(
         if not cid:
             continue
         group = get_channel_group(cid)
-       disp_name = str(item.get("name") or channel_display_name(cid)).strip()
+        disp_name = str(item.get("name") or channel_display_name(cid)).strip()
         logo_url = str(item.get("logo_url") or f"https://image.p-c2-x.abema-tv.com/image/channels/{cid}/logo.png").strip()
         mpd_url = str(item.get("mpd_url") or "").strip()
 
