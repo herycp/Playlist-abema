@@ -1,96 +1,94 @@
 name: Test Archive Cleanup
 
-on: 
-    workflow_dispatch: 
-    inputs: 
-           dry_run:
-               descrmiption: "Simulasi saja (jangan commit & push hasil perubahan)" 
-               required: false 
-               type: boolean 
-               default: true 
-            skip_mpd: 
-               description: "Gunakan --skip-mpd (uji tanpa VPN & tanpa fetch MPD)" 
-               required: false 
-               type: boolean 
-               default: true
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Simulasi saja (jangan commit & push hasil perubahan)"
+        required: false
+        type: boolean
+        default: true
+      skip_mpd:
+        description: "Gunakan --skip-mpd (uji tanpa VPN & tanpa fetch MPD)"
+        required: false
+        type: boolean
+        default: true
 
-permissions: 
-      contents: write
+permissions:
+  contents: write
 
-jobs: 
-      test-archive: 
-         runs-on: ubuntu-latest
+jobs:
+  test-archive:
+    runs-on: ubuntu-latest
 
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-steps:
-  - name: Checkout repository
-    uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
 
-  - name: Setup Python
-    uses: actions/setup-python@v5
-    with:
-      python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          pip install --upgrade pip
+          if [ -f requirements.txt ]; then
+            pip install -r requirements.txt
+          else
+            pip install requests pycryptodome
+          fi
 
-  - name: Install dependencies
-    run: |
-      pip install --upgrade pip
-      if [ -f requirements.txt ]; then
-        pip install -r requirements.txt
-      else
-        pip install requests pycryptodome
-      fi
+      - name: Snapshot sebelum archive
+        run: |
+          echo "=== Sebelum Cleanup Archive ==="
+          ls -la archive/ 2>/dev/null || echo "Folder archive/ belum ada"
+          python3 -c "
+          import json, os
+          if os.path.exists('vod_kid_key.json'):
+              d = json.load(open('vod_kid_key.json', encoding='utf-8'))
+              ch = d.get('channels', {})
+              pr = d.get('programs', {})
+              lk = d.get('live_kids', {})
+              print(f'channels={len(ch)} total_keys={sum(len(v) for v in ch.values())} programs={len(pr)} live_kids_ch={len(lk)}')
+          else:
+              print('vod_kid_key.json tidak ditemukan')
+          "
 
-  - name: Snapshot sebelum archive
-    run: |
-      echo "=== Sebelum Cleanup Archive ==="
-      ls -la archive/ 2>/dev/null || echo "Folder archive/ belum ada"
-      python3 -c "
-      import json, os
-      if os.path.exists('vod_kid_key.json'):
-          d = json.load(open('vod_kid_key.json', encoding='utf-8'))
-          ch = d.get('channels', {})
-          pr = d.get('programs', {})
-          lk = d.get('live_kids', {})
-          print(f'channels={len(ch)} total_keys={sum(len(v) for v in ch.values())} programs={len(pr)} live_kids_ch={len(lk)}')
-      else:
-          print('vod_kid_key.json tidak ditemukan')
-      "
+      - name: Jalankan cleanup archive
+        run: |
+          ARGS="--cleanup-archive --no-sync-channels"
+          if [ "${{ inputs.skip_mpd }}" = "true" ]; then
+            ARGS="$ARGS --skip-mpd"
+          fi
+          echo "Menjalankan: python3 abema_key_grabber.py $ARGS"
+          python3 abema_key_grabber.py $ARGS
 
-  - name: Jalankan cleanup archive
-    run: |
-      ARGS="--cleanup-archive --no-sync-channels"
-      if [ "${{ inputs.skip_mpd }}" = "true" ]; then
-        ARGS="$ARGS --skip-mpd"
-      fi
-      echo "Menjalankan: python3 abema_key_grabber.py $ARGS"
-      python3 abema_key_grabber.py $ARGS
+      - name: Snapshot & diff sesudah archive
+        run: |
+          echo "=== Sesudah Cleanup Archive ==="
+          ls -la archive/ 2>/dev/null || echo "Folder archive/ masih kosong"
+          python3 -c "
+          import json, os
+          if os.path.exists('vod_kid_key.json'):
+              d = json.load(open('vod_kid_key.json', encoding='utf-8'))
+              ch = d.get('channels', {})
+              pr = d.get('programs', {})
+              lk = d.get('live_kids', {})
+              print(f'channels={len(ch)} total_keys={sum(len(v) for v in ch.values())} programs={len(pr)} live_kids_ch={len(lk)}')
+          "
+          echo "=== Git Status ==="
+          git status --short
 
-  - name: Snapshot & diff sesudah archive
-    run: |
-      echo "=== Sesudah Cleanup Archive ==="
-      ls -la archive/ 2>/dev/null || echo "Folder archive/ masih kosong"
-      python3 -c "
-      import json, os
-      if os.path.exists('vod_kid_key.json'):
-          d = json.load(open('vod_kid_key.json', encoding='utf-8'))
-          ch = d.get('channels', {})
-          pr = d.get('programs', {})
-          lk = d.get('live_kids', {})
-          print(f'channels={len(ch)} total_keys={sum(len(v) for v in ch.values())} programs={len(pr)} live_kids_ch={len(lk)}')
-      "
-      echo "=== Git Status ==="
-      git status --short
-
-  - name: Commit & Push hasil (jika dry_run=false)
-    if: ${{ !inputs.dry_run }}
-    run: |
-      git config user.name "github-actions[bot]"
-      git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-      git add -A archive/ vod_kid_key.json playlist.m3u queue_state.json pending_report.md 2>/dev/null || true
-      if git diff --cached --quiet; then
-        echo "Tidak ada perubahan untuk di-commit."
-      else
-        git commit -m "chore: test cleanup archive"
-        git push
-      fi
-
+      - name: Commit & Push hasil (jika dry_run=false)
+        if: ${{ !inputs.dry_run }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Tidak ada perubahan untuk di-commit."
+          else
+            git commit -m "chore: test cleanup archive"
+            git push
+          fi
