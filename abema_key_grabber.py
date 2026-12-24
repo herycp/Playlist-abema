@@ -353,6 +353,11 @@ def main() -> None:
 
     # Step 4: Cleanup archive (VOD + live/orphan TTL + reference counting)
     do_cleanup = (args.next_day and schedule_fetched_ok) or args.cleanup_archive
+    dbg(
+        f"[archive-gate] do_cleanup={do_cleanup} "
+        f"(next_day={args.next_day}, schedule_fetched_ok={schedule_fetched_ok}, "
+        f"cleanup_archive={args.cleanup_archive})"
+    )
     if do_cleanup:
         current_queue_keys = {
             f"{str(v.get('channel_id')).strip()}:{str(v.get('program_id')).strip()}"
@@ -394,6 +399,12 @@ def main() -> None:
             )
         except Exception as e:
             err(f"cleanup_stale_programs error: {e}")
+    else:
+        print(
+            f"[cleanup] dilewati (next_day={args.next_day}, "
+            f"schedule_fetched_ok={schedule_fetched_ok}, "
+            f"cleanup_archive={args.cleanup_archive})"
+        )
 
     # Step 5: Sanitasi -> Render (sinkron channel_keys <-> playlist) -> Save JSON & queue
     sanitize_channel_keys(channel_keys)

@@ -103,6 +103,7 @@ jobs:
                   if now_dt.hour == 23:
                       if queue_date != tomorrow:
                           next_day_flag = True
+                          need_vpn = True
                           reasons.append(f"restock_23(queue={queue_date},target={tomorrow})")
                       else:
                           reasons.append("restock_already_done")
@@ -114,6 +115,7 @@ jobs:
                       if not next_day_flag:
                           reasons.append("force_refresh(today)")
                       else:
+                          need_vpn = True
                           reasons.append("force_refresh(tomorrow)")
               except Exception as e:
                   next_day_flag = False
@@ -140,7 +142,7 @@ jobs:
           echo "reason        = ${{ steps.precheck.outputs.reason }}"
 
       # =====================================================================
-      # VPN CONNECT (hanya jika perlu MPD / bootstrap)
+      # VPN CONNECT (hanya jika perlu MPD / bootstrap / restock jam 23 JST)
       # =====================================================================
       - name: Connect to a JP VPNGate server
         if: steps.precheck.outputs.need_vpn == 'true'
@@ -166,9 +168,9 @@ jobs:
 
           get_country() {
             local c
-            c=$(curl -s -m 5 https://ifconfig.co/country-iso 2>/dev/null | tr -d '[:space:]')
+            c=$(curl -s -m 10 https://ifconfig.co/country-iso 2>/dev/null | tr -d '[:space:]')
             if [ -z "$c" ] || [ ${#c} -ne 2 ]; then
-              c=$(curl -s -m 5 https://ipapi.co/country/ 2>/dev/null | tr -d '[:space:]')
+              c=$(curl -s -m 10 https://ipapi.co/country/ 2>/dev/null | tr -d '[:space:]')
             fi
             echo "$c"
           }
@@ -293,6 +295,7 @@ jobs:
             --workers 10 \
             --keys-file vod_kid_key.json \
             --queue-file queue_state.json \
+            --archive-dir archive \
             --playlist-in playlist.m3u \
             --playlist-out playlist.m3u \
             --report-file pending_report.md
@@ -310,12 +313,12 @@ jobs:
       # =====================================================================
       # COMMIT
       # =====================================================================
-      - name: Commit playlist + state + report
+      - name: Commit playlist + state + report + archive
         if: always()
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: 'chore: update playlist + state [vpn=${{ steps.precheck.outputs.need_vpn }} nextday=${{ steps.precheck.outputs.next_day_flag }}]'
-          file_pattern: 'playlist.m3u queue_state.json vod_kid_key.json pending_report.md ovpn/*.ovpn'
+          file_pattern: 'playlist.m3u queue_state.json vod_kid_key.json pending_report.md ovpn/*.ovpn archive/*.json'
           commit_user_name: 'github-actions[bot]'
           commit_user_email: 'github-actions[bot]@users.noreply.github.com'
           skip_dirty_check: false
