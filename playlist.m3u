@@ -311,3 +311,6 @@ https://linear-abematv.akamaized.net/channel/news-plus/manifest.mpd
 
 #EXTINF:-1 tvg-id="commercial" tvg-logo="https://image.p-c2-x.abema-tv.com/image/channels/commercial/logo.png" group-title="Commercial / Promo" catchup="default" catchup-days="7" catchup-source="https://obnoxious-elysia-herycp-161a17d4.koyeb.app/api/abema/mpd?redirect=1&channel=commercial&start={utc}", ABEMA Promo & CM (CMチャンネル)
 https://linear-abematv.akamaized.net/channel/commercial/manifest.mpd
+
+#EXTINF:-1 tvg-id="poker" tvg-logo="https://image.p-c2-x.abema-tv.com/image/channels/poker/logo.png" group-title="Abema Channels" catchup="default" catchup-days="7" catchup-source="https://obnoxious-elysia-herycp-161a17d4.koyeb.app/api/abema/mpd?redirect=1&channel=poker&start={utc}", Poker (ポーカーチャンネル)
+https://linear-abematv.akamaized.net/channel/poker/manifest.mpd
