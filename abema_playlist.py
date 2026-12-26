@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Penyimpanan key & rendering playlist.m3u (JSON = source of truth)."""
+"""Penyimpanan key & rendering playlist.m3u + playlist-bk.m3u (JSON = source of truth)."""
 
 import json
 import os
 import re
 from datetime import datetime, timezone
-from typing import Any, Dict, List, Optional, Set
+from typing import Any, Dict, List, Optional, Set, Tuple
+from urllib.parse import quote
 
 from abema_channel import channel_display_name, get_channel_group, is_preserved_news_channel
 from abema_config import EPG_URL, GROUP_ORDER, MAX_KEYS_PER_CHANNEL
@@ -14,14 +15,22 @@ from abema_utils import dbg, load_json, merge_keys, save_json, warn
 
 _EXTINF_NAME_RE = re.compile(r'^#EXTINF:(?:[^,"]|"[^"]*")*,\s*(.+)$')
 
+DEFAULT_JWK_SERVER_BASE = os.environ.get(
+    "ABEMA_JWK_SERVER_BASE",
+    "https://obnoxious-elysia-herycp-161a17d4.koyeb.app/api/abema/clearkey/jwk",
+).rstrip("/")
+
 
 def parse_pl_keys(line: str) -> List[Dict[str, str]]:
     prefix = "#KODIPROP:inputstream.adaptive.license_key="
     s = line.strip()
     if not s.startswith(prefix):
         return []
+    val = s[len(prefix):].strip()
+    if not val.startswith("{"):
+        return []
     try:
-        obj = json.loads(s[len(prefix):].strip())
+        obj = json.loads(val)
         if isinstance(obj, dict) and isinstance(obj.get("keys"), list):
             return merge_keys([], obj["keys"], MAX_KEYS_PER_CHANNEL, prioritize_new=True)
     except Exception as e:
@@ -175,18 +184,43 @@ def _channel_sort_key(entry: Dict[str, Any]):
     return (g_idx, cid)
 
 
-def render_and_write_playlist(
+def _build_jwk_license_url(channel_id: str, jwk_base_url: str) -> str:
+    sep = "&" if "?" in jwk_base_url else "?"
+    return f"{jwk_base_url}{sep}channel={quote(channel_id, safe='')}"
+
+
+def _write_atomic(out_path: str, content: str) -> None:
+    parent = os.path.dirname(out_path)
+    if parent:
+        os.makedirs(parent, exist_ok=True)
+    tmp = f"{out_path}.tmp"
+    try:
+        with open(tmp, "w", encoding="utf-8") as f:
+            f.write(content)
+        os.replace(tmp, out_path)
+    except Exception:
+        if os.path.exists(tmp):
+            try:
+                os.remove(tmp)
+            except OSError:
+                pass
+        raise
+
+
+def _prepare_entries(
     pl_in: str,
-    pl_out: str,
     channel_keys: Dict[str, List[Dict[str, str]]],
     api_entries: Optional[List[Dict[str, Any]]] = None,
     purge_old_playlist_keys: bool = False,
     existing_map: Optional[Dict[str, Dict[str, Any]]] = None,
     allow_playlist_key_fallback: bool = False,
-) -> None:
-    """Render playlist.m3u. channel_keys adalah sumber kebenaran tunggal untuk keys."""
+) -> Tuple[List[Tuple[Dict[str, str], List[Dict[str, str]]]], Dict[str, List[Dict[str, str]]]]:
     if existing_map is None:
         existing_map = load_existing_playlist_channels(pl_in)
+
+    working_keys: Dict[str, List[Dict[str, str]]] = {
+        cid: list(ks) for cid, ks in (channel_keys or {}).items()
+    }
 
     if api_entries is not None:
         raw_list = api_entries
@@ -202,33 +236,27 @@ def render_and_write_playlist(
                 "mpd_url": info.get("mpd_url") or "",
                 "keys": info.get("keys") or [],
             })
-        for cid in sorted(channel_keys.keys()):
+        for cid in sorted(working_keys.keys()):
             if cid not in seen_ids:
                 raw_list.append({
                     "id": cid,
                     "name": channel_display_name(cid),
                     "logo_url": f"https://image.p-c2-x.abema-tv.com/image/channels/{cid}/logo.png",
                     "mpd_url": "",
-                    "keys": channel_keys.get(cid, []),
+                    "keys": working_keys.get(cid, []),
                 })
 
     sorted_entries = sorted(raw_list, key=_channel_sort_key)
-    lines: List[str] = [f'#EXTM3U url-tvg="{EPG_URL}" refresh="3600"']
+    prepared: List[Tuple[Dict[str, str], List[Dict[str, str]]]] = []
 
     for item in sorted_entries:
         cid = str(item.get("id") or "").strip()
         if not cid:
             continue
-        group = get_channel_group(cid)
-        disp_name = str(item.get("name") or channel_display_name(cid)).strip()
-        logo_url = str(item.get("logo_url") or f"https://image.p-c2-x.abema-tv.com/image/channels/{cid}/logo.png").strip()
-        mpd_url = str(item.get("mpd_url") or "").strip()
-
         old_pl_keys = (existing_map.get(cid) or {}).get("keys") or []
 
-        if cid in channel_keys:
-            # Jangan gabung ulang old_pl_keys mentah agar key yang sudah diarsipkan/dihapus tidak bangkit kembali
-            final_keys = merge_keys([], channel_keys[cid], MAX_KEYS_PER_CHANNEL, prioritize_new=True)
+        if cid in working_keys:
+            final_keys = merge_keys([], working_keys[cid], MAX_KEYS_PER_CHANNEL, prioritize_new=True)
         elif allow_playlist_key_fallback and (is_preserved_news_channel(cid) or not purge_old_playlist_keys):
             fallback_src = item.get("keys") or old_pl_keys
             final_keys = merge_keys(old_pl_keys, fallback_src, MAX_KEYS_PER_CHANNEL, prioritize_new=True)
@@ -240,35 +268,108 @@ def render_and_write_playlist(
                 final_keys, label=f"render:{cid}", flag_shared_k=False
             )
 
-        # Sinkron penuh channel_keys dengan hasil final yang ditulis ke playlist
         if final_keys:
-            channel_keys[cid] = final_keys
+            working_keys[cid] = final_keys
         else:
-            channel_keys.pop(cid, None)
+            working_keys.pop(cid, None)
 
-        dbg(f"playlist [{cid}] group='{group}' keys={len(final_keys)}")
+        prepared.append((item, final_keys))
+
+    return prepared, working_keys
+
+
+def _render_m3u_content(
+    prepared: List[Tuple[Dict[str, str], List[Dict[str, str]]]],
+    mode: str = "inline",
+    jwk_base_url: str = DEFAULT_JWK_SERVER_BASE,
+) -> str:
+    lines: List[str] = [f'#EXTM3U url-tvg="{EPG_URL}" refresh="3600"']
+
+    for item, final_keys in prepared:
+        cid = str(item.get("id") or "").strip()
+        if not cid:
+            continue
+        group = get_channel_group(cid)
+        disp_name = str(item.get("name") or channel_display_name(cid)).strip()
+        logo_url = str(item.get("logo_url") or f"https://image.p-c2-x.abema-tv.com/image/channels/{cid}/logo.png").strip()
+        mpd_url = str(item.get("mpd_url") or "").strip()
+
+        dbg(f"playlist [{mode}] [{cid}] group='{group}' keys={len(final_keys)}")
         lines.append("")
         lines.append(f'#EXTINF:-1 tvg-id="{cid}" tvg-logo="{logo_url}" group-title="{group}", {disp_name}')
+
         if final_keys:
-            kj = json.dumps({"keys": final_keys, "type": "temporary"}, ensure_ascii=False, separators=(",", ":"))
             lines.append("#KODIPROP:inputstream.adaptive.license_type=clearkey")
-            lines.append(f"#KODIPROP:inputstream.adaptive.license_key={kj}")
+            if mode == "jwk":
+                jwk_url = _build_jwk_license_url(cid, jwk_base_url)
+                lines.append(f"#KODIPROP:inputstream.adaptive.license_key={jwk_url}")
+            else:
+                kj = json.dumps({"keys": final_keys, "type": "temporary"}, ensure_ascii=False, separators=(",", ":"))
+                lines.append(f"#KODIPROP:inputstream.adaptive.license_key={kj}")
+
         if mpd_url:
             lines.append(mpd_url)
 
-    parent = os.path.dirname(pl_out)
-    if parent:
-        os.makedirs(parent, exist_ok=True)
-    tmp = f"{pl_out}.tmp"
-    try:
-        with open(tmp, "w", encoding="utf-8") as f:
-            f.write("\n".join(lines).lstrip("\n") + "\n")
-        os.replace(tmp, pl_out)
-    except Exception:
-        if os.path.exists(tmp):
-            try:
-                os.remove(tmp)
-            except OSError:
-                pass
-        raise
-    dbg(f"playlist ditanam ulang -> {pl_out} ({len(sorted_entries)} channel)")
+    return "\n".join(lines).lstrip("\n") + "\n"
+
+
+def render_playlists_pair(
+    pl_in: str,
+    pl_out: str,
+    channel_keys: Dict[str, List[Dict[str, str]]],
+    api_entries: Optional[List[Dict[str, Any]]] = None,
+    purge_old_playlist_keys: bool = False,
+    existing_map: Optional[Dict[str, Dict[str, Any]]] = None,
+    allow_playlist_key_fallback: bool = False,
+    backup_out: Optional[str] = None,
+    jwk_base_url: str = DEFAULT_JWK_SERVER_BASE,
+) -> Tuple[str, str]:
+    """Menghasilkan:
+    - backup_out (default: <dir>/playlist-bk.m3u): playlist inline JSON keys seperti sebelumnya
+    - pl_out (default: playlist.m3u): playlist dengan license_key JWK server hanya untuk channel yang punya key
+    """
+    prepared, working_keys = _prepare_entries(
+        pl_in=pl_in,
+        channel_keys=channel_keys,
+        api_entries=api_entries,
+        purge_old_playlist_keys=purge_old_playlist_keys,
+        existing_map=existing_map,
+        allow_playlist_key_fallback=allow_playlist_key_fallback,
+    )
+
+    # Sinkronkan dict input pemanggil agar konsisten dengan perilaku sebelumnya
+    channel_keys.clear()
+    channel_keys.update(working_keys)
+
+    out_dir = os.path.dirname(pl_out) or "."
+    bk_path = backup_out or os.path.join(out_dir, "playlist-bk.m3u")
+
+    bk_content = _render_m3u_content(prepared, mode="inline")
+    jwk_content = _render_m3u_content(prepared, mode="jwk", jwk_base_url=jwk_base_url)
+
+    _write_atomic(bk_path, bk_content)
+    _write_atomic(pl_out, jwk_content)
+
+    dbg(f"playlist backup -> {bk_path} & jwk -> {pl_out} ({len(prepared)} channel)")
+    return bk_path, pl_out
+
+
+def render_and_write_playlist(
+    pl_in: str,
+    pl_out: str,
+    channel_keys: Dict[str, List[Dict[str, str]]],
+    api_entries: Optional[List[Dict[str, Any]]] = None,
+    purge_old_playlist_keys: bool = False,
+    existing_map: Optional[Dict[str, Dict[str, Any]]] = None,
+    allow_playlist_key_fallback: bool = False,
+) -> None:
+    """Kompatibilitas pemanggil lama: sekaligus menulis playlist-bk.m3u dan playlist.m3u (JWK)."""
+    render_playlists_pair(
+        pl_in=pl_in,
+        pl_out=pl_out,
+        channel_keys=channel_keys,
+        api_entries=api_entries,
+        purge_old_playlist_keys=purge_old_playlist_keys,
+        existing_map=existing_map,
+        allow_playlist_key_fallback=allow_playlist_key_fallback,
+    )
