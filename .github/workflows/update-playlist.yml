@@ -72,7 +72,6 @@ jobs:
               reasons.append("no_keys_file")
 
           if not queue_exists:
-              # Auto-bootstrap oleh script; VPN perlu karena belum ada KID cache
               need_vpn = True
               reasons.append("no_queue_file(bootstrap)")
           else:
@@ -98,7 +97,6 @@ jobs:
                       need_vpn = True
                       reasons.append(f"vod_eligible={eligible}")
 
-                  # Schedule restock: hanya di jam 23:00-23:59 JST
                   queue_date = str(meta.get("date", ""))
                   if now_dt.hour == 23:
                       if queue_date != tomorrow:
@@ -277,7 +275,7 @@ jobs:
           echo "✓ Abema API reachable."
 
       # =====================================================================
-      # RUN SCRIPT — hanya argumen dinamis; tidak ada --redownload-schedule statis
+      # RUN SCRIPT
       # =====================================================================
       - name: Run abema_key_grabber
         shell: bash
@@ -298,6 +296,8 @@ jobs:
             --archive-dir archive \
             --playlist-in playlist.m3u \
             --playlist-out playlist.m3u \
+            --playlist-bk-out playlist-bk.m3u \
+            --archive-days 7 \
             --report-file pending_report.md
 
       # =====================================================================
@@ -318,7 +318,7 @@ jobs:
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: 'chore: update playlist + state [vpn=${{ steps.precheck.outputs.need_vpn }} nextday=${{ steps.precheck.outputs.next_day_flag }}]'
-          file_pattern: 'playlist.m3u queue_state.json vod_kid_key.json pending_report.md ovpn/*.ovpn archive/*.json'
+          file_pattern: 'playlist.m3u playlist-bk.m3u queue_state.json vod_kid_key.json pending_report.md ovpn/*.ovpn archive/*.json'
           commit_user_name: 'github-actions[bot]'
           commit_user_email: 'github-actions[bot]@users.noreply.github.com'
           skip_dirty_check: false

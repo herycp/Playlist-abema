@@ -14,6 +14,7 @@ Mode khusus:
 """
 
 import argparse
+import os
 
 from abema_archive import cleanup_stale_programs, update_tracking_from_schedule
 from abema_channel import is_preserved_news_channel
@@ -27,7 +28,7 @@ from abema_playlist import (
     load_keys_store,
     load_live_kids,
     load_program_tracking,
-    render_and_write_playlist,
+    render_playlists_pair,
     save_keys_store,
 )
 from abema_queue import (
@@ -48,6 +49,11 @@ from abema_utils import (
     target_date_str,
     warn,
 )
+
+
+def _default_bk_path(playlist_out: str) -> str:
+    parent = os.path.dirname(playlist_out)
+    return os.path.join(parent, "playlist-bk.m3u") if parent else "playlist-bk.m3u"
 
 
 def main() -> None:
@@ -88,7 +94,11 @@ def main() -> None:
     p.add_argument("--playlist-in", default="playlist.m3u",
                    help="Path playlist input.")
     p.add_argument("--playlist-out", default="playlist.m3u",
-                   help="Path playlist output.")
+                   help="Path playlist output (JWK server).")
+    p.add_argument("--playlist-bk-out", default="",
+                   help="Path playlist backup output (inline JSON keys). Default: <dir>/playlist-bk.m3u.")
+    p.add_argument("--archive-days", type=int, default=7,
+                   help="Jumlah hari catchup/archive pada atribut #EXTINF.")
     p.add_argument("--merge-keys", dest="merge_keys_file",
                    help="Gabungkan key dari file JSON eksternal.")
     p.add_argument("--archive-dir", default=ARCHIVE_DIR,
@@ -102,6 +112,8 @@ def main() -> None:
     args = p.parse_args()
 
     set_debug(not args.quiet)
+    bk_out = args.playlist_bk_out.strip() or _default_bk_path(args.playlist_out)
+
     if args.skip_mpd:
         set_skip_mpd(True)
         dbg("--skip-mpd aktif: semua MPD fetch akan dilewati")
@@ -119,6 +131,14 @@ def main() -> None:
         dbg("--reconcile: sinkronkan keys JSON <-> playlist (metadata playlist dipertahankan)")
 
         existing_map = load_existing_playlist_channels(args.playlist_in)
+        if os.path.exists(bk_out):
+            bk_map = load_existing_playlist_channels(bk_out)
+            for cid, info in bk_map.items():
+                if info.get("keys"):
+                    existing_map.setdefault(cid, info)
+                    if not existing_map[cid].get("keys"):
+                        existing_map[cid]["keys"] = info["keys"]
+
         channel_keys = load_keys_store(args.keys_file)
         program_tracking = load_program_tracking(args.keys_file)
         live_kids = load_live_kids(args.keys_file)
@@ -138,14 +158,7 @@ def main() -> None:
                 f"(akan ditambah dengan mpd_url kosong; jalankan sync normal untuk mengisi URL): "
                 f"{sorted(json_only)[:10]}"
             )
-        if pl_only:
-            dbg(
-                f"reconcile: {len(pl_only)} channels di playlist tanpa entry JSON keys "
-                f"(metadata dipertahankan; keys dari playlist jika ada): "
-                f"{sorted(pl_only)[:10]}"
-            )
 
-        # Gabungkan secara eksplisit: JSON menang atas backup playlist
         for cid, info in existing_map.items():
             pl_keys = info.get("keys") or []
             if pl_keys:
@@ -155,7 +168,7 @@ def main() -> None:
 
         sanitize_channel_keys(channel_keys)
 
-        render_and_write_playlist(
+        render_playlists_pair(
             args.playlist_in,
             args.playlist_out,
             channel_keys,
@@ -163,6 +176,8 @@ def main() -> None:
             purge_old_playlist_keys=False,
             existing_map=existing_map,
             allow_playlist_key_fallback=False,
+            backup_out=bk_out,
+            catchup_days=args.archive_days,
         )
 
         save_keys_store(
@@ -176,7 +191,7 @@ def main() -> None:
         total_ch = len(channel_keys)
         total_keys = sum(len(v) for v in channel_keys.values())
         print(
-            f"[reconcile] selesai -> {args.playlist_out} "
+            f"[reconcile] selesai -> {args.playlist_out} & {bk_out} "
             f"(playlist={len(pl_ids)} + json_only={len(json_only)} = {total_ch} ch, "
             f"{total_keys} keys)"
         )
@@ -194,10 +209,14 @@ def main() -> None:
     program_tracking = load_program_tracking(args.keys_file)
     live_kids = load_live_kids(args.keys_file)
     existing_pl_map = load_existing_playlist_channels(args.playlist_in)
+    if os.path.exists(bk_out):
+        bk_map = load_existing_playlist_channels(bk_out)
+        for cid, info in bk_map.items():
+            if info.get("keys"):
+                existing_pl_map.setdefault(cid, info)
+                if not existing_pl_map[cid].get("keys"):
+                    existing_pl_map[cid]["keys"] = info["keys"]
 
-    # -------------------------------------------------------------------------
-    # Load channel_keys. JSON selalu prioritas; playlist hanya backup.
-    # -------------------------------------------------------------------------
     if args.reset_keys:
         dbg("--reset-keys: purge (kecuali news)")
         channel_keys = {
@@ -207,7 +226,6 @@ def main() -> None:
         for ncid in NEWS_CHANNELS:
             pl_ks = (existing_pl_map.get(ncid) or {}).get("keys") or []
             if pl_ks:
-                # JSON news keys menang atas playlist backup
                 channel_keys[ncid] = merge_keys(
                     pl_ks,
                     channel_keys.get(ncid, []),
@@ -243,7 +261,7 @@ def main() -> None:
                         channel_keys.get(cid, []), ks, MAX_KEYS_PER_CHANNEL, prioritize_new=True
                     )
         sanitize_channel_keys(channel_keys)
-        render_and_write_playlist(
+        render_playlists_pair(
             args.playlist_in,
             args.playlist_out,
             channel_keys,
@@ -251,6 +269,8 @@ def main() -> None:
             purge_old_playlist_keys=bool(args.reset_keys),
             existing_map=existing_pl_map,
             allow_playlist_key_fallback=False,
+            backup_out=bk_out,
+            catchup_days=args.archive_days,
         )
         save_keys_store(
             args.keys_file,
@@ -259,12 +279,12 @@ def main() -> None:
             program_tracking=program_tracking,
             live_kids=live_kids,
         )
-        print(f"[merge-keys] selesai -> {args.playlist_out}")
+        print(f"[merge-keys] selesai -> {args.playlist_out} & {bk_out}")
         return
 
     if args.playlist_only:
         sanitize_channel_keys(channel_keys)
-        render_and_write_playlist(
+        render_playlists_pair(
             args.playlist_in,
             args.playlist_out,
             channel_keys,
@@ -272,6 +292,8 @@ def main() -> None:
             purge_old_playlist_keys=bool(args.reset_keys),
             existing_map=existing_pl_map,
             allow_playlist_key_fallback=False,
+            backup_out=bk_out,
+            catchup_days=args.archive_days,
         )
         save_keys_store(
             args.keys_file,
@@ -280,12 +302,9 @@ def main() -> None:
             program_tracking=program_tracking,
             live_kids=live_kids,
         )
-        print(f"[playlist] selesai -> {args.playlist_out}")
+        print(f"[playlist] selesai -> {args.playlist_out} & {bk_out}")
         return
 
-    # -------------------------------------------------------------------------
-    # Alur utama
-    # -------------------------------------------------------------------------
     raw_q_data = load_json(args.queue_file, {})
     raw_q_meta = raw_q_data.get("__meta__", {}) if isinstance(raw_q_data, dict) else {}
     schedule_refreshed_at = raw_q_meta.get("schedule_refreshed_at")
@@ -300,7 +319,6 @@ def main() -> None:
     api_entries = None
     shared_session = make_session(pool_size=max(32, args.workers * 2))
 
-    # Step 1: Jadwal
     fresh_tasks = []
     schedule_fetched_ok = not args.redownload_schedule
     if args.redownload_schedule:
@@ -317,7 +335,6 @@ def main() -> None:
             err(f"gagal redownload schedule: {e}")
             schedule_fetched_ok = False
 
-    # Step 2: VOD queue
     try:
         queue_map, cached_auth = process_queue(
             queue_map, channel_keys, session=shared_session, workers=args.workers,
@@ -328,14 +345,12 @@ def main() -> None:
     except Exception as e:
         err(f"process_queue error: {e}")
 
-    # Snapshot pasangan cid:pid aktif sebelum sync live mem-prune item pending yang solved
     protected_queue_keys = {
         f"{str(v.get('channel_id')).strip()}:{str(v.get('program_id')).strip()}"
         for v in queue_map.values()
         if isinstance(v, dict) and v.get("channel_id") and v.get("program_id")
     }
 
-    # Step 3: Sync channels (live) — dijalankan SEBELUM cleanup agar live_kids terbaru terlindungi
     if not args.no_sync_channels:
         api_entries, cached_auth = sync_channels_from_api(
             session=shared_session,
@@ -351,13 +366,7 @@ def main() -> None:
             live_kids=live_kids,
         )
 
-    # Step 4: Cleanup archive (VOD + live/orphan TTL + reference counting)
     do_cleanup = (args.next_day and schedule_fetched_ok) or args.cleanup_archive
-    dbg(
-        f"[archive-gate] do_cleanup={do_cleanup} "
-        f"(next_day={args.next_day}, schedule_fetched_ok={schedule_fetched_ok}, "
-        f"cleanup_archive={args.cleanup_archive})"
-    )
     if do_cleanup:
         current_queue_keys = {
             f"{str(v.get('channel_id')).strip()}:{str(v.get('program_id')).strip()}"
@@ -390,26 +399,15 @@ def main() -> None:
                 allow_live_cleanup=allow_live_cleanup,
             )
             print(
-                f"[cleanup] archived={stats['archived']} "
-                f"archived_live={stats['archived_live']} "
-                f"no_kids={stats['removed_no_kids']} kept={stats['kept']} "
-                f"protected_shared={stats['protected_shared']} "
-                f"removed_kids={stats['removed_kids']} files={len(stats['files'])} "
-                f"live_cleanup={allow_live_cleanup}"
+                f"[cleanup] archived={stats['archived']} archived_live={stats['archived_live']} "
+                f"kept={stats['kept']} removed_kids={stats['removed_kids']}"
             )
         except Exception as e:
             err(f"cleanup_stale_programs error: {e}")
-    else:
-        print(
-            f"[cleanup] dilewati (next_day={args.next_day}, "
-            f"schedule_fetched_ok={schedule_fetched_ok}, "
-            f"cleanup_archive={args.cleanup_archive})"
-        )
 
-    # Step 5: Sanitasi -> Render (sinkron channel_keys <-> playlist) -> Save JSON & queue
     sanitize_channel_keys(channel_keys)
 
-    render_and_write_playlist(
+    render_playlists_pair(
         args.playlist_in,
         args.playlist_out,
         channel_keys,
@@ -417,6 +415,8 @@ def main() -> None:
         purge_old_playlist_keys=bool(args.reset_keys),
         existing_map=existing_pl_map,
         allow_playlist_key_fallback=False,
+        backup_out=bk_out,
+        catchup_days=args.archive_days,
     )
 
     save_keys_store(
@@ -427,11 +427,11 @@ def main() -> None:
         live_kids=live_kids,
     )
 
-    if args.redownload_schedule and not schedule_fetched_ok:
-        cur_date_for_save = raw_q_meta.get("date") or cur_date
-        dbg(f"schedule fetch gagal; queue date dipertahankan: {cur_date_for_save}")
-    else:
-        cur_date_for_save = cur_date
+    cur_date_for_save = (
+        raw_q_meta.get("date") or cur_date
+        if (args.redownload_schedule and not schedule_fetched_ok)
+        else cur_date
+    )
 
     save_queue_state(
         args.queue_file, cur_date_for_save, queue_map,

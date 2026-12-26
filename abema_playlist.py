@@ -20,6 +20,11 @@ DEFAULT_JWK_SERVER_BASE = os.environ.get(
     "https://obnoxious-elysia-herycp-161a17d4.koyeb.app/api/abema/clearkey/jwk",
 ).rstrip("/")
 
+DEFAULT_CATCHUP_MPD_BASE = os.environ.get(
+    "ABEMA_CATCHUP_MPD_BASE",
+    "https://obnoxious-elysia-herycp-161a17d4.koyeb.app/api/abema/mpd",
+).rstrip("/")
+
 
 def parse_pl_keys(line: str) -> List[Dict[str, str]]:
     prefix = "#KODIPROP:inputstream.adaptive.license_key="
@@ -189,6 +194,11 @@ def _build_jwk_license_url(channel_id: str, jwk_base_url: str) -> str:
     return f"{jwk_base_url}{sep}channel={quote(channel_id, safe='')}"
 
 
+def _build_catchup_url(channel_id: str, catchup_base_url: str) -> str:
+    sep = "&" if "?" in catchup_base_url else "?"
+    return f"{catchup_base_url}{sep}redirect=1&channel={quote(channel_id, safe='')}&start={{utc}}"
+
+
 def _write_atomic(out_path: str, content: str) -> None:
     parent = os.path.dirname(out_path)
     if parent:
@@ -282,6 +292,8 @@ def _render_m3u_content(
     prepared: List[Tuple[Dict[str, str], List[Dict[str, str]]]],
     mode: str = "inline",
     jwk_base_url: str = DEFAULT_JWK_SERVER_BASE,
+    catchup_base_url: str = DEFAULT_CATCHUP_MPD_BASE,
+    catchup_days: int = 7,
 ) -> str:
     lines: List[str] = [f'#EXTM3U url-tvg="{EPG_URL}" refresh="3600"']
 
@@ -294,9 +306,17 @@ def _render_m3u_content(
         logo_url = str(item.get("logo_url") or f"https://image.p-c2-x.abema-tv.com/image/channels/{cid}/logo.png").strip()
         mpd_url = str(item.get("mpd_url") or "").strip()
 
-        dbg(f"playlist [{mode}] [{cid}] group='{group}' keys={len(final_keys)}")
+        dbg(f"playlist [{mode}] [{cid}] group='{group}' keys={len(final_keys)} catchup_days={catchup_days}")
         lines.append("")
-        lines.append(f'#EXTINF:-1 tvg-id="{cid}" tvg-logo="{logo_url}" group-title="{group}", {disp_name}')
+
+        if catchup_days and catchup_days > 0:
+            catchup_url = _build_catchup_url(cid, catchup_base_url)
+            lines.append(
+                f'#EXTINF:-1 tvg-id="{cid}" tvg-logo="{logo_url}" group-title="{group}" '
+                f'catchup="default" catchup-days="{catchup_days}" catchup-source="{catchup_url}", {disp_name}'
+            )
+        else:
+            lines.append(f'#EXTINF:-1 tvg-id="{cid}" tvg-logo="{logo_url}" group-title="{group}", {disp_name}')
 
         if final_keys:
             lines.append("#KODIPROP:inputstream.adaptive.license_type=clearkey")
@@ -323,10 +343,12 @@ def render_playlists_pair(
     allow_playlist_key_fallback: bool = False,
     backup_out: Optional[str] = None,
     jwk_base_url: str = DEFAULT_JWK_SERVER_BASE,
+    catchup_base_url: str = DEFAULT_CATCHUP_MPD_BASE,
+    catchup_days: int = 7,
 ) -> Tuple[str, str]:
     """Menghasilkan:
-    - backup_out (default: <dir>/playlist-bk.m3u): playlist inline JSON keys seperti sebelumnya
-    - pl_out (default: playlist.m3u): playlist dengan license_key JWK server hanya untuk channel yang punya key
+    - backup_out (default: <dir>/playlist-bk.m3u): inline JSON keys + archive 7 hari
+    - pl_out (default: playlist.m3u): JWK server URL (hanya channel yang punya key) + archive 7 hari
     """
     prepared, working_keys = _prepare_entries(
         pl_in=pl_in,
@@ -337,20 +359,30 @@ def render_playlists_pair(
         allow_playlist_key_fallback=allow_playlist_key_fallback,
     )
 
-    # Sinkronkan dict input pemanggil agar konsisten dengan perilaku sebelumnya
     channel_keys.clear()
     channel_keys.update(working_keys)
 
     out_dir = os.path.dirname(pl_out) or "."
     bk_path = backup_out or os.path.join(out_dir, "playlist-bk.m3u")
 
-    bk_content = _render_m3u_content(prepared, mode="inline")
-    jwk_content = _render_m3u_content(prepared, mode="jwk", jwk_base_url=jwk_base_url)
+    bk_content = _render_m3u_content(
+        prepared,
+        mode="inline",
+        catchup_base_url=catchup_base_url,
+        catchup_days=catchup_days,
+    )
+    jwk_content = _render_m3u_content(
+        prepared,
+        mode="jwk",
+        jwk_base_url=jwk_base_url,
+        catchup_base_url=catchup_base_url,
+        catchup_days=catchup_days,
+    )
 
     _write_atomic(bk_path, bk_content)
     _write_atomic(pl_out, jwk_content)
 
-    dbg(f"playlist backup -> {bk_path} & jwk -> {pl_out} ({len(prepared)} channel)")
+    dbg(f"playlist backup -> {bk_path} & jwk -> {pl_out} ({len(prepared)} channel, catchup_days={catchup_days})")
     return bk_path, pl_out
 
 
@@ -363,7 +395,7 @@ def render_and_write_playlist(
     existing_map: Optional[Dict[str, Dict[str, Any]]] = None,
     allow_playlist_key_fallback: bool = False,
 ) -> None:
-    """Kompatibilitas pemanggil lama: sekaligus menulis playlist-bk.m3u dan playlist.m3u (JWK)."""
+    """Kompatibilitas pemanggil lama: menulis playlist-bk.m3u dan playlist.m3u (JWK) dengan archive 7 hari."""
     render_playlists_pair(
         pl_in=pl_in,
         pl_out=pl_out,
