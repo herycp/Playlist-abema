@@ -313,4 +313,6 @@ https://linear-abematv.akamaized.net/channel/news-plus/manifest.mpd
 https://linear-abematv.akamaized.net/channel/commercial/manifest.mpd
 
 #EXTINF:-1 tvg-id="poker" tvg-logo="https://image.p-c2-x.abema-tv.com/image/channels/poker/logo.png" group-title="Abema Channels" catchup="default" catchup-days="7" catchup-source="https://obnoxious-elysia-herycp-161a17d4.koyeb.app/api/abema/mpd?redirect=1&channel=poker&start={utc}", Poker (ポーカーチャンネル)
+#KODIPROP:inputstream.adaptive.license_type=clearkey
+#KODIPROP:inputstream.adaptive.license_key=https://obnoxious-elysia-herycp-161a17d4.koyeb.app/api/abema/clearkey/jwk?channel=poker
 https://linear-abematv.akamaized.net/channel/poker/manifest.mpd
