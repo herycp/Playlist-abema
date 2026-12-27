@@ -150,6 +150,11 @@ https://linear-abematv.akamaized.net/channel/pokemon-1/manifest.mpd
 #KODIPROP:inputstream.adaptive.license_key=https://obnoxious-elysia-herycp-161a17d4.koyeb.app/api/abema/clearkey/jwk?channel=pokemon-2
 https://linear-abematv.akamaized.net/channel/pokemon-2/manifest.mpd
 
+#EXTINF:-1 tvg-id="shinchan" tvg-logo="https://image.p-c2-x.abema-tv.com/image/channels/shinchan/logo.png" group-title="Anime World" catchup="default" catchup-days="7" catchup-source="https://obnoxious-elysia-herycp-161a17d4.koyeb.app/api/abema/mpd?redirect=1&channel=shinchan&start={utc}", Shinchan (クレヨンしんちゃんチャンネル)
+#KODIPROP:inputstream.adaptive.license_type=clearkey
+#KODIPROP:inputstream.adaptive.license_key=https://obnoxious-elysia-herycp-161a17d4.koyeb.app/api/abema/clearkey/jwk?channel=shinchan
+https://linear-abematv.akamaized.net/channel/shinchan/manifest.mpd
+
 #EXTINF:-1 tvg-id="special-plus-7" tvg-logo="https://image.p-c2-x.abema-tv.com/image/channels/special-plus-7/logo.png" group-title="Anime World" catchup="default" catchup-days="7" catchup-source="https://obnoxious-elysia-herycp-161a17d4.koyeb.app/api/abema/mpd?redirect=1&channel=special-plus-7&start={utc}", Special Plus 7 (アニメSPECIALチャンネル)
 #KODIPROP:inputstream.adaptive.license_type=clearkey
 #KODIPROP:inputstream.adaptive.license_key=https://obnoxious-elysia-herycp-161a17d4.koyeb.app/api/abema/clearkey/jwk?channel=special-plus-7
@@ -294,6 +299,11 @@ https://linear-abematv.akamaized.net/channel/hiphop/manifest.mpd
 #KODIPROP:inputstream.adaptive.license_key=https://obnoxious-elysia-herycp-161a17d4.koyeb.app/api/abema/clearkey/jwk?channel=mahjong
 https://linear-abematv.akamaized.net/channel/mahjong/manifest.mpd
 
+#EXTINF:-1 tvg-id="poker" tvg-logo="https://image.p-c2-x.abema-tv.com/image/channels/poker/logo.png" group-title="Mindset, Music & Hobby" catchup="default" catchup-days="7" catchup-source="https://obnoxious-elysia-herycp-161a17d4.koyeb.app/api/abema/mpd?redirect=1&channel=poker&start={utc}", Poker (ポーカーチャンネル)
+#KODIPROP:inputstream.adaptive.license_type=clearkey
+#KODIPROP:inputstream.adaptive.license_key=https://obnoxious-elysia-herycp-161a17d4.koyeb.app/api/abema/clearkey/jwk?channel=poker
+https://linear-abematv.akamaized.net/channel/poker/manifest.mpd
+
 #EXTINF:-1 tvg-id="shogi" tvg-logo="https://image.p-c2-x.abema-tv.com/image/channels/shogi/logo.png" group-title="Mindset, Music & Hobby" catchup="default" catchup-days="7" catchup-source="https://obnoxious-elysia-herycp-161a17d4.koyeb.app/api/abema/mpd?redirect=1&channel=shogi&start={utc}", Shogi Championship (将棋チャンネル)
 #KODIPROP:inputstream.adaptive.license_type=clearkey
 #KODIPROP:inputstream.adaptive.license_key=https://obnoxious-elysia-herycp-161a17d4.koyeb.app/api/abema/clearkey/jwk?channel=shogi
@@ -311,13 +321,3 @@ https://linear-abematv.akamaized.net/channel/news-plus/manifest.mpd
 
 #EXTINF:-1 tvg-id="commercial" tvg-logo="https://image.p-c2-x.abema-tv.com/image/channels/commercial/logo.png" group-title="Commercial / Promo" catchup="default" catchup-days="7" catchup-source="https://obnoxious-elysia-herycp-161a17d4.koyeb.app/api/abema/mpd?redirect=1&channel=commercial&start={utc}", ABEMA Promo & CM (CMチャンネル)
 https://linear-abematv.akamaized.net/channel/commercial/manifest.mpd
-
-#EXTINF:-1 tvg-id="poker" tvg-logo="https://image.p-c2-x.abema-tv.com/image/channels/poker/logo.png" group-title="Abema Channels" catchup="default" catchup-days="7" catchup-source="https://obnoxious-elysia-herycp-161a17d4.koyeb.app/api/abema/mpd?redirect=1&channel=poker&start={utc}", Poker (ポーカーチャンネル)
-#KODIPROP:inputstream.adaptive.license_type=clearkey
-#KODIPROP:inputstream.adaptive.license_key=https://obnoxious-elysia-herycp-161a17d4.koyeb.app/api/abema/clearkey/jwk?channel=poker
-https://linear-abematv.akamaized.net/channel/poker/manifest.mpd
-
-#EXTINF:-1 tvg-id="shinchan" tvg-logo="https://image.p-c2-x.abema-tv.com/image/channels/shinchan/logo.png" group-title="Abema Channels" catchup="default" catchup-days="7" catchup-source="https://obnoxious-elysia-herycp-161a17d4.koyeb.app/api/abema/mpd?redirect=1&channel=shinchan&start={utc}", Shinchan (クレヨンしんちゃんチャンネル)
-#KODIPROP:inputstream.adaptive.license_type=clearkey
-#KODIPROP:inputstream.adaptive.license_key=https://obnoxious-elysia-herycp-161a17d4.koyeb.app/api/abema/clearkey/jwk?channel=shinchan
-https://linear-abematv.akamaized.net/channel/shinchan/manifest.mpd
