@@ -16624,6 +16624,11 @@
       "program_id": "__live__",
       "kids": [
         {
+          "kid": "MQHfzUYpTHOKfsFX2ksd2w",
+          "k": "0gGmfQzTRpKNrw09nPea8A",
+          "kty": "oct"
+        },
+        {
           "kid": "IISkviSYQRmLsgfSoACCHQ",
           "k": "vfNQ-q35Sy-lgjuipJ5hNw",
           "kty": "oct"
@@ -16814,14 +16819,19 @@
           "kty": "oct"
         }
       ],
-      "last_seen": 1798208497,
+      "last_seen": 1798209710,
       "first_seen": 1798125065,
-      "archived_at": 1798381340
+      "archived_at": 1798382536
     },
     "abema-anime-3:__live__": {
       "channel_id": "abema-anime-3",
       "program_id": "__live__",
       "kids": [
+        {
+          "kid": "Z8s4U9E5SDGUKDBNWdSZew",
+          "k": "I6ruZAE-R5qJgAgetzICiQ",
+          "kty": "oct"
+        },
         {
           "kid": "OyyCyLm_TqSGS_cPZVHGmw",
           "k": "G6j0xjGBQieGLJmvGTpQPQ",
@@ -17038,9 +17048,9 @@
           "kty": "oct"
         }
       ],
-      "last_seen": 1798207877,
+      "last_seen": 1798209710,
       "first_seen": 1798125685,
-      "archived_at": 1798381340
+      "archived_at": 1798382536
     },
     "abema-special:__live__": {
       "channel_id": "abema-special",
@@ -17315,6 +17325,11 @@
       "program_id": "__live__",
       "kids": [
         {
+          "kid": "yFHi9YiLSKW5Bv6vPJ2Czw",
+          "k": "w2fsLloKQVOUzFYw4UcAkQ",
+          "kty": "oct"
+        },
+        {
           "kid": "VtdXgTkvTm6x5Eq_qG3HmQ",
           "k": "fY3FNjm8RJqkE5unELJh5g",
           "kty": "oct"
@@ -17440,9 +17455,9 @@
           "kty": "oct"
         }
       ],
-      "last_seen": 1798125685,
+      "last_seen": 1798209710,
       "first_seen": 1798125685,
-      "archived_at": 1798380132
+      "archived_at": 1798382536
     },
     "asia-drama-2:__live__": {
       "channel_id": "asia-drama-2",
@@ -18969,6 +18984,11 @@
       "program_id": "__live__",
       "kids": [
         {
+          "kid": "00FZDoBDSBi27JLUGf7TFw",
+          "k": "IMih8BhsSeeg9RX13tXv4w",
+          "kty": "oct"
+        },
+        {
           "kid": "q1A_JDsAS7q0ji1tMVTVRQ",
           "k": "E-ItlOqUQWqErrirZPxcPQ",
           "kty": "oct"
@@ -18984,9 +19004,9 @@
           "kty": "oct"
         }
       ],
-      "last_seen": 1798161715,
+      "last_seen": 1798209121,
       "first_seen": 1798161715,
-      "archived_at": 1798380132
+      "archived_at": 1798382536
     },
     "late-night-anime:__live__": {
       "channel_id": "late-night-anime",
@@ -20148,20 +20168,53 @@
       "program_id": "__live__",
       "kids": [
         {
+          "kid": "GF6oOFOzSD6jeeMFimhk7g",
+          "k": "UymkVsZlTVusk2l0YSzALQ",
+          "kty": "oct"
+        },
+        {
           "kid": "yHLFY4-tRkuTAX0iv0K_SQ",
           "k": "JLDhGOHTT6ei6j8Vpeg7-w",
           "kty": "oct"
         }
       ],
-      "last_seen": 1798207877,
+      "last_seen": 1798209710,
       "first_seen": 1798207877,
-      "archived_at": 1798381340
+      "archived_at": 1798382536
+    },
+    "anime-live3:__live__": {
+      "channel_id": "anime-live3",
+      "program_id": "__live__",
+      "kids": [
+        {
+          "kid": "jL1iL8a9TUmY93tWmfwtig",
+          "k": "MLYEsaOTRvyGk6d3Jk2IWw",
+          "kty": "oct"
+        }
+      ],
+      "last_seen": 1798209121,
+      "first_seen": 1798209121,
+      "archived_at": 1798382536
+    },
+    "tenipuri:__live__": {
+      "channel_id": "tenipuri",
+      "program_id": "__live__",
+      "kids": [
+        {
+          "kid": "Ykrkld00R52YsA-HyYd3-g",
+          "k": "siE3mo98SHmB9WCu6Ir0Jw",
+          "kty": "oct"
+        }
+      ],
+      "last_seen": 1798209121,
+      "first_seen": 1798209121,
+      "archived_at": 1798382536
     }
   },
   "__meta__": {
     "archive_date": "20261225",
-    "updated_at": "2026-12-27T14:22:20.821439+00:00",
-    "count": 1142,
-    "total_kids": 1757
+    "updated_at": "2026-12-27T14:42:16.578101+00:00",
+    "count": 1144,
+    "total_kids": 1764
   }
 }
