@@ -48,7 +48,7 @@ CHANNEL_GROUP_RULES = [
         "chibimaruko", "atashinchi", "chiikawa", "pokemon-", "conan",
         "onepiece", "family-anime", "80s-anime", "90s-anime", "00s-anime",
         "retro-80s", "retro-90s", "retro-00s",
-        "special-plus-7", "anime", "doraemon", "tenipuri", "sponge-bob","monogatari"
+        "special-plus-7", "anime", "doraemon", "tenipuri", "sponge-bob","monogatari","shinchan",
     ]),
     ("Sports & Racing", [
         "boatrace", "motorsport", "motor-sport", "keirin-auto", "keirin",
@@ -63,7 +63,7 @@ CHANNEL_GROUP_RULES = [
         "abema-special", "special-plus", "abema-basic", "variety", "original", "special",
     ]),
     ("Mindset, Music & Hobby", [
-        "mahjong", "shogi", "hiphop", "fishing", "music", "pet", "outdoor", "travel",
+        "mahjong", "shogi", "poker","hiphop", "fishing", "music", "pet", "outdoor", "travel",
     ]),
 ]
 
