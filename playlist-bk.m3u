@@ -318,4 +318,6 @@ https://linear-abematv.akamaized.net/channel/commercial/manifest.mpd
 https://linear-abematv.akamaized.net/channel/poker/manifest.mpd
 
 #EXTINF:-1 tvg-id="shinchan" tvg-logo="https://image.p-c2-x.abema-tv.com/image/channels/shinchan/logo.png" group-title="Abema Channels" catchup="default" catchup-days="7" catchup-source="https://obnoxious-elysia-herycp-161a17d4.koyeb.app/api/abema/mpd?redirect=1&channel=shinchan&start={utc}", Shinchan (クレヨンしんちゃんチャンネル)
+#KODIPROP:inputstream.adaptive.license_type=clearkey
+#KODIPROP:inputstream.adaptive.license_key={"keys":[{"kid":"9Bki-ntoSHOsCxkqdq572g","k":"U7RiSzKwSR29cq1FXGI6XQ","kty":"oct"}],"type":"temporary"}
 https://linear-abematv.akamaized.net/channel/shinchan/manifest.mpd
