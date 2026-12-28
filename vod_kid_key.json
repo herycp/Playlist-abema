@@ -1,7 +1,7 @@
 {
   "__meta__": {
     "date": "20261229",
-    "updated_at": "2026-12-28T18:31:46.818381+00:00",
+    "updated_at": "2026-12-28T18:41:52.467372+00:00",
     "max_keys_per_channel": 0
   },
   "channels": {
@@ -2440,6 +2440,11 @@
       }
     ],
     "abema-special": [
+      {
+        "kid": "ZWDn1AHVTgaEyrRGJ5TB8Q",
+        "k": "e87IUNTITPyjQpQ_-vyWqQ",
+        "kty": "oct"
+      },
       {
         "kid": "ldKWbf_sS_a6Wm-n_W71lA",
         "k": "oVOrpFsgRcyCwM9TZ5u41g",
@@ -31679,7 +31684,7 @@
       ],
       "last_slot_end": 1798504200,
       "first_seen": 1798417251,
-      "last_seen": 1798469483
+      "last_seen": 1798483279
     },
     "anime-live:11-54_s1_p6": {
       "channel_id": "anime-live",
@@ -36621,7 +36626,7 @@
       ],
       "last_slot_end": 1798527600,
       "first_seen": 1798437082,
-      "last_seen": 1798469483
+      "last_seen": 1798483279
     },
     "tenipuri:203-8_s1_p2": {
       "channel_id": "tenipuri",
@@ -42207,7 +42212,7 @@
       ],
       "last_slot_end": 1798550880,
       "first_seen": 1798465884,
-      "last_seen": 1798469483
+      "last_seen": 1798483279
     },
     "abema-anime-3:316-2_s1_p64": {
       "channel_id": "abema-anime-3",
@@ -42221,7 +42226,7 @@
       ],
       "last_slot_end": 1798550880,
       "first_seen": 1798465884,
-      "last_seen": 1798469483
+      "last_seen": 1798483279
     },
     "abema-anime-3:316-2_s1_p65": {
       "channel_id": "abema-anime-3",
@@ -42235,7 +42240,7 @@
       ],
       "last_slot_end": 1798550880,
       "first_seen": 1798465884,
-      "last_seen": 1798469483
+      "last_seen": 1798483279
     },
     "abema-anime-3:316-2_s1_p66": {
       "channel_id": "abema-anime-3",
@@ -42249,7 +42254,7 @@
       ],
       "last_slot_end": 1798550880,
       "first_seen": 1798465884,
-      "last_seen": 1798469483
+      "last_seen": 1798483279
     },
     "abema-anime-3:316-2_s1_p67": {
       "channel_id": "abema-anime-3",
@@ -45400,6 +45405,20 @@
       "last_slot_end": 1798489200,
       "first_seen": 1798482667,
       "last_seen": 1798482667
+    },
+    "abema-special:319-43_s1_p1": {
+      "channel_id": "abema-special",
+      "program_id": "319-43_s1_p1",
+      "kids": [
+        {
+          "kid": "ZWDn1AHVTgaEyrRGJ5TB8Q",
+          "k": "e87IUNTITPyjQpQ_-vyWqQ",
+          "kty": "oct"
+        }
+      ],
+      "last_slot_end": 1798491540,
+      "first_seen": 1798483279,
+      "last_seen": 1798483279
     }
   },
   "live_kids": {
@@ -45488,7 +45507,7 @@
       "u-K8VpELQqyojHtxZ7bmtg": 1798482103,
       "9trq-poBSVWGJ9WqJ-Xn_w": 1798469488,
       "1KdXZ_ncSW-WKMfK8T1fcA": 1798478499,
-      "UM2jFgo0QeOFjZn9dEUSnw": 1798482699
+      "UM2jFgo0QeOFjZn9dEUSnw": 1798483309
     },
     "abema-anime-2": {
       "WMU27PG0S3KTHx9sGAzboA": 1798338147,
@@ -45567,7 +45586,8 @@
       "KgxfptAzRJS7X58o3Ioorg": 1798476738,
       "RDJ9RjP2QviirTlATg8e3Q": 1798478499,
       "Tnk9uTNNQriY7t87iRQpVA": 1798480280,
-      "_0qfDXt9R-uDgvw5zmUzjA": 1798482103
+      "_0qfDXt9R-uDgvw5zmUzjA": 1798482103,
+      "vAINTTPOTgyGMRSc2YXUOA": 1798483309
     },
     "abema-anime-3": {
       "_eUOBBSmSQ6Kt_Xulzu3dA": 1798363893,
@@ -45674,7 +45694,7 @@
       "5XqYZ5vHQni-HEQUIW47Gw": 1798478499,
       "2yaUdB8oTrWWebQfGpBRZQ": 1798480280,
       "q9z0pfIsQAGgRAGK2SGHIg": 1798482103,
-      "F9cFFSd9Sm6L5udatrYmlA": 1798482699
+      "F9cFFSd9Sm6L5udatrYmlA": 1798483309
     },
     "abema-special": {
       "bNq-pUIQRXSamIpxjiL-ZA": 1798328501,
@@ -45719,7 +45739,7 @@
       "rgCYMMHySNCRx_4r5VV6KQ": 1798462910,
       "xO03gnQMR7-3nnhLdZxRsw": 1798467662,
       "rKUEYm9NSiaC7AS6bNEkog": 1798479076,
-      "ldKWbf_sS_a6Wm-n_W71lA": 1798482699
+      "ldKWbf_sS_a6Wm-n_W71lA": 1798483309
     },
     "special-plus": {
       "avryImOmTfeACe0lBlOxwg": 1798449806,
@@ -45757,7 +45777,7 @@
       "tdrHJJUsQoOSA6w6nngZzg": 1798474926,
       "1zM1pIprSXmtkIN02E6bkg": 1798478499,
       "5uxkzedJRJCrSP6DndT4Hw": 1798482103,
-      "tXzWmeRMRQe84c9tKrxfiA": 1798482699
+      "tXzWmeRMRQe84c9tKrxfiA": 1798483309
     },
     "special-plus-7": {
       "NCAkU_Y5S4SVfLz_DknrIA": 1798297271,
@@ -45812,7 +45832,7 @@
       "6RwaT1dbQg2BiZSlTwAO3A": 1798478499,
       "d1ZzntMjQl2KgdzAGQJg1Q": 1798480823,
       "SCFJ1CqKTPy3qeGsckWBGg": 1798482699,
-      "dlG425m7Tregza4g3uYVqA": 1798437722,
+      "dlG425m7Tregza4g3uYVqA": 1798483309,
       "tZL03D2aTOO7VW7vug8Vjg": 1798438933,
       "D-GExHgLRdWzFZUuDJBxOw": 1798441333,
       "cXy2UdibT4mTzoq1XDl4RQ": 1798442535,
@@ -45912,7 +45932,7 @@
       "hkGNScZ4RziFEGPwuPMVGQ": 1798479076,
       "kVGRHYwIRVKVL4ecI94fOA": 1798480823,
       "uUGpLVy_RnqfDwwicz7qcA": 1798482103,
-      "iCqqlSzZQMSWswl50Vs9gw": 1798482699
+      "iCqqlSzZQMSWswl50Vs9gw": 1798483309
     },
     "isekai-anime-2": {
       "ro2lUqkIRF-LN0worWOEMA": 1798297271,
@@ -45970,7 +45990,7 @@
       "QIjOGNO9T9iyCDcO87mQ_w": 1798478499,
       "Bsgwvz3NQCG-90Xl70K7JA": 1798480823,
       "w1vWgND1SgOxxS2gdViZOQ": 1798482699,
-      "Rr1rc6ShTdKcHkvr5PF-1Q": 1798441333,
+      "Rr1rc6ShTdKcHkvr5PF-1Q": 1798483309,
       "bgLSkomzSbGpGPaSB8Lldg": 1798443100,
       "uNKccXN1SBe5_p50wIa2YQ": 1798444323,
       "bd7NFfkVTmyvjvpElobhRA": 1798446701,
@@ -46054,7 +46074,7 @@
       "HV48phXrSGeibY-_V_WW0w": 1798478499,
       "cwqhpDWmSw-yxs_H7YdxIw": 1798480280,
       "Bff6PNDuR4uqSF4e8p92Yw": 1798482103,
-      "nLOzSvDFQiW50YKq_KiOLQ": 1798482699
+      "nLOzSvDFQiW50YKq_KiOLQ": 1798483309
     },
     "late-night-anime": {
       "tARXU6-sRjesQP4H5GJuDQ": 1798298494,
@@ -46136,7 +46156,8 @@
       "qME-RNyrRoO5j-k-i3gRXA": 1798476738,
       "uJyvQCoiRbCSMWTB4Oc-aA": 1798479076,
       "EFNzKH5eROWO9LBzUyM7xQ": 1798480823,
-      "2e1MYv48QjexEieYjvylsQ": 1798482699
+      "2e1MYv48QjexEieYjvylsQ": 1798482699,
+      "w8IYms8aTruHhwFX0RJgyw": 1798483309
     },
     "anime-live": {
       "33kNM9bNSQuTKmoDtIl3_g": 1798469488,
@@ -46319,7 +46340,8 @@
       "fmwlZoOSRqW5Pgjd8d4Blg": 1798476738,
       "0ZmWam4VSDatlMzc-pEx0g": 1798478499,
       "SJb3t3yfQpGhTvFu6M2Dsw": 1798480280,
-      "GuETmqvNR4-0XI9VHeaivg": 1798482103
+      "GuETmqvNR4-0XI9VHeaivg": 1798482103,
+      "8TmCumXQT6W5S7XLryfQdQ": 1798483309
     },
     "chibimaruko": {
       "RfliR0SQSWSes4CcXzPyLw": 1798298494,
@@ -46362,7 +46384,7 @@
       "7-v3VBRSTbO8CYvXGfD9Rg": 1798478499,
       "Sp99QLDTQJaiqd272nQywA": 1798480280,
       "fZaAE-qyQyWkkUJyvx1_Lw": 1798482103,
-      "Pf1Halr7QYKq54Kq6EJqxQ": 1798482699
+      "Pf1Halr7QYKq54Kq6EJqxQ": 1798483309
     },
     "atashinchi": {
       "NWQpXx4SSWS272gz1OnYdg": 1798297271,
@@ -46463,7 +46485,7 @@
       "YNmBXfxRTIifNBUGnCtWgg": 1798480823,
       "IHDCPA5YQnGpBgZXX547lg": 1798482103,
       "HsASnGCdTza2Qs7116zUXg": 1798482699,
-      "iRt-BYONSFysTOHkgFHNXQ": 1798454528,
+      "iRt-BYONSFysTOHkgFHNXQ": 1798483309,
       "iyn1s8HsSCecXrpeymgIng": 1798455106,
       "Y3T3opjaShy_AJP0-4MkiA": 1798458688,
       "EvjN1W0cS8OBRYWP_JoyTA": 1798438331,
@@ -46608,7 +46630,7 @@
       "M_XINPjDQ6int80O_PORog": 1798478499,
       "4gYnGcpQTRaSe9qrXw3V-Q": 1798480280,
       "MZ9bPau4RfyUwPk08AWzWg": 1798482103,
-      "iWYS2runQ4aTgjXo6QetnQ": 1798482699
+      "iWYS2runQ4aTgjXo6QetnQ": 1798483309
     },
     "onepiece": {
       "v3WRIl4kS7i1UpOZemmlCg": 1798356101,
@@ -46649,7 +46671,8 @@
       "flDu6pOWRsKO9DPUcsnxtw": 1798477288,
       "MlfCuZehS7Oxarf-giDXNA": 1798479076,
       "Nq0HbFrTQCOSGRp9YXemLQ": 1798480823,
-      "F1C7J1fnTDitbftno_Vvuw": 1798482699
+      "F1C7J1fnTDitbftno_Vvuw": 1798482699,
+      "Y3StTbwsTVWD9HVAIYZJhw": 1798483309
     },
     "family-anime-1": {
       "3zI72S6mRdSE8uDEiVI8EA": 1798297937,
@@ -46683,7 +46706,7 @@
       "a9FR6DlaT56LNdq9g98GpA": 1798477923,
       "Tx-nMN3sRX6xe6URYPmZoA": 1798479696,
       "z-BS1weUSF6KvNj7hv-uiw": 1798482103,
-      "ylP_dFAyQ8O20w8ZnFzx1Q": 1798482699,
+      "ylP_dFAyQ8O20w8ZnFzx1Q": 1798483309,
       "awudfYo1TiKFePHB-rFOug": 1798456887,
       "wlF9l6WhQka-BxQK-T6jZw": 1798458688,
       "m-42d91FQx6TDqBw1XFDNg": 1798460491,
@@ -46727,7 +46750,7 @@
       "UIKhDgaATOWdt7btDmpjuQ": 1798478499,
       "J1tY-XcZRxyFHRElI0etXg": 1798480280,
       "XoCv3pX1QP2coXKroeh2pA": 1798482103,
-      "uyhITJV1Q2C_CQuR4i7Qcw": 1798482699,
+      "uyhITJV1Q2C_CQuR4i7Qcw": 1798483309,
       "P0Dhd-l-RuSzmGBMe_yNCw": 1798410132,
       "7zxgyrx6Qzi6I3M5oAFxsA": 1798411937,
       "eKYUjH1WSImkdOFEzUYhXw": 1798413094,
@@ -46798,7 +46821,7 @@
       "OuvTYXvaRUa0aq2WgHxd-w": 1798478499,
       "nOutk7IwTUesfY4Yvn5xUw": 1798480280,
       "QM-TvdccSVyVaCxfCfNPiw": 1798481509,
-      "gHNqsaIXRh-P6MGlfxIg-w": 1798482699
+      "gHNqsaIXRh-P6MGlfxIg-w": 1798483309
     },
     "tenipuri": {
       "eDHSqet4RsenZ5dNk_VX8g": 1798298494,
@@ -46905,7 +46928,7 @@
       "9EU_-oD3TGKk59EU4SxDqA": 1798478499,
       "NBTHe-8vQGeD7MApf3-w0g": 1798480280,
       "mNBqUVvzSCSxtVNlJMZxpg": 1798482103,
-      "z-Hrr2BKS4aH5LkapLSO2w": 1798482699,
+      "z-Hrr2BKS4aH5LkapLSO2w": 1798483309,
       "oyugsvw2TIWZ9peKJSwB9g": 1798442535,
       "TWHslb9aTIWN0AaatIoUVQ": 1798444323,
       "gu2u16-vRlmFfbSoxRYHXg": 1798446103,
@@ -46971,7 +46994,7 @@
       "3jbMDKDNSF69nGoC6KFGpA": 1798478499,
       "Wd_Rs61fQJSgh6idPL1HyQ": 1798480280,
       "t8PdhA7sS4-9WEPqGxJ1jw": 1798482103,
-      "ZKihYI48SpW_rvkasw5org": 1798482699
+      "ZKihYI48SpW_rvkasw5org": 1798483309
     },
     "00s-anime-1": {
       "gorTB6fMTteKB1kYFNNoGg": 1798298494,
@@ -47097,7 +47120,7 @@
       "O4ZlLJa3TqGhdpJ8KvWdiA": 1798470670,
       "JFJFZHJpSsGLgSwoiwBluA": 1798474309,
       "EiwLbWtYS2aFMOT0I-QC_w": 1798479076,
-      "wa-LRsjaTBevOPmjRmbjAw": 1798482699
+      "wa-LRsjaTBevOPmjRmbjAw": 1798483309
     },
     "k-world": {
       "vgnOwky3R9mfKs90LcQ_Nw": 1798372276,
@@ -47139,7 +47162,7 @@
       "pDTZ9G0_TkiMpw1Wy_kJ9Q": 1798461111,
       "82M5DlkCTAi5Sb4Qsg8z_g": 1798462910,
       "gkdacEnYROuhbJ394Vee6w": 1798474926,
-      "stCuqwAjSfemqmKnbvghhg": 1798482699
+      "stCuqwAjSfemqmKnbvghhg": 1798483309
     },
     "asia-drama-4": {
       "Ybwym0HmSKaMpUe0DI6ZAg": 1798299093,
@@ -47186,7 +47209,7 @@
       "rHjfFLQ9SwWeL1CPvirl1w": 1798468281,
       "6HPVdZOoRDSRtPnPVtOhig": 1798470670,
       "6WfguXI8Rzaz4f-UVy108A": 1798479696,
-      "cXc9acluRmyIHDirYz-txQ": 1798482699
+      "cXc9acluRmyIHDirYz-txQ": 1798483309
     },
     "chinese-drama": {
       "UbT6KUBfQQ2jO45SY_58gw": 1798298494,
@@ -47246,7 +47269,8 @@
       "QJkQ_wr6TVa94OffFalJ6A": 1798472487,
       "nMrdnvNqRmCddxnWdBQpJg": 1798476082,
       "kcyUJQf8RFOI9zCTV9S7dA": 1798479076,
-      "MSsMujQpQyi4QqbS71Hbpg": 1798482699
+      "MSsMujQpQyi4QqbS71Hbpg": 1798482699,
+      "upn3WF6ZS2uIdPO8fUE1Mg": 1798483309
     },
     "asia-love-comedy": {
       "23fs6nRGR4qwqHmc041NjQ": 1798299093,
@@ -47303,7 +47327,7 @@
       "97ShrNvTQNy3c1uqsC4Ekg": 1798470670,
       "JeaS3ML6S2qKaA8ohfhCuQ": 1798474926,
       "vxhSfdWeRzqSgAU0sWLVCw": 1798479696,
-      "WKeqVNX2R3CcPjfSyyNaxQ": 1798482699
+      "WKeqVNX2R3CcPjfSyyNaxQ": 1798483309
     },
     "asia-historical": {
       "XDTzD9QpS_-qqK6NvB3snw": 1798298494,
@@ -47352,7 +47376,7 @@
       "3Azb5zEhQiubZ1MqeprdAg": 1798470132,
       "VaEQ8Vl6Rq2p0flseQx6ng": 1798474309,
       "2_rrD3K4TLecKn8INbybtg": 1798479076,
-      "7j2Wxr4cSo2L3F8yoaQ3UA": 1798482699
+      "7j2Wxr4cSo2L3F8yoaQ3UA": 1798483309
     },
     "drama": {
       "0wMFHD2aS1usHK-gNROMKg": 1798300267,
@@ -47370,7 +47394,7 @@
       "pH3PUYhkTSK8l1o42UyMyQ": 1798360500,
       "rhoSQs0bQjqC6omVdpOvpw": 1798373503,
       "lh1UEoa4SeCk6w-f8zND_g": 1798474926,
-      "IaWl8zsUT2qD7vwK3D9Qfg": 1798482699,
+      "IaWl8zsUT2qD7vwK3D9Qfg": 1798483309,
       "sfzSShBVS0CKY9mwpvOOZg": 1798462330,
       "qyAqWNqAQ9SZTHJJK8qjFg": 1798464089,
       "SvvPBQLzTQmye1FGmY7c1A": 1798465924,
@@ -47391,7 +47415,7 @@
       "kqKVd7TnShCf7WwKRwMB3w": 1798380674,
       "1jsXaUiLQdu6aqbFlmxeNA": 1798386101,
       "10RRJRaTTayG99vrI0czIg": 1798403542,
-      "RAGgknalS4SB3wPa-ox7MQ": 1798482699,
+      "RAGgknalS4SB3wPa-ox7MQ": 1798483309,
       "ItxSzwh0T5OB2ERVayt4nw": 1798478499,
       "5ATH-o4DRDiGsU0SoKzFog": 1798462330,
       "UrmHutnLRZGpSR2SepjvSg": 1798465924,
@@ -47408,7 +47432,7 @@
       "aJKZNJAHQ0KwrFXKU497Fw": 1798380674,
       "9-Fn1P67Tviw9iDyATjFCA": 1798381330,
       "H1TdMr-HTgquszfpiHlwnA": 1798382531,
-      "Zd0p0lWVSYmyuqDWzCLBjA": 1798482699,
+      "Zd0p0lWVSYmyuqDWzCLBjA": 1798483309,
       "gHgPp7MCQpq8oyvHS9mWjw": 1798480280,
       "ejBeEeIhREmDopiY07an-Q": 1798473083,
       "EIYjfA66RiqE-PkbCaI1Qg": 1798476082,
@@ -47457,7 +47481,7 @@
       "dRfcv-fnRca0kijoqTp3ng": 1798470132,
       "YQxqgUhgRQGtQxsw3Jcb1A": 1798474309,
       "PbkXMV5eTD-wxdg5ANCTnA": 1798480823,
-      "8jFruT0MTn-XUXeJtTs39g": 1798482699
+      "8jFruT0MTn-XUXeJtTs39g": 1798483309
     },
     "shogi": {
       "tOEt312yQ3yA-iRab8fUeA": 1798309898,
@@ -47469,7 +47493,7 @@
       "FSa6fmZWRw2DBAyU1MXoeA": 1798411400,
       "AlYkdGmaSaCP-ASODVFnMg": 1798418507,
       "dHnFfOX4Sn2z4BYEHQE74Q": 1798465924,
-      "dU2fCuxKT1q6z5TmMPe1-g": 1798482699
+      "dU2fCuxKT1q6z5TmMPe1-g": 1798483309
     },
     "world-sports": {
       "tdr3BdnZSUGRFZP7MHDQow": 1798477288,
@@ -47494,7 +47518,7 @@
       "E40oN-dqQO2MONdkSv5HVw": 1798452737,
       "BFgH13__R0u_My6ICHYTug": 1798455106,
       "gDxEKDxKTu-sL4Xvvr9bmw": 1798456887,
-      "W7cTmuJPQH2rz9Gd1deaIw": 1798482699
+      "W7cTmuJPQH2rz9Gd1deaIw": 1798483309
     },
     "fighting-sports": {
       "IWBqkJ9ERRCwQ4lX5SKxsw": 1798360500,
@@ -47513,7 +47537,7 @@
       "dsJjtEWnRUaByk-w1A-TDQ": 1798413094,
       "JSAh3lxRRu-AQ7B7_EaPkA": 1798426301,
       "dM9-RXTET52BNFT1-EHWZw": 1798438933,
-      "i13QQSr6So-XmJipxv4zGg": 1798482699
+      "i13QQSr6So-XmJipxv4zGg": 1798483309
     },
     "rizin": {
       "jmTA1TSQRIKgMUNk9PZsnQ": 1798324313,
@@ -47533,7 +47557,7 @@
       "aV5VVimzTZKwphBvEEmvsQ": 1798404721,
       "b9ierTB1Rhm1Be5L-toFJA": 1798458688,
       "9r5JFTSyR5Or1iIH0GBVUw": 1798468281,
-      "X2HxbdnDRUKlFoG9xIyU_Q": 1798482699
+      "X2HxbdnDRUKlFoG9xIyU_Q": 1798483309
     },
     "njpw": {
       "EzKqwS1jSbu_6luMkMhipw": 1798409495,
@@ -47607,7 +47631,7 @@
       "KLTXImZtRGy-SKKw9pTwjA": 1798479076,
       "dnY8oKZER-2T6BZX81gLCA": 1798480280,
       "KI36MZZVTJmdYLaO7Fys-Q": 1798481509,
-      "8gVgmmvXQ2GGIuOPmbhgeA": 1798482699
+      "8gVgmmvXQ2GGIuOPmbhgeA": 1798483309
     },
     "noah": {
       "enG0ge3CTG2Cx_byfwGNAA": 1798315964,
@@ -47624,7 +47648,7 @@
       "oOhtsJs4TgO13rWDTFa4Gg": 1798422760,
       "_Rhg0URwSry-YqeGSlv3Pg": 1798423953,
       "z0FEgh0hSIWZU-zDzsxfew": 1798425110,
-      "gLjH8gOxTw2nqDiPLNr-9A": 1798482699,
+      "gLjH8gOxTw2nqDiPLNr-9A": 1798483309,
       "gzwgG5MlQBqzuY_YnDwHqQ": 1798455694,
       "u2AEFNazRzu2V1iYW8KNmw": 1798468281
     },
@@ -47688,7 +47712,7 @@
       "sUiERIkqTNSf6IMuVqcy2w": 1798463633,
       "wwymEc4SR1CAqlnz5Pl3XQ": 1798465924,
       "KTlPtAp6RU2xvlDtAYCvxQ": 1798476082,
-      "VuuKZlqoT9iXU5oy4tNfzA": 1798482699
+      "VuuKZlqoT9iXU5oy4tNfzA": 1798483309
     },
     "fishing": {
       "pRHdJiQbTTqrwYRu9vsnuw": 1798455106,
@@ -47715,7 +47739,7 @@
       "QanwO8qNSkemUxXfe6cYTg": 1798383279,
       "P2IFunDOTROmtJ-33O_2fw": 1798394147,
       "GiRpNQxdS8uiDawKNwucww": 1798480280,
-      "EywAZ4RUQh2gWVAOH8r8sw": 1798482699,
+      "EywAZ4RUQh2gWVAOH8r8sw": 1798483309,
       "mcBmPCvjRbmNptT1-plHGg": 1798393319,
       "zSkcgr6IS7GcUel0Gx89HQ": 1798397534,
       "yAjzwjzUTjaRjd_wW7MtWQ": 1798433586,
@@ -47804,7 +47828,8 @@
       "iG_j5DRuTiC2EsJcvOY_eQ": 1798477288,
       "S6B29UmQTM-fQZ6yA2vwgw": 1798479076,
       "swziFtDBSzefs2DnhSiP5A": 1798480280,
-      "r8Gww-ghSBeaGGlSPECE8w": 1798482103
+      "r8Gww-ghSBeaGGlSPECE8w": 1798482103,
+      "x52rEJv2RrSp-9-WhfnuHA": 1798483309
     },
     "isekai-anime-3": {
       "wO-GMzYVRKmZmphr2rDJ8g": 1798298494,
@@ -47876,7 +47901,7 @@
       "JdFCV7VtSBeKhw4IdMbCfw": 1798478499,
       "NJIjUJYHRyWba2O_OLHYEQ": 1798480280,
       "asFTGyRGR5ajBwfxJ0Mevw": 1798482103,
-      "NbXGn7PFQ3eb-WfGSTudYA": 1798482699
+      "NbXGn7PFQ3eb-WfGSTudYA": 1798483309
     },
     "lovecomedy-anime": {
       "AZxn0Q_FSgSNghJ8b5JJ1A": 1798336289,
@@ -47924,7 +47949,7 @@
       "oKhgxXnlRG2iHDf-qnOOWQ": 1798478499,
       "VPBXajTtSHW1Pf2cE1xwfw": 1798480280,
       "do1p4mCjT1mT_PFZFvFaNg": 1798482103,
-      "qFtSQM3sRfOpzsRT4gB-MA": 1798482699,
+      "qFtSQM3sRfOpzsRT4gB-MA": 1798483309,
       "k2dFfWMQQPieldDtUDNL0w": 1798440765,
       "VWAoiAT-R5WwMpGchlQi_w": 1798442535,
       "nqx6hs_0Q2GaYpiyDASWqA": 1798444323
@@ -48020,7 +48045,8 @@
       "E8UND_alSWibF7iCZ0rVDQ": 1798477288,
       "U2HNEur9SeuOTFnrKEbw7g": 1798479076,
       "rL6eoyt9SWmNL1WLlI02ZA": 1798480823,
-      "az3qT6TMSgOvPDZ39A_QWA": 1798482103
+      "az3qT6TMSgOvPDZ39A_QWA": 1798482103,
+      "z5W_wMIyRN-79flByD5M2Q": 1798483309
     },
     "conan": {
       "_t4AOUaTRtiB1F_kABDneQ": 1798327349,
@@ -48110,7 +48136,7 @@
       "OU4KOMr3TL6aiRhoqwW9WQ": 1798474926,
       "g6mSjcOmQJWFUNWzp1lC4A": 1798477288,
       "iWU-5gAIToGRCkWThFRhcg": 1798479076,
-      "dsvbAL4RQpWSfQytwQTyTw": 1798482699
+      "dsvbAL4RQpWSfQytwQTyTw": 1798483309
     },
     "asia-loveromance": {
       "lXblqwT0QdKH8sSK4Cgq5A": 1798297937,
@@ -48188,7 +48214,7 @@
       "oY3OpeJVQtO5sUuNlMSGWg": 1798473716,
       "jtmxROi6TCqhd3SEouqswg": 1798477923,
       "SoBXpuMGRreWz_psXfwNOQ": 1798480280,
-      "sosPZW-ITDqhJSzio4FjOw": 1798482699
+      "sosPZW-ITDqhJSzio4FjOw": 1798483309
     },
     "isekai-anime-4": {
       "c6IICS44TZi5-2Uvu9MyXg": 1798298494,
@@ -48299,7 +48325,8 @@
       "fdujysvfTi6rghPXalu6rQ": 1798467662,
       "xQBHiFUnTyKpUx7zj6amCg": 1798468905,
       "E7XCkr0YTACO_T0AMWiJjw": 1798470670,
-      "ak1USFFORD-n327aWsmg_A": 1798482699
+      "ak1USFFORD-n327aWsmg_A": 1798482699,
+      "arJeHr_BSTaXh-Y6tUDj0w": 1798483309
     },
     "poker": {
       "FEaG9VsaSreI7w2Z7D-IqQ": 1798331531,
@@ -48333,7 +48360,7 @@
       "z2nuiPP6S96waRMoqmkeHg": 1798456887,
       "eoKddDS9Tlq6kCEStGSBkA": 1798460491,
       "47Q7iVXfRICu9ZmETI0gvA": 1798480280,
-      "ZwYm02v1RT-m2-BmVY2ehA": 1798482699
+      "ZwYm02v1RT-m2-BmVY2ehA": 1798483309
     },
     "shinchan": {
       "9Bki-ntoSHOsCxkqdq572g": 1798417306,
@@ -48373,7 +48400,7 @@
       "4XoAPYJyRPiKiPHIgOFRgg": 1798481509,
       "1DouNAkZQ9aQiswNx9BDqA": 1798482103,
       "cqfXo1xsRPK3yDw9wP3xJA": 1798482699,
-      "4HrW1uj7Sr-NDaTu99ML4g": 1798431126,
+      "4HrW1uj7Sr-NDaTu99ML4g": 1798483309,
       "miDqsFwgTDe1TdT6f8NK6A": 1798470670,
       "MHIbIJPMRCC0lv-nKuF0bQ": 1798478499,
       "Bj1I9n9oR_6NRF9PGBctRw": 1798452101,
