@@ -167,11 +167,6 @@ https://linear-abematv.akamaized.net/channel/special-plus-7/manifest.mpd
 #EXTINF:-1 tvg-id="sponge-bob" tvg-logo="https://image.p-c2-x.abema-tv.com/image/channels/sponge-bob/logo.png" group-title="Anime World" catchup="default" catchup-days="7" catchup-source="https://obnoxious-elysia-herycp-161a17d4.koyeb.app/api/abema/mpd?redirect=1&channel=sponge-bob&start={utc}", Spongebob Squarepants (スポンジ・ボブチャンネル)
 https://linear-abematv.akamaized.net/channel/sponge-bob/manifest.mpd
 
-#EXTINF:-1 tvg-id="tenipuri" tvg-logo="https://image.p-c2-x.abema-tv.com/image/channels/tenipuri/logo.png" group-title="Anime World" catchup="default" catchup-days="7" catchup-source="https://obnoxious-elysia-herycp-161a17d4.koyeb.app/api/abema/mpd?redirect=1&channel=tenipuri&start={utc}", Tenis Prince (テニスの王子様チャンネル)
-#KODIPROP:inputstream.adaptive.license_type=clearkey
-#KODIPROP:inputstream.adaptive.license_key=https://obnoxious-elysia-herycp-161a17d4.koyeb.app/api/abema/clearkey/jwk?channel=tenipuri
-https://linear-abematv.akamaized.net/channel/tenipuri/manifest.mpd
-
 #EXTINF:-1 tvg-id="fighting-sports" tvg-logo="https://image.p-c2-x.abema-tv.com/image/channels/fighting-sports/logo.png" group-title="Sports & Racing" catchup="default" catchup-days="7" catchup-source="https://obnoxious-elysia-herycp-161a17d4.koyeb.app/api/abema/mpd?redirect=1&channel=fighting-sports&start={utc}", Combat & Fighting (格闘チャンネル)
 #KODIPROP:inputstream.adaptive.license_type=clearkey
 #KODIPROP:inputstream.adaptive.license_key=https://obnoxious-elysia-herycp-161a17d4.koyeb.app/api/abema/clearkey/jwk?channel=fighting-sports
