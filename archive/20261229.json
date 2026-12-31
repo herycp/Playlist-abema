@@ -20089,6 +20089,11 @@
       "program_id": "__live__",
       "kids": [
         {
+          "kid": "8BuPqJeARq6UV5VheZzreA",
+          "k": "UtmKFW6ASTmr_ImVzxGD-w",
+          "kty": "oct"
+        },
+        {
           "kid": "N7MC7qRcRiioQJSt5ljlLw",
           "k": "Vv2adLSARgel02xRnXknQQ",
           "kty": "oct"
@@ -20114,9 +20119,9 @@
           "kty": "oct"
         }
       ],
-      "last_seen": 1798507762,
+      "last_seen": 1798554692,
       "first_seen": 1798507762,
-      "archived_at": 1798725758
+      "archived_at": 1798728084
     },
     "mahjong:__live__": {
       "channel_id": "mahjong",
@@ -20875,14 +20880,19 @@
       "program_id": "__live__",
       "kids": [
         {
+          "kid": "hc4jfcQaRtaTVb_JCDz4bw",
+          "k": "PWnmNPZARIu8UPjAnLwQ2A",
+          "kty": "oct"
+        },
+        {
           "kid": "aW6hHZtlQnKgg_7xrDx0Ew",
           "k": "z4D4lirxRueYt6cMdLyBNg",
           "kty": "oct"
         }
       ],
-      "last_seen": 1798554060,
+      "last_seen": 1798554692,
       "first_seen": 1798554060,
-      "archived_at": 1798726932
+      "archived_at": 1798728084
     },
     "chibimaruko:__live__": {
       "channel_id": "chibimaruko",
@@ -21013,8 +21023,8 @@
   },
   "__meta__": {
     "archive_date": "20261229",
-    "updated_at": "2026-12-31T14:22:12.217840+00:00",
+    "updated_at": "2026-12-31T14:41:24.189015+00:00",
     "count": 1231,
-    "total_kids": 1749
+    "total_kids": 1751
   }
 }
