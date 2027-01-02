@@ -1,13 +1,13 @@
 {
   "__meta__": {
-    "date": "20270102",
-    "updated_at": "2027-01-02T14:51:03.385240+00:00",
-    "remaining": 1799,
-    "items_with_saved_kids": 0,
+    "date": "20270103",
+    "updated_at": "2027-01-02T15:01:27.871781+00:00",
+    "remaining": 1744,
+    "items_with_saved_kids": 18,
     "marked_for_delete": 0,
     "mpd_abandoned": 0,
-    "currently_throttled": 1343,
-    "total_mpd_attempts": 2465,
+    "currently_throttled": 1258,
+    "total_mpd_attempts": 2508,
     "schedule_refreshed_at": 1798900915
   },
   "items": {
@@ -181,10 +181,10 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 1,
-      "next_mpd_try_at": 1798902046,
+      "mpd_attempts": 2,
+      "next_mpd_try_at": 1798902664,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": 1798901446,
+      "mpd_last_checked_at": 1798902064,
       "mpd_last_err": "mpd_404"
     },
     "abema-anime-3:316-1_s40_p1": {
@@ -727,24 +727,6 @@
       "mpd_abandoned": false,
       "mpd_last_checked_at": null
     },
-    "abema-anime-2:19-86_s1_p23": {
-      "channel_id": "abema-anime-2",
-      "program_id": "19-86_s1_p23",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "8coohhNBfwGLJ3",
-          "slot_title": "SPY×FAMILY Season 1 #1〜25【無料ビデオ1週間】",
-          "start_at": 1798858800,
-          "end_at": 1798903800
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901215,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
     "abema-anime-2:19-86_s3_p38": {
       "channel_id": "abema-anime-2",
       "program_id": "19-86_s3_p38",
@@ -1099,11 +1081,14 @@
           "end_at": 1798947000
         }
       ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901815,
+      "reason": "key_400_atau_belum_tersedia",
+      "mpd_attempts": 1,
+      "next_mpd_try_at": null,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1798902064,
+      "kids": [
+        "9V6KM_dxQga4USjMF6fbTA"
+      ]
     },
     "abema-anime-2:5-8_s0_p77": {
       "channel_id": "abema-anime-2",
@@ -1117,11 +1102,14 @@
           "end_at": 1798947000
         }
       ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901815,
+      "reason": "key_400_atau_belum_tersedia",
+      "mpd_attempts": 1,
+      "next_mpd_try_at": null,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1798902064,
+      "kids": [
+        "zAXkhvlwR96JzSTo9CtnfA"
+      ]
     },
     "abema-anime-2:5-8_s0_p78": {
       "channel_id": "abema-anime-2",
@@ -1135,11 +1123,14 @@
           "end_at": 1798947000
         }
       ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901815,
+      "reason": "key_400_atau_belum_tersedia",
+      "mpd_attempts": 1,
+      "next_mpd_try_at": null,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1798902064,
+      "kids": [
+        "lx5i2tavQM-VZSdpKplxpA"
+      ]
     },
     "abema-anime-2:5-8_s0_p79": {
       "channel_id": "abema-anime-2",
@@ -1892,10 +1883,11 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901815,
+      "mpd_attempts": 1,
+      "next_mpd_try_at": 1798902964,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1798902064,
+      "mpd_last_err": "mpd_404"
     },
     "abema-anime-3:5-87_s1_p1": {
       "channel_id": "abema-anime-3",
@@ -2506,24 +2498,6 @@
       "reason": "belum dapat key",
       "mpd_attempts": 0,
       "next_mpd_try_at": 1798901215,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
-    "abema-special:90-1612_s2027_p10": {
-      "channel_id": "abema-special",
-      "program_id": "90-1612_s2027_p10",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "9xmekyczARGaKH",
-          "slot_title": "鶴瓶＆ナイナイの英語禁止ボウリング2027",
-          "start_at": 1798908000,
-          "end_at": 1798913400
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901815,
       "mpd_abandoned": false,
       "mpd_last_checked_at": null
     },
@@ -3145,30 +3119,6 @@
       "mpd_abandoned": false,
       "mpd_last_checked_at": null
     },
-    "special-plus:90-2077_s1_p1": {
-      "channel_id": "special-plus",
-      "program_id": "90-2077_s1_p1",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "9xmeirkU13H11Z",
-          "slot_title": "HEADS-UP DUNGEON#1 芸能人 VS 世界のヨコサワ率いる最強プロ",
-          "start_at": 1798904700,
-          "end_at": 1798908300
-        },
-        {
-          "slot_id": "9xmekNLswhjwW7",
-          "slot_title": "HEADS-UP DUNGEON#1 芸能人 VS 世界のヨコサワ率いる最強プロ",
-          "start_at": 1798948500,
-          "end_at": 1798952100
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901815,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
     "special-plus:88-77_s1_p373": {
       "channel_id": "special-plus",
       "program_id": "88-77_s1_p373",
@@ -3772,78 +3722,6 @@
       "reason": "belum dapat key",
       "mpd_attempts": 0,
       "next_mpd_try_at": 1798904515,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
-    "special-plus-2:90-1833_s5_p2004": {
-      "channel_id": "special-plus-2",
-      "program_id": "90-1833_s5_p2004",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "8g5WvJEaEgc4fq",
-          "slot_title": "「山本裕典、ホストになる。 」最強カリスマ集団衝突編【2026年人気バラエティ】",
-          "start_at": 1798898700,
-          "end_at": 1798912200
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901215,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
-    "special-plus-2:90-1833_s5_p2005": {
-      "channel_id": "special-plus-2",
-      "program_id": "90-1833_s5_p2005",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "8g5WvJEaEgc4fq",
-          "slot_title": "「山本裕典、ホストになる。 」最強カリスマ集団衝突編【2026年人気バラエティ】",
-          "start_at": 1798898700,
-          "end_at": 1798912200
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901215,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
-    "special-plus-2:90-1833_s5_p2006": {
-      "channel_id": "special-plus-2",
-      "program_id": "90-1833_s5_p2006",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "8g5WvJEaEgc4fq",
-          "slot_title": "「山本裕典、ホストになる。 」最強カリスマ集団衝突編【2026年人気バラエティ】",
-          "start_at": 1798898700,
-          "end_at": 1798912200
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901215,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
-    "special-plus-2:90-1833_s5_p2007": {
-      "channel_id": "special-plus-2",
-      "program_id": "90-1833_s5_p2007",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "8g5WvJEaEgc4fq",
-          "slot_title": "「山本裕典、ホストになる。 」最強カリスマ集団衝突編【2026年人気バラエティ】",
-          "start_at": 1798898700,
-          "end_at": 1798912200
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901215,
       "mpd_abandoned": false,
       "mpd_last_checked_at": null
     },
@@ -5563,78 +5441,6 @@
       "mpd_abandoned": false,
       "mpd_last_checked_at": null
     },
-    "special-plus-7:149-11_s2_p23": {
-      "channel_id": "special-plus-7",
-      "program_id": "149-11_s2_p23",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "8j5kGsQEvhA2K1",
-          "slot_title": "無職転生 Ⅱ ～異世界行ったら本気だす～ #0〜24【無料ビデオ1週間】",
-          "start_at": 1798900200,
-          "end_at": 1798945200
-        },
-        {
-          "slot_id": "8j5kHAz5tXmMYB",
-          "slot_title": "無職転生 Ⅱ ～異世界行ったら本気だす～ #0〜24【無料ビデオ1週間】",
-          "start_at": 1798945200,
-          "end_at": 1798990200
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901215,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
-    "special-plus-7:149-11_s2_p24": {
-      "channel_id": "special-plus-7",
-      "program_id": "149-11_s2_p24",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "8j5kGsQEvhA2K1",
-          "slot_title": "無職転生 Ⅱ ～異世界行ったら本気だす～ #0〜24【無料ビデオ1週間】",
-          "start_at": 1798900200,
-          "end_at": 1798945200
-        },
-        {
-          "slot_id": "8j5kHAz5tXmMYB",
-          "slot_title": "無職転生 Ⅱ ～異世界行ったら本気だす～ #0〜24【無料ビデオ1週間】",
-          "start_at": 1798945200,
-          "end_at": 1798990200
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901215,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
-    "special-plus-7:149-11_s2_p25": {
-      "channel_id": "special-plus-7",
-      "program_id": "149-11_s2_p25",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "8j5kGsQEvhA2K1",
-          "slot_title": "無職転生 Ⅱ ～異世界行ったら本気だす～ #0〜24【無料ビデオ1週間】",
-          "start_at": 1798900200,
-          "end_at": 1798945200
-        },
-        {
-          "slot_id": "8j5kHAz5tXmMYB",
-          "slot_title": "無職転生 Ⅱ ～異世界行ったら本気だす～ #0〜24【無料ビデオ1週間】",
-          "start_at": 1798945200,
-          "end_at": 1798990200
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901215,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
     "anime-special-3:199-60_s1_p1": {
       "channel_id": "anime-special-3",
       "program_id": "199-60_s1_p1",
@@ -6471,10 +6277,10 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 1,
-      "next_mpd_try_at": 1798901746,
+      "mpd_attempts": 2,
+      "next_mpd_try_at": 1798902364,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": 1798901446,
+      "mpd_last_checked_at": 1798902064,
       "mpd_last_err": "no_kid"
     },
     "anime-special-3:199-60_s1_p36": {
@@ -6496,10 +6302,10 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 1,
-      "next_mpd_try_at": 1798901746,
+      "mpd_attempts": 2,
+      "next_mpd_try_at": 1798902364,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": 1798901446,
+      "mpd_last_checked_at": 1798902064,
       "mpd_last_err": "no_kid"
     },
     "anime-special-3:199-60_s1_p37": {
@@ -6521,10 +6327,11 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901215,
+      "mpd_attempts": 1,
+      "next_mpd_try_at": 1798902364,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1798902064,
+      "mpd_last_err": "no_kid"
     },
     "anime-special-3:199-60_s1_p38": {
       "channel_id": "anime-special-3",
@@ -7420,24 +7227,6 @@
       "mpd_abandoned": false,
       "mpd_last_checked_at": null
     },
-    "isekai-anime:25-221_s1_p9": {
-      "channel_id": "isekai-anime",
-      "program_id": "25-221_s1_p9",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "9LvhXDiiKJyEBR",
-          "slot_title": "陰の実力者になりたくて！ #1〜20【無料ビデオ2週間】",
-          "start_at": 1798884000,
-          "end_at": 1798920000
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901215,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
     "isekai-anime:25-221_s1_p13": {
       "channel_id": "isekai-anime",
       "program_id": "25-221_s1_p13",
@@ -7873,78 +7662,6 @@
     "isekai-anime-2:25-40xx2hk3u5ai_s0_p7": {
       "channel_id": "isekai-anime-2",
       "program_id": "25-40xx2hk3u5ai_s0_p7",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "8coo2u171iF7bu",
-          "slot_title": "この素晴らしい世界に祝福を！ #1〜11【無料ビデオ2週間】",
-          "start_at": 1798900200,
-          "end_at": 1798920000
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901215,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
-    "isekai-anime-2:25-40xx2hk3u5ai_s0_p8": {
-      "channel_id": "isekai-anime-2",
-      "program_id": "25-40xx2hk3u5ai_s0_p8",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "8coo2u171iF7bu",
-          "slot_title": "この素晴らしい世界に祝福を！ #1〜11【無料ビデオ2週間】",
-          "start_at": 1798900200,
-          "end_at": 1798920000
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901215,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
-    "isekai-anime-2:25-40xx2hk3u5ai_s0_p9": {
-      "channel_id": "isekai-anime-2",
-      "program_id": "25-40xx2hk3u5ai_s0_p9",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "8coo2u171iF7bu",
-          "slot_title": "この素晴らしい世界に祝福を！ #1〜11【無料ビデオ2週間】",
-          "start_at": 1798900200,
-          "end_at": 1798920000
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901215,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
-    "isekai-anime-2:25-40xx2hk3u5ai_s0_p10": {
-      "channel_id": "isekai-anime-2",
-      "program_id": "25-40xx2hk3u5ai_s0_p10",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "8coo2u171iF7bu",
-          "slot_title": "この素晴らしい世界に祝福を！ #1〜11【無料ビデオ2週間】",
-          "start_at": 1798900200,
-          "end_at": 1798920000
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901215,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
-    "isekai-anime-2:25-40xx2hk3u5ai_s0_p11": {
-      "channel_id": "isekai-anime-2",
-      "program_id": "25-40xx2hk3u5ai_s0_p11",
       "program_title": "",
       "slots": [
         {
@@ -9946,78 +9663,6 @@
       "mpd_abandoned": false,
       "mpd_last_checked_at": null
     },
-    "lovecomedy-anime:26-156_s2_p13": {
-      "channel_id": "lovecomedy-anime",
-      "program_id": "26-156_s2_p13",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "9QBhHRSXNgdCw9",
-          "slot_title": "その着せ替え人形は恋をする Season 2 #13〜24【無料ビデオ1週間】",
-          "start_at": 1798896600,
-          "end_at": 1798918200
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901215,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
-    "lovecomedy-anime:26-156_s2_p14": {
-      "channel_id": "lovecomedy-anime",
-      "program_id": "26-156_s2_p14",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "9QBhHRSXNgdCw9",
-          "slot_title": "その着せ替え人形は恋をする Season 2 #13〜24【無料ビデオ1週間】",
-          "start_at": 1798896600,
-          "end_at": 1798918200
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901215,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
-    "lovecomedy-anime:26-156_s2_p15": {
-      "channel_id": "lovecomedy-anime",
-      "program_id": "26-156_s2_p15",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "9QBhHRSXNgdCw9",
-          "slot_title": "その着せ替え人形は恋をする Season 2 #13〜24【無料ビデオ1週間】",
-          "start_at": 1798896600,
-          "end_at": 1798918200
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901215,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
-    "lovecomedy-anime:26-156_s2_p16": {
-      "channel_id": "lovecomedy-anime",
-      "program_id": "26-156_s2_p16",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "9QBhHRSXNgdCw9",
-          "slot_title": "その着せ替え人形は恋をする Season 2 #13〜24【無料ビデオ1週間】",
-          "start_at": 1798896600,
-          "end_at": 1798918200
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901215,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
     "lovecomedy-anime:26-156_s2_p17": {
       "channel_id": "lovecomedy-anime",
       "program_id": "26-156_s2_p17",
@@ -10447,36 +10092,6 @@
       "reason": "belum dapat key",
       "mpd_attempts": 0,
       "next_mpd_try_at": 1798904515,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
-    "isekai-anime-3:189-68_s1_p1": {
-      "channel_id": "isekai-anime-3",
-      "program_id": "189-68_s1_p1",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "AFJf42fVt9nypK",
-          "slot_title": "ハズレ枠の【状態異常スキル】で最強 #1〜12【無料ビデオ1週間】",
-          "start_at": 1798894800,
-          "end_at": 1798916400
-        },
-        {
-          "slot_id": "AFJf1uzzVLrbEo",
-          "slot_title": "ハズレ枠の【状態異常スキル】で最強 #1〜12【無料ビデオ1週間】",
-          "start_at": 1798916400,
-          "end_at": 1798936200
-        },
-        {
-          "slot_id": "8j5kJhCHQVpk5M",
-          "slot_title": "ハズレ枠の【状態異常スキル】で最強 #1〜12【無料ビデオ1週間】",
-          "start_at": 1798959600,
-          "end_at": 1798979400
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901215,
       "mpd_abandoned": false,
       "mpd_last_checked_at": null
     },
@@ -12757,24 +12372,6 @@
     "late-night-anime:25-24ymbcanddfj_s1_p2": {
       "channel_id": "late-night-anime",
       "program_id": "25-24ymbcanddfj_s1_p2",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "8coo6DnTaGNVKd",
-          "slot_title": "ゼロの使い魔 #1〜13【無料ビデオ2週間】",
-          "start_at": 1798895100,
-          "end_at": 1798916400
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901215,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
-    "late-night-anime:25-24ymbcanddfj_s1_p3": {
-      "channel_id": "late-night-anime",
-      "program_id": "25-24ymbcanddfj_s1_p3",
       "program_title": "",
       "slots": [
         {
@@ -15568,30 +15165,6 @@
       "mpd_abandoned": false,
       "mpd_last_checked_at": null
     },
-    "anime-live3:203-26_s7_p4": {
-      "channel_id": "anime-live3",
-      "program_id": "203-26_s7_p4",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "8coo3oXd1uoA6j",
-          "slot_title": "夏目友人帳 漆 #1〜13【無料ビデオ1週間】",
-          "start_at": 1798894800,
-          "end_at": 1798916400
-        },
-        {
-          "slot_id": "8coo477TykQVKu",
-          "slot_title": "夏目友人帳 漆 #1〜13【無料ビデオ1週間】",
-          "start_at": 1798938000,
-          "end_at": 1798959600
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901215,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
     "anime-live3:203-26_s7_p8": {
       "channel_id": "anime-live3",
       "program_id": "203-26_s7_p8",
@@ -15739,42 +15312,6 @@
     "chibimaruko:482-109_s2_p11": {
       "channel_id": "chibimaruko",
       "program_id": "482-109_s2_p11",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "EoYHKgiPebVPFV",
-          "slot_title": "ちびまる子ちゃん 2期 #11〜26【無料ビデオ1週間】",
-          "start_at": 1798876800,
-          "end_at": 1798905600
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901215,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
-    "chibimaruko:482-109_s2_p12": {
-      "channel_id": "chibimaruko",
-      "program_id": "482-109_s2_p12",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "EoYHKgiPebVPFV",
-          "slot_title": "ちびまる子ちゃん 2期 #11〜26【無料ビデオ1週間】",
-          "start_at": 1798876800,
-          "end_at": 1798905600
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901215,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
-    "chibimaruko:482-109_s2_p13": {
-      "channel_id": "chibimaruko",
-      "program_id": "482-109_s2_p13",
       "program_title": "",
       "slots": [
         {
@@ -16210,11 +15747,14 @@
           "end_at": 1798966800
         }
       ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901815,
+      "reason": "key_400_atau_belum_tersedia",
+      "mpd_attempts": 1,
+      "next_mpd_try_at": null,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1798902064,
+      "kids": [
+        "phont7bBROisrhF5hnkZNg"
+      ]
     },
     "chibimaruko:482-109_s2_p28": {
       "channel_id": "chibimaruko",
@@ -16240,11 +15780,14 @@
           "end_at": 1798966800
         }
       ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901815,
+      "reason": "key_400_atau_belum_tersedia",
+      "mpd_attempts": 1,
+      "next_mpd_try_at": null,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1798902064,
+      "kids": [
+        "GU9FnEGzReCAPxQNnghjxg"
+      ]
     },
     "anime-live3:106-1zxpewrca-r_s0_p1": {
       "channel_id": "anime-live3",
@@ -19462,30 +19005,6 @@
       "mpd_abandoned": false,
       "mpd_last_checked_at": null
     },
-    "shinchan:35-55_s0_p10": {
-      "channel_id": "shinchan",
-      "program_id": "35-55_s0_p10",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "9xmehdYug69WoH",
-          "slot_title": "映画クレヨンしんちゃん 嵐を呼ぶ アッパレ！戦国大合戦【無料ビデオ1週間】",
-          "start_at": 1798903800,
-          "end_at": 1798910400
-        },
-        {
-          "slot_id": "8g5WwoWWwD7p6K",
-          "slot_title": "映画クレヨンしんちゃん 嵐を呼ぶ アッパレ！戦国大合戦【無料ビデオ1週間】",
-          "start_at": 1798952400,
-          "end_at": 1798959000
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901815,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
     "shinchan:35-50_s1_p1236": {
       "channel_id": "shinchan",
       "program_id": "35-50_s1_p1236",
@@ -21437,10 +20956,11 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901215,
+      "mpd_attempts": 1,
+      "next_mpd_try_at": 1798902364,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1798902064,
+      "mpd_last_err": "no_kid"
     },
     "sponge-bob:615-20_s5_p11": {
       "channel_id": "sponge-bob",
@@ -21485,10 +21005,11 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901215,
+      "mpd_attempts": 1,
+      "next_mpd_try_at": 1798902364,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1798902064,
+      "mpd_last_err": "no_kid"
     },
     "sponge-bob:615-20_s5_p12": {
       "channel_id": "sponge-bob",
@@ -21533,10 +21054,11 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901215,
+      "mpd_attempts": 1,
+      "next_mpd_try_at": 1798902364,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1798902064,
+      "mpd_last_err": "no_kid"
     },
     "sponge-bob:615-20_s5_p13": {
       "channel_id": "sponge-bob",
@@ -21581,10 +21103,11 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901215,
+      "mpd_attempts": 1,
+      "next_mpd_try_at": 1798902364,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1798902064,
+      "mpd_last_err": "no_kid"
     },
     "sponge-bob:615-20_s5_p14": {
       "channel_id": "sponge-bob",
@@ -21629,10 +21152,11 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901215,
+      "mpd_attempts": 1,
+      "next_mpd_try_at": 1798902364,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1798902064,
+      "mpd_last_err": "no_kid"
     },
     "sponge-bob:615-20_s5_p15": {
       "channel_id": "sponge-bob",
@@ -21677,10 +21201,11 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901215,
+      "mpd_attempts": 1,
+      "next_mpd_try_at": 1798902364,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1798902064,
+      "mpd_last_err": "no_kid"
     },
     "sponge-bob:615-20_s5_p16": {
       "channel_id": "sponge-bob",
@@ -21725,10 +21250,11 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901215,
+      "mpd_attempts": 1,
+      "next_mpd_try_at": 1798902364,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1798902064,
+      "mpd_last_err": "no_kid"
     },
     "sponge-bob:615-20_s5_p17": {
       "channel_id": "sponge-bob",
@@ -21773,10 +21299,11 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901215,
+      "mpd_attempts": 1,
+      "next_mpd_try_at": 1798902364,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1798902064,
+      "mpd_last_err": "no_kid"
     },
     "onepiece:5-38_s23_p629": {
       "channel_id": "onepiece",
@@ -22048,96 +21575,6 @@
       "mpd_abandoned": false,
       "mpd_last_checked_at": null
     },
-    "onepiece:5-38_s22_p626": {
-      "channel_id": "onepiece",
-      "program_id": "5-38_s22_p626",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "AFJffortkjVVks",
-          "slot_title": "ワンピース パンクハザード編 #622〜628",
-          "start_at": 1798902000,
-          "end_at": 1798914600
-        },
-        {
-          "slot_id": "AFJf1cLXT8jj99",
-          "slot_title": "ワンピース パンクハザード編 #622〜628",
-          "start_at": 1798930800,
-          "end_at": 1798943400
-        },
-        {
-          "slot_id": "AFJf1uvNQyM4NK",
-          "slot_title": "ワンピース パンクハザード編 #622〜628",
-          "start_at": 1798959600,
-          "end_at": 1798972200
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901215,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
-    "onepiece:5-38_s22_p627": {
-      "channel_id": "onepiece",
-      "program_id": "5-38_s22_p627",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "AFJffortkjVVks",
-          "slot_title": "ワンピース パンクハザード編 #622〜628",
-          "start_at": 1798902000,
-          "end_at": 1798914600
-        },
-        {
-          "slot_id": "AFJf1cLXT8jj99",
-          "slot_title": "ワンピース パンクハザード編 #622〜628",
-          "start_at": 1798930800,
-          "end_at": 1798943400
-        },
-        {
-          "slot_id": "AFJf1uvNQyM4NK",
-          "slot_title": "ワンピース パンクハザード編 #622〜628",
-          "start_at": 1798959600,
-          "end_at": 1798972200
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901215,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
-    "onepiece:5-38_s22_p628": {
-      "channel_id": "onepiece",
-      "program_id": "5-38_s22_p628",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "AFJffortkjVVks",
-          "slot_title": "ワンピース パンクハザード編 #622〜628",
-          "start_at": 1798902000,
-          "end_at": 1798914600
-        },
-        {
-          "slot_id": "AFJf1cLXT8jj99",
-          "slot_title": "ワンピース パンクハザード編 #622〜628",
-          "start_at": 1798930800,
-          "end_at": 1798943400
-        },
-        {
-          "slot_id": "AFJf1uvNQyM4NK",
-          "slot_title": "ワンピース パンクハザード編 #622〜628",
-          "start_at": 1798959600,
-          "end_at": 1798972200
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901215,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
     "sponge-bob:615-20_s5_p18": {
       "channel_id": "sponge-bob",
       "program_id": "615-20_s5_p18",
@@ -22249,150 +21686,6 @@
       "reason": "belum dapat key",
       "mpd_attempts": 0,
       "next_mpd_try_at": 1798904515,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
-    "family-anime-1:13-49_s6_p16": {
-      "channel_id": "family-anime-1",
-      "program_id": "13-49_s6_p16",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "8conPJf45YJ3Dh",
-          "slot_title": "ケロロ軍曹 6thシーズン #268〜275【無料ビデオ1週間】",
-          "start_at": 1798902000,
-          "end_at": 1798916400
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901215,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
-    "family-anime-1:13-49_s6_p17": {
-      "channel_id": "family-anime-1",
-      "program_id": "13-49_s6_p17",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "8conPJf45YJ3Dh",
-          "slot_title": "ケロロ軍曹 6thシーズン #268〜275【無料ビデオ1週間】",
-          "start_at": 1798902000,
-          "end_at": 1798916400
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901215,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
-    "family-anime-1:13-49_s6_p18": {
-      "channel_id": "family-anime-1",
-      "program_id": "13-49_s6_p18",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "8conPJf45YJ3Dh",
-          "slot_title": "ケロロ軍曹 6thシーズン #268〜275【無料ビデオ1週間】",
-          "start_at": 1798902000,
-          "end_at": 1798916400
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901215,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
-    "family-anime-1:13-49_s6_p19": {
-      "channel_id": "family-anime-1",
-      "program_id": "13-49_s6_p19",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "8conPJf45YJ3Dh",
-          "slot_title": "ケロロ軍曹 6thシーズン #268〜275【無料ビデオ1週間】",
-          "start_at": 1798902000,
-          "end_at": 1798916400
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901215,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
-    "family-anime-2:2-34_s1_p134": {
-      "channel_id": "family-anime-2",
-      "program_id": "2-34_s1_p134",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "8fwPwPEyRNZZMh",
-          "slot_title": "とっとこハム太郎 #134〜139【無料ビデオ1週間】",
-          "start_at": 1798905600,
-          "end_at": 1798916400
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901815,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
-    "family-anime-2:2-34_s1_p135": {
-      "channel_id": "family-anime-2",
-      "program_id": "2-34_s1_p135",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "8fwPwPEyRNZZMh",
-          "slot_title": "とっとこハム太郎 #134〜139【無料ビデオ1週間】",
-          "start_at": 1798905600,
-          "end_at": 1798916400
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901815,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
-    "family-anime-2:2-34_s1_p136": {
-      "channel_id": "family-anime-2",
-      "program_id": "2-34_s1_p136",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "8fwPwPEyRNZZMh",
-          "slot_title": "とっとこハム太郎 #134〜139【無料ビデオ1週間】",
-          "start_at": 1798905600,
-          "end_at": 1798916400
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901815,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
-    "family-anime-2:2-34_s1_p137": {
-      "channel_id": "family-anime-2",
-      "program_id": "2-34_s1_p137",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "8fwPwPEyRNZZMh",
-          "slot_title": "とっとこハム太郎 #134〜139【無料ビデオ1週間】",
-          "start_at": 1798905600,
-          "end_at": 1798916400
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901815,
       "mpd_abandoned": false,
       "mpd_last_checked_at": null
     },
@@ -25666,78 +24959,6 @@
       "mpd_abandoned": false,
       "mpd_last_checked_at": null
     },
-    "00s-anime-1:171-8_s2_p37": {
-      "channel_id": "00s-anime-1",
-      "program_id": "171-8_s2_p37",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "8coo5KeTpivaEs",
-          "slot_title": "家庭教師ヒットマンREBORN！ #37〜42【無料ビデオ1週間】",
-          "start_at": 1798905600,
-          "end_at": 1798916400
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901815,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
-    "00s-anime-1:171-8_s2_p38": {
-      "channel_id": "00s-anime-1",
-      "program_id": "171-8_s2_p38",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "8coo5KeTpivaEs",
-          "slot_title": "家庭教師ヒットマンREBORN！ #37〜42【無料ビデオ1週間】",
-          "start_at": 1798905600,
-          "end_at": 1798916400
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901815,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
-    "00s-anime-1:171-8_s2_p39": {
-      "channel_id": "00s-anime-1",
-      "program_id": "171-8_s2_p39",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "8coo5KeTpivaEs",
-          "slot_title": "家庭教師ヒットマンREBORN！ #37〜42【無料ビデオ1週間】",
-          "start_at": 1798905600,
-          "end_at": 1798916400
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901815,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
-    "00s-anime-1:171-8_s2_p40": {
-      "channel_id": "00s-anime-1",
-      "program_id": "171-8_s2_p40",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "8coo5KeTpivaEs",
-          "slot_title": "家庭教師ヒットマンREBORN！ #37〜42【無料ビデオ1週間】",
-          "start_at": 1798905600,
-          "end_at": 1798916400
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901815,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
     "00s-anime-1:171-8_s2_p41": {
       "channel_id": "00s-anime-1",
       "program_id": "171-8_s2_p41",
@@ -26938,11 +26159,14 @@
           "end_at": 1798918200
         }
       ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901815,
+      "reason": "key_400_atau_belum_tersedia",
+      "mpd_attempts": 1,
+      "next_mpd_try_at": null,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1798902064,
+      "kids": [
+        "ZCBzJVOuTJGWZjWDzLhj7Q"
+      ]
     },
     "asia-drama:188-25_s1_p2": {
       "channel_id": "asia-drama",
@@ -27289,24 +26513,6 @@
     "asia-drama-2:472-29_s1_p3": {
       "channel_id": "asia-drama-2",
       "program_id": "472-29_s1_p3",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "9B9iJsEbsLKa5u",
-          "slot_title": "医師ヨハン 第1〜9話",
-          "start_at": 1798890900,
-          "end_at": 1798911000
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901215,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
-    "asia-drama-2:472-29_s1_p4": {
-      "channel_id": "asia-drama-2",
-      "program_id": "472-29_s1_p4",
       "program_title": "",
       "slots": [
         {
@@ -28648,11 +27854,14 @@
           "end_at": 1798912500
         }
       ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901815,
+      "reason": "key_400_atau_belum_tersedia",
+      "mpd_attempts": 1,
+      "next_mpd_try_at": null,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1798902064,
+      "kids": [
+        "ZN6kfG3dQFm_Rc_IByWnOA"
+      ]
     },
     "asia-drama-4:472-79_s1_p4": {
       "channel_id": "asia-drama-4",
@@ -28666,11 +27875,14 @@
           "end_at": 1798912500
         }
       ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901815,
+      "reason": "key_400_atau_belum_tersedia",
+      "mpd_attempts": 1,
+      "next_mpd_try_at": null,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1798902064,
+      "kids": [
+        "H8-MR7HLQsi-fz2jVwSNFw"
+      ]
     },
     "asia-drama-4:193-391_s1_p45": {
       "channel_id": "asia-drama-4",
@@ -28882,11 +28094,14 @@
           "end_at": 1798918200
         }
       ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901815,
+      "reason": "key_400_atau_belum_tersedia",
+      "mpd_attempts": 1,
+      "next_mpd_try_at": null,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1798902064,
+      "kids": [
+        "L2kh2X4zRD6cWoRbxoeMcA"
+      ]
     },
     "chinese-drama:519-26_s1_p9": {
       "channel_id": "chinese-drama",
@@ -28900,11 +28115,14 @@
           "end_at": 1798918200
         }
       ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901815,
+      "reason": "key_400_atau_belum_tersedia",
+      "mpd_attempts": 1,
+      "next_mpd_try_at": null,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1798902064,
+      "kids": [
+        "RQ4R2MExROuO5guv47s5ng"
+      ]
     },
     "chinese-drama:519-26_s1_p10": {
       "channel_id": "chinese-drama",
@@ -28918,11 +28136,14 @@
           "end_at": 1798918200
         }
       ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901815,
+      "reason": "key_400_atau_belum_tersedia",
+      "mpd_attempts": 1,
+      "next_mpd_try_at": null,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1798902064,
+      "kids": [
+        "RE6WzTNNT7GNl3JOZ2KmBQ"
+      ]
     },
     "chinese-drama:519-26_s1_p11": {
       "channel_id": "chinese-drama",
@@ -28936,11 +28157,14 @@
           "end_at": 1798918200
         }
       ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901815,
+      "reason": "key_400_atau_belum_tersedia",
+      "mpd_attempts": 1,
+      "next_mpd_try_at": null,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1798902064,
+      "kids": [
+        "WZg1urkkRGConyB7GsTenQ"
+      ]
     },
     "chinese-drama:519-26_s1_p12": {
       "channel_id": "chinese-drama",
@@ -29296,11 +28520,14 @@
           "end_at": 1798927800
         }
       ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901815,
+      "reason": "key_400_atau_belum_tersedia",
+      "mpd_attempts": 1,
+      "next_mpd_try_at": null,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1798902064,
+      "kids": [
+        "WMkW7xToT_SLhGfIkSLRPg"
+      ]
     },
     "asia-love-comedy:193-54_s1_p2": {
       "channel_id": "asia-love-comedy",
@@ -30544,11 +29771,14 @@
           "end_at": 1798912500
         }
       ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901815,
+      "reason": "key_400_atau_belum_tersedia",
+      "mpd_attempts": 1,
+      "next_mpd_try_at": null,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1798902064,
+      "kids": [
+        "gLgU9k9EQmiSD105Q_Jppw"
+      ]
     },
     "asia-historical:472-66_s1_p2": {
       "channel_id": "asia-historical",
@@ -30562,11 +29792,14 @@
           "end_at": 1798912500
         }
       ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901815,
+      "reason": "key_400_atau_belum_tersedia",
+      "mpd_attempts": 1,
+      "next_mpd_try_at": null,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1798902064,
+      "kids": [
+        "fnF9ODu3T6GsKbBgsOE1xA"
+      ]
     },
     "asia-historical:472-144_s1_p1": {
       "channel_id": "asia-historical",
@@ -30619,24 +29852,6 @@
       "reason": "belum dapat key",
       "mpd_attempts": 0,
       "next_mpd_try_at": 1798908115,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
-    "drama:50-17rmrd-czaku_s0_p4": {
-      "channel_id": "drama",
-      "program_id": "50-17rmrd-czaku_s0_p4",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "9QBhuWUfL3o9fM",
-          "slot_title": "只野仁（2007年） 第4〜5話【無料2日間】",
-          "start_at": 1798903800,
-          "end_at": 1798909800
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901815,
       "mpd_abandoned": false,
       "mpd_last_checked_at": null
     },
@@ -30820,11 +30035,14 @@
           "end_at": 1798930800
         }
       ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901815,
+      "reason": "key_400_atau_belum_tersedia",
+      "mpd_attempts": 1,
+      "next_mpd_try_at": null,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1798902064,
+      "kids": [
+        "hYMkeNn6TheNCBTd-U_KGw"
+      ]
     },
     "drama:122-16_s0_p1": {
       "channel_id": "drama",
@@ -31270,24 +30488,6 @@
       "mpd_abandoned": false,
       "mpd_last_checked_at": null
     },
-    "drama-2:542-6_s1_p2": {
-      "channel_id": "drama-2",
-      "program_id": "542-6_s1_p2",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "AFJf1JwApihdeX",
-          "slot_title": "高レート裏麻雀列伝 むこうぶち 第2話【無料1週間】",
-          "start_at": 1798904640,
-          "end_at": 1798910940
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901815,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
     "drama-2:542-6_s1_p3": {
       "channel_id": "drama-2",
       "program_id": "542-6_s1_p3",
@@ -31451,10 +30651,10 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 1,
-      "next_mpd_try_at": 1798901746,
+      "mpd_attempts": 2,
+      "next_mpd_try_at": 1798902364,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": 1798901446,
+      "mpd_last_checked_at": 1798902064,
       "mpd_last_err": "mpd_403"
     },
     "drama-2:542-1_s1_p45": {
@@ -31818,10 +31018,10 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 1,
-      "next_mpd_try_at": 1798901746,
+      "mpd_attempts": 2,
+      "next_mpd_try_at": 1798902364,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": 1798901446,
+      "mpd_last_checked_at": 1798902064,
       "mpd_last_err": "no_kid"
     },
     "drama-5:615-19_s2_p23": {
@@ -31849,10 +31049,10 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 1,
-      "next_mpd_try_at": 1798901746,
+      "mpd_attempts": 2,
+      "next_mpd_try_at": 1798902364,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": 1798901446,
+      "mpd_last_checked_at": 1798902064,
       "mpd_last_err": "no_kid"
     },
     "drama-5:615-19_s3_p3": {
@@ -32018,10 +31218,10 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 1,
-      "next_mpd_try_at": 1798901746,
+      "mpd_attempts": 2,
+      "next_mpd_try_at": 1798902964,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": 1798901446,
+      "mpd_last_checked_at": 1798902064,
       "mpd_last_err": "no_kid"
     },
     "drama-5:615-19_s3_p2": {
@@ -32176,10 +31376,11 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901815,
+      "mpd_attempts": 1,
+      "next_mpd_try_at": 1798902964,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1798902064,
+      "mpd_last_err": "mpd_404"
     },
     "drama-3:182-1487_s1_p5": {
       "channel_id": "drama-3",
@@ -32194,10 +31395,11 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901815,
+      "mpd_attempts": 1,
+      "next_mpd_try_at": 1798902964,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1798902064,
+      "mpd_last_err": "mpd_404"
     },
     "drama-3:182-1487_s1_p6": {
       "channel_id": "drama-3",
@@ -32212,10 +31414,11 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901815,
+      "mpd_attempts": 1,
+      "next_mpd_try_at": 1798902964,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1798902064,
+      "mpd_last_err": "mpd_404"
     },
     "drama-4:50-151_s1_p7": {
       "channel_id": "drama-4",
@@ -32805,11 +32008,14 @@
           "end_at": 1798919100
         }
       ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901815,
+      "reason": "key_400_atau_belum_tersedia",
+      "mpd_attempts": 1,
+      "next_mpd_try_at": null,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1798902064,
+      "kids": [
+        "VYRaYCJ6QsiHqrGviBST0A"
+      ]
     },
     "poker:90-2032_s2_p4": {
       "channel_id": "poker",
@@ -33123,11 +32329,14 @@
           "end_at": 1798925100
         }
       ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901815,
+      "reason": "key_400_atau_belum_tersedia",
+      "mpd_attempts": 1,
+      "next_mpd_try_at": null,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1798902064,
+      "kids": [
+        "YPbrsZV7Q7SIXEZpv2P33A"
+      ]
     },
     "world-sports:760-3_s70_p1": {
       "channel_id": "world-sports",
@@ -33399,30 +32608,6 @@
       "mpd_abandoned": false,
       "mpd_last_checked_at": null
     },
-    "motor-sport:16-101_s50_p1": {
-      "channel_id": "motor-sport",
-      "program_id": "16-101_s50_p1",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "AkdcjFdZxTmLVV",
-          "slot_title": "【再】#5 鈴鹿サーキット 笑って学べる!!超GTぱーてぃー",
-          "start_at": 1798904700,
-          "end_at": 1798909500
-        },
-        {
-          "slot_id": "AkdckAEDFWQ26K",
-          "slot_title": "【再】#5 鈴鹿サーキット 笑って学べる!!超GTぱーてぃー",
-          "start_at": 1798971000,
-          "end_at": 1798975800
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901815,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
     "fighting-sports:464-22_s30_p5": {
       "channel_id": "fighting-sports",
       "program_id": "464-22_s30_p5",
@@ -33474,24 +32659,6 @@
       "reason": "belum dapat key",
       "mpd_attempts": 0,
       "next_mpd_try_at": 1798902715,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
-    "fighting-sports:464-15_s160_p6": {
-      "channel_id": "fighting-sports",
-      "program_id": "464-15_s160_p6",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "9xmejkfBk4Tuqq",
-          "slot_title": "RISE WS / SHOOTBOXING-KINGS 2022 後半",
-          "start_at": 1798905300,
-          "end_at": 1798917900
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901815,
       "mpd_abandoned": false,
       "mpd_last_checked_at": null
     },
@@ -34197,150 +33364,6 @@
       "mpd_abandoned": false,
       "mpd_last_checked_at": null
     },
-    "hiphop:243-215_s1_p1": {
-      "channel_id": "hiphop",
-      "program_id": "243-215_s1_p1",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "9rFfDMJyzuZNCo",
-          "slot_title": "【見逃し】Kamui’s HYPE THE HOPE #1~#8",
-          "start_at": 1798903800,
-          "end_at": 1798929000
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901815,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
-    "hiphop:243-215_s1_p2": {
-      "channel_id": "hiphop",
-      "program_id": "243-215_s1_p2",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "9rFfDMJyzuZNCo",
-          "slot_title": "【見逃し】Kamui’s HYPE THE HOPE #1~#8",
-          "start_at": 1798903800,
-          "end_at": 1798929000
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901815,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
-    "hiphop:243-215_s1_p3": {
-      "channel_id": "hiphop",
-      "program_id": "243-215_s1_p3",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "9rFfDMJyzuZNCo",
-          "slot_title": "【見逃し】Kamui’s HYPE THE HOPE #1~#8",
-          "start_at": 1798903800,
-          "end_at": 1798929000
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901815,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
-    "hiphop:243-215_s1_p4": {
-      "channel_id": "hiphop",
-      "program_id": "243-215_s1_p4",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "9rFfDMJyzuZNCo",
-          "slot_title": "【見逃し】Kamui’s HYPE THE HOPE #1~#8",
-          "start_at": 1798903800,
-          "end_at": 1798929000
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901815,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
-    "hiphop:243-215_s1_p5": {
-      "channel_id": "hiphop",
-      "program_id": "243-215_s1_p5",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "9rFfDMJyzuZNCo",
-          "slot_title": "【見逃し】Kamui’s HYPE THE HOPE #1~#8",
-          "start_at": 1798903800,
-          "end_at": 1798929000
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901815,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
-    "hiphop:243-215_s1_p6": {
-      "channel_id": "hiphop",
-      "program_id": "243-215_s1_p6",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "9rFfDMJyzuZNCo",
-          "slot_title": "【見逃し】Kamui’s HYPE THE HOPE #1~#8",
-          "start_at": 1798903800,
-          "end_at": 1798929000
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901815,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
-    "hiphop:243-215_s1_p7": {
-      "channel_id": "hiphop",
-      "program_id": "243-215_s1_p7",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "9rFfDMJyzuZNCo",
-          "slot_title": "【見逃し】Kamui’s HYPE THE HOPE #1~#8",
-          "start_at": 1798903800,
-          "end_at": 1798929000
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901815,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
-    "hiphop:243-215_s1_p8": {
-      "channel_id": "hiphop",
-      "program_id": "243-215_s1_p8",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "9rFfDMJyzuZNCo",
-          "slot_title": "【見逃し】Kamui’s HYPE THE HOPE #1~#8",
-          "start_at": 1798903800,
-          "end_at": 1798929000
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901815,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
     "hiphop:243-201_s1_p25": {
       "channel_id": "hiphop",
       "program_id": "243-201_s1_p25",
@@ -34416,24 +33439,6 @@
     "hiphop:243-196_s24_p11": {
       "channel_id": "hiphop",
       "program_id": "243-196_s24_p11",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "AFJezgqDykSW2T",
-          "slot_title": "【一挙放送】RAPSTAR 2024",
-          "start_at": 1798855200,
-          "end_at": 1798903800
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901215,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
-    "hiphop:243-196_s24_p12": {
-      "channel_id": "hiphop",
-      "program_id": "243-196_s24_p12",
       "program_title": "",
       "slots": [
         {
@@ -34824,24 +33829,6 @@
       "reason": "belum dapat key",
       "mpd_attempts": 0,
       "next_mpd_try_at": 1798904515,
-      "mpd_abandoned": false,
-      "mpd_last_checked_at": null
-    },
-    "fishing:fv_11170_s1_p10170": {
-      "channel_id": "fishing",
-      "program_id": "fv_11170_s1_p10170",
-      "program_title": "",
-      "slots": [
-        {
-          "slot_id": "9rHsgXAroGyPpK",
-          "slot_title": "Dz SALT 2ND NO.17 宮城県牡鹿半島 ロックフィッシュゲーム",
-          "start_at": 1798905600,
-          "end_at": 1798909200
-        }
-      ],
-      "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901815,
       "mpd_abandoned": false,
       "mpd_last_checked_at": null
     },
@@ -35368,10 +34355,10 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 1,
-      "next_mpd_try_at": 1798901746,
+      "mpd_attempts": 2,
+      "next_mpd_try_at": 1798902364,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": 1798901446,
+      "mpd_last_checked_at": 1798902064,
       "mpd_last_err": "mpd_404"
     },
     "fishing:fv_810_s1_p10770": {
@@ -35567,10 +34554,10 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 1,
-      "next_mpd_try_at": 1798901746,
+      "mpd_attempts": 2,
+      "next_mpd_try_at": 1798902964,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": 1798901446,
+      "mpd_last_checked_at": 1798902064,
       "mpd_last_err": "mpd_404"
     },
     "motor-sport:634-4_s60_p1": {
@@ -35736,10 +34723,11 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901815,
+      "mpd_attempts": 1,
+      "next_mpd_try_at": 1798902964,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1798902064,
+      "mpd_last_err": "mpd_404"
     },
     "boatrace:221-229_s1_p68": {
       "channel_id": "boatrace",
@@ -35833,10 +34821,10 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 1,
-      "next_mpd_try_at": 1798901746,
+      "mpd_attempts": 2,
+      "next_mpd_try_at": 1798902364,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": 1798901446,
+      "mpd_last_checked_at": 1798902064,
       "mpd_last_err": "mpd_404"
     },
     "boatrace:221-344_s2_p3": {
@@ -35864,10 +34852,11 @@
         }
       ],
       "reason": "belum dapat key",
-      "mpd_attempts": 0,
-      "next_mpd_try_at": 1798901215,
+      "mpd_attempts": 1,
+      "next_mpd_try_at": 1798902364,
       "mpd_abandoned": false,
-      "mpd_last_checked_at": null
+      "mpd_last_checked_at": 1798902064,
+      "mpd_last_err": "mpd_404"
     },
     "boatrace:221-344_s2_p4": {
       "channel_id": "boatrace",
